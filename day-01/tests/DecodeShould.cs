@@ -1,3 +1,4 @@
+using System.Text;
 using FluentAssertions;
 
 namespace Day01.Tests;
@@ -9,28 +10,29 @@ public class DecodeShould
     [InlineData("01101000", 'h')]
     public void Convert_binary_to_character(string binary, char expectedCharacter)
     {
-        var character = ToCharacter(binary);
+        var character = Parse(binary);
 
-        character.Should().Be(expectedCharacter);
+        character.Should().Be(expectedCharacter.ToString());
     }
-
-    private static char ToCharacter(string binary) => (char)Convert.ToInt32(binary, 2);
 
     [Fact]
     public void Parse_binary_sequence()
     {
-        var encodedMessage = "01000011 01101000";
+        var encodedMessage =
+            "01000011 01101000 01100101 01110010 11000010 10110111 01100101 00100000 01100001 01101101 01101001 11000010 10110111 01100101";
 
         var decodedMessage = Parse(encodedMessage);
 
-        decodedMessage.Should().Be("Ch");
+        decodedMessage.Should().Be("Cher·e ami·e");
     }
 
     private static string Parse(string binarySequence)
     {
-        var characters = binarySequence.Split(' ')
-            .Select(binary => ToCharacter(binary))
+        var bytes = binarySequence
+            .Split(' ')
+            .Select(binary => Convert.ToByte(binary, 2))
             .ToArray();
-        return new string(characters);
+
+        return Encoding.UTF8.GetString(bytes);
     }
 }
