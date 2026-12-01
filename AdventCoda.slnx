@@ -4,4 +4,9 @@
     <Project Path="day-00/src/SockMatch.csproj" />
     <Project Path="day-00/tests/SockMatch.Tests.csproj" />
   </Folder>
+  <Folder Name="/Chapitre 1 - Le message sous la surface/">
+    <File Path="day-01/README.md" />
+    <Project Path="day-01/src/Day01.csproj" />
+    <Project Path="day-01/tests/Day01.Tests.csproj" />
+  </Folder>
 </Solution>

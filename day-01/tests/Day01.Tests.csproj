@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <Using Include="Xunit" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\src\Day01.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Content Include="message" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+
+</Project>
