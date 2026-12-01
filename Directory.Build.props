@@ -12,6 +12,9 @@
         <OutputType>Exe</OutputType>
         <!-- Test names use underscores for readability (e.g. Should_do_something_when_condition) -->
         <NoWarn>$(NoWarn);CA1707</NoWarn>
+        <!-- Verify asks every consumer to declare a sponsorship or an exemption; an expired one fails the build -->
+        <Verify_SponsorshipExemption>OpenSource</Verify_SponsorshipExemption>
+        <Verify_SponsorshipExemptionUntil>2027-12</Verify_SponsorshipExemptionUntil>
     </PropertyGroup>
     <ItemGroup Condition="$(MSBuildProjectName.EndsWith('.Tests'))">
         <PackageReference Include="FluentAssertions" />
