@@ -5,10 +5,13 @@ public class DecodeShould
     [Fact]
     public async Task Decode_encoded_message()
     {
-        var encodedMessage = await File.ReadAllTextAsync("message", TestContext.Current.CancellationToken);
+        var encodedMessage = EncodedMessage.Parse(await FileContent());
 
-        var decodedMessage = DecodedMessage.Decode(encodedMessage);
+        var decodedMessage = encodedMessage.Decode();
 
-        await Verify(decodedMessage);
+        await Verify(decodedMessage.Content);
     }
+
+    private static async Task<string> FileContent()
+        => await File.ReadAllTextAsync("message", TestContext.Current.CancellationToken);
 }
