@@ -9,21 +9,28 @@ public class DecodeShould
     [InlineData("01101000", 'h')]
     public void Convert_binary_to_character(string binary, char expectedCharacter)
     {
-        var character = (char)Convert.ToInt32(binary, 2);
+        var character = ToCharacter(binary);
 
         character.Should().Be(expectedCharacter);
     }
 
+    private static char ToCharacter(string binary) => (char)Convert.ToInt32(binary, 2);
+
     [Fact]
     public void Parse_binary_sequence()
     {
-        var binarySequence = "01000011 01101000";
+        var encodedMessage = "01000011 01101000";
 
+        var decodedMessage = Parse(encodedMessage);
+
+        decodedMessage.Should().Be("Ch");
+    }
+
+    private static string Parse(string binarySequence)
+    {
         var characters = binarySequence.Split(' ')
-            .Select(binary => (char)Convert.ToInt32(binary, 2))
+            .Select(binary => ToCharacter(binary))
             .ToArray();
-        var result = new string(characters);
-
-        result.Should().Be("Ch");
+        return new string(characters);
     }
 }
