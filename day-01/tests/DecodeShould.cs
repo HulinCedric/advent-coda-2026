@@ -13,4 +13,17 @@ public class DecodeShould
 
         character.Should().Be(expectedCharacter);
     }
+
+    [Fact]
+    public void Parse_binary_sequence()
+    {
+        var binarySequence = "01000011 01101000";
+
+        var characters = binarySequence.Split(' ')
+            .Select(binary => (char)Convert.ToInt32(binary, 2))
+            .ToArray();
+        var result = new string(characters);
+
+        result.Should().Be("Ch");
+    }
 }
