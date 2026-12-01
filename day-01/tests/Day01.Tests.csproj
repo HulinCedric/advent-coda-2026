@@ -8,4 +8,8 @@
         <ProjectReference Include="..\src\Day01.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+        <Content Include="message" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+
 </Project>
