@@ -1,9 +1,9 @@
 namespace Day01.Tests;
 
-public class DecodeShould
+public class EncodedMessageShould
 {
     [Fact]
-    public async Task Decode_encoded_message()
+    public async Task Be_decoded()
     {
         var encodedMessage = EncodedMessage.Parse(await FileContent());
 
