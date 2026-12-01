@@ -4,13 +4,13 @@ namespace Day01.Tests;
 
 public class DecodeShould
 {
-    [Fact]
-    public void Convert_binary_to_character()
+    [Theory]
+    [InlineData("01000011", 'C')]
+    [InlineData("01101000", 'h')]
+    public void Convert_binary_to_character(string binary, char expectedCharacter)
     {
-        var binary = "01000011";
-
         var character = (char)Convert.ToInt32(binary, 2);
 
-        character.Should().Be('C');
+        character.Should().Be(expectedCharacter);
     }
 }
