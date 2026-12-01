@@ -4,19 +4,23 @@ namespace Day01;
 
 public sealed record EncodedMessage
 {
-    private readonly string[] _binaryBytes;
+    private readonly byte[] _bytes;
 
-    private EncodedMessage(string[] binaryBytes) => _binaryBytes = binaryBytes;
+    private EncodedMessage(byte[] bytes) => _bytes = bytes;
 
-    public static EncodedMessage Parse(string input) => new(input.Split(' '));
-
-    public DecodedMessage Decode()
+    public static EncodedMessage Parse(string input)
     {
-        var bytes = _binaryBytes
+        var bytes = input
+            .Split(' ')
             .Select(ToByte)
             .ToArray();
 
-        var content = Encoding.UTF8.GetString(bytes);
+        return new EncodedMessage(bytes);
+    }
+
+    public DecodedMessage Decode()
+    {
+        var content = Encoding.UTF8.GetString(_bytes);
 
         return new DecodedMessage(content);
     }
