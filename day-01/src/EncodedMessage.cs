@@ -2,7 +2,7 @@ using System.Text;
 
 namespace Day01;
 
-public sealed record EncodedMessage
+public sealed class EncodedMessage
 {
     private readonly byte[] _bytes;
 
