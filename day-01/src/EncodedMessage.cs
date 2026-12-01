@@ -8,22 +8,9 @@ public sealed class EncodedMessage
 
     private EncodedMessage(byte[] bytes) => _bytes = bytes;
 
-    public static EncodedMessage Parse(string input)
-    {
-        var bytes = input
-            .Split(' ')
-            .Select(ToByte)
-            .ToArray();
+    public static EncodedMessage Parse(string input) => new([.. input.Split(' ').Select(ToByte)]);
 
-        return new EncodedMessage(bytes);
-    }
-
-    public DecodedMessage Decode()
-    {
-        var content = Encoding.UTF8.GetString(_bytes);
-
-        return new DecodedMessage(content);
-    }
+    public DecodedMessage Decode() => new(Encoding.UTF8.GetString(_bytes));
 
     private static byte ToByte(string binaryByte) => Convert.ToByte(binaryByte, 2);
 }
