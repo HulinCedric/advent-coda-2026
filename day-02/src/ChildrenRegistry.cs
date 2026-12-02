@@ -26,10 +26,16 @@ public static class ChildrenRegistry
 
         foreach (var childBehavior in childBehaviors)
         {
-            if (childBehavior == NiceBehavior) giftDeservingThreshold++;
-            else if (childBehavior == NaughtyBehavior) giftDeservingThreshold--;
+            giftDeservingThreshold += GiftRegardingBehavior(childBehavior);
         }
 
         return giftDeservingThreshold;
+    }
+
+    private static int GiftRegardingBehavior(char childBehavior)
+    {
+        if (childBehavior == NiceBehavior) return 1;
+        if (childBehavior == NaughtyBehavior) return -1;
+        return 0;
     }
 }
