@@ -12,10 +12,10 @@ public static class ChildrenRegistry
 
         var childBehaviors = potentialChildBehaviors;
 
-        int behaveNicely = 0;
-        int behaveNaughtily = 0;
+        var behaveNicely = 0;
+        var behaveNaughtily = 0;
 
-        foreach (char childBehavior in childBehaviors)
+        foreach (var childBehavior in childBehaviors)
         {
             if (childBehavior == NiceBehavior) behaveNicely++;
             else if (childBehavior == NaughtyBehavior) behaveNaughtily++;
