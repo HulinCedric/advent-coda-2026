@@ -9,7 +9,10 @@ public static class ChildrenRegistry
     {
         if (string.IsNullOrEmpty(potentialChildBehaviors))
             return false;
-
+        
+        if (potentialChildBehaviors.Any(c => c != NiceBehavior && c != NaughtyBehavior))
+            return false;
+        
         var childBehaviors = potentialChildBehaviors;
 
         var behaveNicely = 0;
@@ -19,7 +22,6 @@ public static class ChildrenRegistry
         {
             if (childBehavior == NiceBehavior) behaveNicely++;
             else if (childBehavior == NaughtyBehavior) behaveNaughtily++;
-            else return false;
         }
 
         return behaveNicely > behaveNaughtily;
