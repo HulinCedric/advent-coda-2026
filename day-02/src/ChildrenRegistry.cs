@@ -15,6 +15,13 @@ public static class ChildrenRegistry
 
         var childBehaviors = potentialChildBehaviors;
 
+        var giftDeservingThreshold = GiftDeservingThreshold(childBehaviors);
+
+        return giftDeservingThreshold > 0;
+    }
+
+    private static int GiftDeservingThreshold(string childBehaviors)
+    {
         var giftDeservingThreshold = 0;
 
         foreach (var childBehavior in childBehaviors)
@@ -23,6 +30,6 @@ public static class ChildrenRegistry
             else if (childBehavior == NaughtyBehavior) giftDeservingThreshold--;
         }
 
-        return giftDeservingThreshold > 0;
+        return giftDeservingThreshold;
     }
 }
