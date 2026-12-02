@@ -18,10 +18,13 @@ internal sealed class ChildBehaviors
 
     public static Option<ChildBehaviors> Parse(Option<string> potentialChildBehaviors)
         => potentialChildBehaviors
-            .Bind(behaviors => toSeq(behaviors)
-                .Traverse<Option, ChildBehavior>(behavior => ChildBehavior.Parse(behavior))
-                .As())
-            .Map(behaviors => new ChildBehaviors(behaviors.As()));
+            .Bind(ParseEachBehavior)
+            .Map(behaviors => new ChildBehaviors(behaviors));
+
+    private static Option<Seq<ChildBehavior>> ParseEachBehavior(string symbols)
+        => toSeq(symbols)
+            .Traverse<Option, ChildBehavior>(symbol => ChildBehavior.Parse(symbol))
+            .As();
 
     public bool AreMoreNiceThanNaughty()
         => _behaviors.Count(behavior => behavior is NiceBehavior) >
