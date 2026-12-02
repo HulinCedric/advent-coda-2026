@@ -5,7 +5,7 @@ public static class ChildrenRegistry
     private const char NiceBehavior = '+';
     private const char NaughtyBehavior = '-';
 
-    public static bool B(string? potentialChildBehaviors)
+    public static bool DeserveAGift(string? potentialChildBehaviors)
     {
         if (string.IsNullOrEmpty(potentialChildBehaviors))
             return false;
