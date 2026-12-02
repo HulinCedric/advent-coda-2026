@@ -1,6 +1,6 @@
 namespace Enfants.Tests;
 
-public class ATests
+public class ChildrenRegistryTests
 {
     private static string Repeat(char c, int times) => new(c, times);
 
@@ -30,5 +30,5 @@ public class ATests
     [Theory]
     [MemberData(nameof(ChildBehaviorTestCases))]
     public void ShouldEvaluateChildBehaviorCorrectly(string? input, bool expected) 
-        => Assert.Equal(expected, A.B(input));
+        => Assert.Equal(expected, ChildrenRegistry.B(input));
 }

@@ -1,6 +1,6 @@
 namespace Enfants;
 
-public static class A
+public static class ChildrenRegistry
 {
     private const char NiceBehavior = '+';
     private const char NaughtyBehavior = '-';
