@@ -5,8 +5,8 @@ namespace Enfants;
 
 public static class ChildrenRegistry
 {
-    public static bool DeserveAGift(Option<string> input)
-        => Child.Parse(input)
+    public static bool DeserveAGift(Option<string> representations)
+        => Child.Parse(representations)
             .Exists(child => child.IsMoreNiceThanNaughty());
 }
 
@@ -16,13 +16,13 @@ internal sealed class Child
 
     private Child(Seq<ChildBehavior> behaviors) => _behaviors = behaviors;
 
-    public static Option<Child> Parse(Option<string> input)
-        => input
+    public static Option<Child> Parse(Option<string> representations)
+        => representations
             .Bind(ParseEachBehavior)
             .Map(behaviors => new Child(behaviors));
 
-    private static Option<Seq<ChildBehavior>> ParseEachBehavior(string input)
-        => toSeq(input)
+    private static Option<Seq<ChildBehavior>> ParseEachBehavior(string representations)
+        => toSeq(representations)
             .Traverse(representation => ChildBehavior.Parse(representation))
             .As();
 
@@ -35,8 +35,8 @@ internal sealed class Child
 
 internal closed record ChildBehavior
 {
-    internal static Option<ChildBehavior> Parse(char input)
-        => input switch
+    internal static Option<ChildBehavior> Parse(char representation)
+        => representation switch
         {
             NiceBehavior.Representation => new NiceBehavior(),
             NaughtyBehavior.Representation => new NaughtyBehavior(),
