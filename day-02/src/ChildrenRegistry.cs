@@ -20,17 +20,7 @@ public static class ChildrenRegistry
         return giftDeservingThreshold > 0;
     }
 
-    private static int GiftDeservingThreshold(string childBehaviors)
-    {
-        var giftDeservingThreshold = 0;
-
-        foreach (var childBehavior in childBehaviors)
-        {
-            giftDeservingThreshold += GiftRegardingBehavior(childBehavior);
-        }
-
-        return giftDeservingThreshold;
-    }
+    private static int GiftDeservingThreshold(string childBehaviors) => childBehaviors.Sum(GiftRegardingBehavior);
 
     private static int GiftRegardingBehavior(char childBehavior)
     {
