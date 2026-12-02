@@ -30,5 +30,5 @@ public class ChildrenRegistryTests
     [Theory]
     [MemberData(nameof(ChildBehaviorTestCases))]
     public void ShouldEvaluateChildBehaviorCorrectly(string? childBehaviors, bool expected) 
-        => Assert.Equal(expected, ChildrenRegistry.DeserveAGift(childBehaviors));
+        => Assert.Equal(expected, ChildrenRegistry.DeservesAGift(childBehaviors));
 }

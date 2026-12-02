@@ -5,7 +5,7 @@ namespace Enfants;
 
 public static class ChildrenRegistry
 {
-    public static bool DeserveAGift(Option<string> representations)
+    public static bool DeservesAGift(Option<string> representations)
         => Child.Parse(representations)
             .Exists(child => child.HasBeenMoreNiceThanNaughty());
 }
