@@ -1,4 +1,5 @@
 using LanguageExt;
+using static LanguageExt.Prelude;
 
 namespace Enfants;
 
@@ -11,36 +12,20 @@ public static class ChildrenRegistry
 
 public class ChildBehaviors
 {
-    private const char NiceBehavior = '+';
-    private const char NaughtyBehavior = '-';
     private readonly Seq<ChildBehavior> _behaviors;
 
     private ChildBehaviors(Seq<ChildBehavior> behaviors) => _behaviors = behaviors;
 
     public static Option<ChildBehaviors> Parse(string? potentialChildBehaviors)
-    {
-        if (string.IsNullOrEmpty(potentialChildBehaviors))
-            return Option<ChildBehaviors>.None;
-
-        if (potentialChildBehaviors.Any(c => c != '+' && c != '-'))
-            return Option<ChildBehaviors>.None;
-
-        return new ChildBehaviors(Prelude.Seq(NewMethod(potentialChildBehaviors)));
-    }
+        => Optional(potentialChildBehaviors)
+            .Filter(behaviors => behaviors.Length > 0)
+            .Bind(behaviors => toSeq(behaviors)
+                .Traverse<Option, ChildBehavior>(behavior => ChildBehavior.Parse(behavior))
+                .As())
+            .Map(behaviors => new ChildBehaviors(behaviors.As()));
 
     public bool AreMoreNiceThanNaughty()
         => _behaviors.Count(behavior => behavior is NiceBehavior) > _behaviors.Count(behavior => behavior is NaughtyBehavior);
-
-    private static IEnumerable<ChildBehavior> NewMethod(string potentialChildBehaviors)
-    {
-        foreach (var childBehavior in potentialChildBehaviors)
-        {
-            if (childBehavior == NiceBehavior)
-                yield return new NiceBehavior();
-            else if (childBehavior == NaughtyBehavior)
-                yield return new NaughtyBehavior();
-        }
-    }
 }
 
 internal closed record ChildBehavior
