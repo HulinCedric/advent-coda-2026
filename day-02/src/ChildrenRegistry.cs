@@ -16,16 +16,16 @@ internal sealed class ChildBehaviors
 
     private ChildBehaviors(Seq<ChildBehavior> behaviors) => _behaviors = behaviors;
 
-    public static Option<ChildBehaviors> Parse(string? potentialChildBehaviors)
-        => Optional(potentialChildBehaviors)
-            .Filter(behaviors => behaviors.Length > 0)
+    public static Option<ChildBehaviors> Parse(Option<string> potentialChildBehaviors)
+        => potentialChildBehaviors
             .Bind(behaviors => toSeq(behaviors)
                 .Traverse<Option, ChildBehavior>(behavior => ChildBehavior.Parse(behavior))
                 .As())
             .Map(behaviors => new ChildBehaviors(behaviors.As()));
 
     public bool AreMoreNiceThanNaughty()
-        => _behaviors.Count(behavior => behavior is NiceBehavior) > _behaviors.Count(behavior => behavior is NaughtyBehavior);
+        => _behaviors.Count(behavior => behavior is NiceBehavior) >
+           _behaviors.Count(behavior => behavior is NaughtyBehavior);
 }
 
 internal closed record ChildBehavior
