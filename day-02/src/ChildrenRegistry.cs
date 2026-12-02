@@ -15,9 +15,7 @@ public static class ChildrenRegistry
 
         var childBehaviors = potentialChildBehaviors;
 
-        var giftDeservingThreshold = GiftDeservingThreshold(childBehaviors);
-
-        return giftDeservingThreshold > 0;
+        return GiftDeservingThreshold(childBehaviors) > 0;
     }
 
     private static int GiftDeservingThreshold(string childBehaviors) => childBehaviors.Sum(GiftRegardingBehavior);
