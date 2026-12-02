@@ -22,9 +22,9 @@ internal sealed class ChildBehaviors
             .Map(behaviors => new ChildBehaviors(behaviors));
 
     private static Option<Seq<ChildBehavior>> ParseEachBehavior(string symbols)
-        => Some(toSeq(symbols).Map(ChildBehavior.Parse))
-            .Filter(behaviors => behaviors.ForAll(behavior => behavior.IsSome))
-            .Map(behaviors => behaviors.Somes());
+        => toSeq(symbols)
+            .Traverse(symbol => ChildBehavior.Parse(symbol).Kind())
+            .As();
 
     public bool AreMoreNiceThanNaughty()
         => _behaviors.Count(behavior => behavior is NiceBehavior) >
