@@ -4,34 +4,9 @@ namespace Enfants;
 
 public static class ChildrenRegistry
 {
-    private const char NiceBehavior = '+';
-    private const char NaughtyBehavior = '-';
-
     public static bool DeserveAGift(string? potentialChildBehaviors)
-    {
-        var childBehaviorsTyped = ChildBehaviors.Parse(potentialChildBehaviors);
-
-
-        if (string.IsNullOrEmpty(potentialChildBehaviors))
-            return false;
-
-
-        if (potentialChildBehaviors.Any(c => c != NiceBehavior && c != NaughtyBehavior))
-            return false;
-
-        var childBehaviors = potentialChildBehaviors;
-
-        return GiftDeservingThreshold(childBehaviors) > 0;
-    }
-
-    private static int GiftDeservingThreshold(string childBehaviors) => childBehaviors.Sum(GiftRegardingBehavior);
-
-    private static int GiftRegardingBehavior(char childBehavior)
-    {
-        if (childBehavior == NiceBehavior) return 1;
-        if (childBehavior == NaughtyBehavior) return -1;
-        return 0;
-    }
+        => ChildBehaviors.Parse(potentialChildBehaviors)
+            .Exists(childBehaviors => childBehaviors.AreMoreNiceThanNaughty());
 }
 
 public class ChildBehaviors
@@ -52,6 +27,9 @@ public class ChildBehaviors
 
         return new ChildBehaviors(Prelude.Seq(NewMethod(potentialChildBehaviors)));
     }
+
+    public bool AreMoreNiceThanNaughty()
+        => _behaviors.Count(behavior => behavior is NiceBehavior) > _behaviors.Count(behavior => behavior is NaughtyBehavior);
 
     private static IEnumerable<ChildBehavior> NewMethod(string potentialChildBehaviors)
     {
