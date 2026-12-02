@@ -10,7 +10,7 @@ public static class ChildrenRegistry
             .Exists(childBehaviors => childBehaviors.AreMoreNiceThanNaughty());
 }
 
-public class ChildBehaviors
+internal sealed class ChildBehaviors
 {
     private readonly Seq<ChildBehavior> _behaviors;
 
