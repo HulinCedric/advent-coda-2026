@@ -9,4 +9,9 @@
     <Project Path="day-01/src/Day01.csproj" />
     <Project Path="day-01/tests/Day01.Tests.csproj" />
   </Folder>
+  <Folder Name="/Chapitre 2 - Le registre corrompu/">
+    <File Path="day-02/README.md" />
+    <Project Path="day-02/src/Enfants.csproj" />
+    <Project Path="day-02/tests/Enfants.Tests.csproj" />
+  </Folder>
 </Solution>
