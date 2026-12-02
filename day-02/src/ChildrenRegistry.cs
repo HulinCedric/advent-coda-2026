@@ -26,9 +26,11 @@ internal sealed class Child
             .Traverse(representation => ChildBehavior.Parse(representation))
             .As();
 
-    public bool IsMoreNiceThanNaughty()
-        => _behaviors.Count(behavior => behavior is NiceBehavior) >
-           _behaviors.Count(behavior => behavior is NaughtyBehavior);
+    public bool IsMoreNiceThanNaughty() => HaveBeenNice() > HaveBeenNaughty();
+
+    private int HaveBeenNaughty() => _behaviors.Count(behavior => behavior is NaughtyBehavior);
+
+    private int HaveBeenNice() => _behaviors.Count(behavior => behavior is NiceBehavior);
 }
 
 internal closed record ChildBehavior
