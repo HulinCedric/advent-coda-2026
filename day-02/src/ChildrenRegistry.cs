@@ -7,7 +7,7 @@ public static class ChildrenRegistry
 {
     public static bool DeserveAGift(Option<string> representations)
         => Child.Parse(representations)
-            .Exists(child => child.IsMoreNiceThanNaughty());
+            .Exists(child => child.HasBeenMoreNiceThanNaughty());
 }
 
 internal sealed class Child
@@ -26,11 +26,11 @@ internal sealed class Child
             .Traverse(representation => ChildBehavior.Parse(representation))
             .As();
 
-    public bool IsMoreNiceThanNaughty() => HaveBeenNice() > HaveBeenNaughty();
+    public bool HasBeenMoreNiceThanNaughty() => TimesNice > TimesNaughty;
 
-    private int HaveBeenNaughty() => _behaviors.Count(behavior => behavior is NaughtyBehavior);
+    private int TimesNice => _behaviors.Count(behavior => behavior is NiceBehavior);
 
-    private int HaveBeenNice() => _behaviors.Count(behavior => behavior is NiceBehavior);
+    private int TimesNaughty => _behaviors.Count(behavior => behavior is NaughtyBehavior);
 }
 
 internal closed record ChildBehavior
