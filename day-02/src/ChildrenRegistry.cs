@@ -2,6 +2,9 @@ namespace Enfants;
 
 public static class A
 {
+    private const char NiceBehavior = '+';
+    private const char NaughtyBehavior = '-';
+
     public static bool B(string? potentialChildBehaviors)
     {
         if (string.IsNullOrEmpty(potentialChildBehaviors))
@@ -14,8 +17,8 @@ public static class A
 
         foreach (char childBehavior in childBehaviors)
         {
-            if (childBehavior == '+') y++;
-            else if (childBehavior == '-') z++;
+            if (childBehavior == NiceBehavior) y++;
+            else if (childBehavior == NaughtyBehavior) z++;
             else return false;
         }
 
