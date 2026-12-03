@@ -9,9 +9,9 @@ public class BackupJobShould(RegistryServer server) : IClassFixture<RegistryServ
 
     [Fact]
     public void Run_Every_Day_At_6_AM()
-        => TheBackupJob.Schedule
+        => TheBackupJob.Entry
             .Should()
-            .Be(new CronBuilder().Daily(hour: 6).Build());
+            .StartWith(new CronBuilder().Daily(hour: 6).Build());
 
     [Fact]
     public async Task Launch_The_Backup_Script()
