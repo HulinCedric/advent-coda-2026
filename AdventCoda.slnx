@@ -14,4 +14,8 @@
     <Project Path="day-02/src/Enfants.csproj" />
     <Project Path="day-02/tests/Enfants.Tests.csproj" />
   </Folder>
+  <Folder Name="/Chapitre 3 - Une histoire de sauvegarde/">
+    <File Path="day-03/README.md" />
+    <File Path="day-03/backup.sh" />
+  </Folder>
 </Solution>
