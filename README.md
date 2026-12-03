@@ -11,3 +11,4 @@ Les énoncés et le code de départ proviennent de [codadvent.fr](https://codadv
 | 00       | [Avant que tout commence](day-00/README.md) | Corriger le bug qui empêche deux chaussettes identiques de former une paire. | C# |
 | 01       | [Le message sous la surface](day-01/README.md) | Décoder la suite binaire trouvée dans l'enveloppe. | C# |
 | 02       | [Le registre corrompu](day-02/README.md) | Redonner du sens au code du registre des enfants, sans changer son comportement. | C# |
+| 03       | [Une histoire de sauvegarde](day-03/README.md) | Automatiser la sauvegarde quotidienne du registre des enfants. | Bash |
