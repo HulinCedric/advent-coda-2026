@@ -4,4 +4,12 @@
         <Using Include="Xunit" />
     </ItemGroup>
 
+    <ItemGroup>
+        <PackageReference Include="Cronos" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Content Include="..\backup.cron" Link="backup.cron" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\backup.cron')" />
+    </ItemGroup>
+
 </Project>
