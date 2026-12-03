@@ -17,19 +17,17 @@ public sealed class RegistryServer : IAsyncLifetime
         .WithDockerfileDirectory(Path.Combine(AppContext.BaseDirectory, "server"))
         .Build();
 
-    private IContainer? server;
-
-    private IContainer Running => server ?? throw new InvalidOperationException("The registry server is not started.");
+    private IContainer server = null!;
 
     public async Task<IReadOnlyList<string>> Backups()
     {
-        var listing = await Running.ExecAsync(["ls", $"{RegistryDirectory}/santa/backups"]);
+        var listing = await server.ExecAsync(["ls", $"{RegistryDirectory}/santa/backups"]);
         return listing.Stdout.Split('\n', StringSplitOptions.RemoveEmptyEntries);
     }
 
     public async Task<string> BackupLog()
     {
-        var log = await Running.ExecAsync(["cat", $"{RegistryDirectory}/backup.log"]);
+        var log = await server.ExecAsync(["cat", $"{RegistryDirectory}/backup.log"]);
         return log.Stdout;
     }
 
