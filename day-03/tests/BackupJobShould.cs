@@ -1,7 +1,6 @@
 using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
-using System.Text.RegularExpressions;
 using Cronos;
 using DotNet.Testcontainers.Builders;
 using DotNet.Testcontainers.Configurations;
@@ -125,12 +124,12 @@ internal sealed class ServerClock
     public Task WaitUntil(DateTime moment) => Task.Delay(moment - Now);
 }
 
-internal sealed partial class CronJob(CronExpression schedule)
+internal sealed class CronJob(CronExpression schedule)
 {
     private const int ScheduleFields = 5;
 
     public static CronJob ReadFrom(string crontab)
-        => Parse(File.ReadLines(crontab).Select(line => line.Trim()).Single(IsAJob));
+        => Parse(File.ReadLines(crontab).Last());
 
     public IEnumerable<DateTime> RunsDuring(Week week)
         => schedule.GetOccurrences(week.Start, week.End);
@@ -139,13 +138,7 @@ internal sealed partial class CronJob(CronExpression schedule)
         => new(CronExpression.Parse(ScheduleOf(job)));
 
     private static string ScheduleOf(string job)
-        => string.Join(' ', job.Split([' ', '\t'], StringSplitOptions.RemoveEmptyEntries).Take(ScheduleFields));
-
-    private static bool IsAJob(string line)
-        => line.Length > 0 && !line.StartsWith('#') && !EnvironmentSetting().IsMatch(line);
-
-    [GeneratedRegex(@"^[A-Za-z_][A-Za-z0-9_]*\s*=")]
-    private static partial Regex EnvironmentSetting();
+        => string.Join(' ', job.Split(' ').Take(ScheduleFields));
 }
 
 internal sealed record Week(DateOnly Starting)
