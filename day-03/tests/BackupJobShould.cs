@@ -17,7 +17,7 @@ public class BackupJobShould(RegistryServer server) : IClassFixture<RegistryServ
     public async Task Launch_The_Backup_Script()
         => (await server.Backups())
             .Should()
-            .ContainSingle(backup => backup.StartsWith("children_db_backup_", StringComparison.Ordinal));
+            .ContainSingle(backup => backup.StartsWith("children_db_backup_"));
 
     [Fact]
     public async Task Write_Its_Logs_To_Backup_Log()
@@ -29,5 +29,5 @@ public class BackupJobShould(RegistryServer server) : IClassFixture<RegistryServ
     public async Task Run_At_6_AM_UTC_Even_On_A_Server_In_Another_Time_Zone()
         => (await server.Backups())
             .Should()
-            .ContainSingle(backup => backup.Contains("_2026-12-24_06-00-", StringComparison.Ordinal));
+            .ContainSingle(backup => backup.Contains("_2026-12-24_06-00-"));
 }
