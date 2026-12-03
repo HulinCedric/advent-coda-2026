@@ -27,6 +27,12 @@ public class BackupJobShould(RegistryServer server) : IClassFixture<RegistryServ
         => (await server.Backups())
             .Should()
             .ContainSingle(backup => backup.StartsWith("children_db_backup_", StringComparison.Ordinal));
+
+    [Fact]
+    public async Task Write_Its_Logs_To_Backup_Log()
+        => (await server.BackupLog())
+            .Should()
+            .Contain("Sauvegarde terminée avec succès");
 }
 
 public sealed class RegistryServer : IAsyncLifetime
@@ -48,6 +54,12 @@ public sealed class RegistryServer : IAsyncLifetime
     {
         var listing = await Running.ExecAsync(["ls", $"{RegistryDirectory}/santa/backups"]);
         return listing.Stdout.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+    }
+
+    public async Task<string> BackupLog()
+    {
+        var log = await Running.ExecAsync(["cat", $"{RegistryDirectory}/backup.log"]);
+        return log.Stdout;
     }
 
     public async ValueTask InitializeAsync()
