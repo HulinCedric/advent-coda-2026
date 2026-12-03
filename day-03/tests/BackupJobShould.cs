@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using Cronos;
@@ -39,6 +40,17 @@ public class BackupJobShould(RegistryServer server) : IClassFixture<RegistryServ
         => (await server.Backups())
             .Should()
             .ContainSingle(backup => backup.Contains("_2026-12-24_06-00-", StringComparison.Ordinal));
+}
+
+public class BackupScriptShould
+{
+    private const string FingerprintAsDelivered = "f708261765d34bbfeb37b4187d9dfcb098b4df953e1ce0cdfe3a1b0760ade719";
+
+    [Fact]
+    public void Remain_As_Delivered()
+        => Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes("backup.sh")))
+            .Should()
+            .Be(FingerprintAsDelivered);
 }
 
 public sealed class RegistryServer : IAsyncLifetime
