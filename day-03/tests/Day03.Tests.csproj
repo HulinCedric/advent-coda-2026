@@ -5,7 +5,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Cronos" />
+        <PackageReference Include="Soenneker.Cron.Builder" />
         <PackageReference Include="Testcontainers" />
     </ItemGroup>
 
