@@ -10,7 +10,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <Content Include="..\backup.cron" Link="backup.cron" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\backup.cron')" />
+        <Content Include="..\backup.cron" Link="backup.cron" CopyToOutputDirectory="PreserveNewest" />
         <Content Include="..\backup.sh" Link="backup.sh" CopyToOutputDirectory="PreserveNewest" />
         <None Update="server\Dockerfile" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>

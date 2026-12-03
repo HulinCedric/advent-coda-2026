@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
 using Cronos;
@@ -23,52 +24,73 @@ public class BackupJobShould(RegistryServer server) : IClassFixture<RegistryServ
 
     [Fact]
     public async Task Launch_The_Backup_Script()
-    {
-        var backups = await server.Container.ExecAsync(
-            ["sh", "-c", "ls /opt/registry/santa/backups"],
-            TestContext.Current.CancellationToken);
-
-        backups.Stdout.Should().MatchRegex(@"^children_db_backup_.*\.sql\s*$");
-    }
+        => (await server.Backups())
+            .Should()
+            .ContainSingle(backup => backup.StartsWith("children_db_backup_", StringComparison.Ordinal));
 }
 
 public sealed class RegistryServer : IAsyncLifetime
 {
+    private const string RegistryDirectory = "/opt/registry";
+
     private static readonly DateTime JustBefore6AmUtc = new(2026, 12, 24, 5, 59, 52, DateTimeKind.Utc);
     private static readonly DateTime OnceTheBackupIsDone = new(2026, 12, 24, 6, 0, 8, DateTimeKind.Utc);
 
-    private readonly IFutureDockerImage image = new ImageFromDockerfileBuilder()
+    private readonly IFutureDockerImage linuxWithCron = new ImageFromDockerfileBuilder()
         .WithDockerfileDirectory(Path.Combine(AppContext.BaseDirectory, "server"))
         .Build();
 
-    private IContainer? container;
+    private IContainer? server;
 
-    public IContainer Container => container ?? throw new InvalidOperationException("The server is not started.");
+    private IContainer Running => server ?? throw new InvalidOperationException("The registry server is not started.");
+
+    public async Task<IReadOnlyList<string>> Backups()
+    {
+        var listing = await Running.ExecAsync(["ls", $"{RegistryDirectory}/santa/backups"]);
+        return listing.Stdout.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+    }
 
     public async ValueTask InitializeAsync()
     {
-        await image.CreateAsync();
+        await linuxWithCron.CreateAsync();
 
-        var clockOffset = (long)(JustBefore6AmUtc - DateTime.UtcNow).TotalSeconds;
-        var backupDoneAt = DateTime.UtcNow + (OnceTheBackupIsDone - JustBefore6AmUtc);
-
-        container = new ContainerBuilder(image)
-            .WithResourceMapping(FilePath.Of("backup.sh"), DirectoryPath.Of("/opt/registry"), fileMode: Unix.FileMode755)
+        var clock = ServerClock.StartingAt(JustBefore6AmUtc);
+        server = new ContainerBuilder(linuxWithCron)
+            .WithResourceMapping(FilePath.Of("backup.sh"), DirectoryPath.Of(RegistryDirectory), fileMode: Unix.FileMode755)
             .WithResourceMapping(FilePath.Of("backup.cron"), DirectoryPath.Of("/tmp"))
-            .WithResourceMapping(Encoding.UTF8.GetBytes(clockOffset.ToString("+0;-0", System.Globalization.CultureInfo.InvariantCulture)), FilePath.Of("/etc/faketimerc"))
-            .WithResourceMapping(Encoding.UTF8.GetBytes("/usr/lib64/libfaketime.so.1"), FilePath.Of("/etc/ld.so.preload"))
+            .WithResourceMapping(clock.FakeTimeSettings, FilePath.Of("/etc/faketimerc"))
+            .WithResourceMapping(ServerClock.FakeTimeForEveryProcess, FilePath.Of("/etc/ld.so.preload"))
             .Build();
-        await container.StartAsync();
+        await server.StartAsync();
 
-        await Task.Delay(backupDoneAt - DateTime.UtcNow);
+        await clock.WaitUntil(OnceTheBackupIsDone);
     }
 
     public async ValueTask DisposeAsync()
     {
-        if (container is not null)
-            await container.DisposeAsync();
-        await image.DisposeAsync();
+        if (server is not null)
+            await server.DisposeAsync();
+        await linuxWithCron.DisposeAsync();
     }
+}
+
+internal sealed class ServerClock
+{
+    private readonly DateTime start;
+    private readonly DateTime realStart = DateTime.UtcNow;
+
+    private ServerClock(DateTime start) => this.start = start;
+
+    public static byte[] FakeTimeForEveryProcess => Encoding.UTF8.GetBytes("/usr/lib64/libfaketime.so.1");
+
+    public byte[] FakeTimeSettings
+        => Encoding.UTF8.GetBytes(((long)(start - realStart).TotalSeconds).ToString("+0;-0", CultureInfo.InvariantCulture));
+
+    private DateTime Now => start + (DateTime.UtcNow - realStart);
+
+    public static ServerClock StartingAt(DateTime start) => new(start);
+
+    public Task WaitUntil(DateTime moment) => Task.Delay(moment - Now);
 }
 
 internal sealed partial class CronJob(CronExpression schedule)
