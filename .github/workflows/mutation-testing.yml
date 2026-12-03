@@ -31,7 +31,10 @@ jobs:
           day=$(echo "$project" | cut -d/ -f2)
           name=$(basename "$project" .csproj)
           output="$RUNNER_TEMP/stryker/$name"
-          if (cd "$(dirname "$project")" && dotnet stryker --test-runner mtp --reporter markdown --reporter progress --output "$output"); then
+          # A day solved without C# (a script, a crontab...) has no project to mutate
+          if ! grep -q '<ProjectReference' "$project"; then
+            echo "## $day ($name): no C# project to mutate, skipped" >> "$GITHUB_STEP_SUMMARY"
+          elif (cd "$(dirname "$project")" && dotnet stryker --test-runner mtp --reporter markdown --reporter progress --output "$output"); then
             echo "## $day ($name)" >> "$GITHUB_STEP_SUMMARY"
             tail -n +2 "$output/reports/mutation-report.md" >> "$GITHUB_STEP_SUMMARY"
           else
