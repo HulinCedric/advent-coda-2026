@@ -6,6 +6,7 @@
     <PackageVersion Include="Cronos" Version="0.13.0" />
     <PackageVersion Include="FluentAssertions" Version="8.11.0" />
     <PackageVersion Include="LanguageExt.Core" Version="5.0.0-beta-78" />
+    <PackageVersion Include="Soenneker.Cron.Builder" Version="11.0.398" />
     <PackageVersion Include="Testcontainers" Version="4.17.0" />
     <PackageVersion Include="Verify.XunitV3" Version="33.8.0" />
     <PackageVersion Include="xunit.v3" Version="4.0.3" />
