@@ -33,11 +33,18 @@ public class BackupJobShould(RegistryServer server) : IClassFixture<RegistryServ
         => (await server.BackupLog())
             .Should()
             .Contain("Sauvegarde terminée avec succès");
+
+    [Fact]
+    public async Task Run_At_6_AM_UTC_Even_On_A_Server_In_Another_Time_Zone()
+        => (await server.Backups())
+            .Should()
+            .ContainSingle(backup => backup.Contains("_2026-12-24_06-00-", StringComparison.Ordinal));
 }
 
 public sealed class RegistryServer : IAsyncLifetime
 {
     private const string RegistryDirectory = "/opt/registry";
+    private const string TimeZoneOtherThanUtc = "Europe/Paris";
 
     private static readonly DateTime JustBefore6AmUtc = new(2026, 12, 24, 5, 59, 52, DateTimeKind.Utc);
     private static readonly DateTime OnceTheBackupIsDone = new(2026, 12, 24, 6, 0, 8, DateTimeKind.Utc);
@@ -68,6 +75,7 @@ public sealed class RegistryServer : IAsyncLifetime
 
         var clock = ServerClock.StartingAt(JustBefore6AmUtc);
         server = new ContainerBuilder(linuxWithCron)
+            .WithEnvironment("TZ", TimeZoneOtherThanUtc)
             .WithResourceMapping(FilePath.Of("backup.sh"), DirectoryPath.Of(RegistryDirectory), fileMode: Unix.FileMode755)
             .WithResourceMapping(FilePath.Of("backup.cron"), DirectoryPath.Of("/tmp"))
             .WithResourceMapping(clock.FakeTimeSettings, FilePath.Of("/etc/faketimerc"))
