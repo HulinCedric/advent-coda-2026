@@ -47,4 +47,12 @@ public class ABellShould
         => SleighBells.Ring(bell).Last()
             .Should()
             .NotContain("CLANG");
+
+    [Theory]
+    [InlineData(2, "DING-DONG")]
+    [InlineData(4, "DING-DONG-CLANG")]
+    public void Join_Its_Sounds_With_A_Dash_In_The_DING_DONG_CLANG_Order(int bell, string sound)
+        => SleighBells.Ring(bell).Last()
+            .Should()
+            .Be(sound);
 }
