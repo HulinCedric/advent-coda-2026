@@ -12,6 +12,7 @@
     <ItemGroup>
         <Content Include="..\backup.cron" Link="backup.cron" CopyToOutputDirectory="PreserveNewest" />
         <Content Include="..\backup.sh" Link="backup.sh" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="..\install-backup.sh" Link="install-backup.sh" CopyToOutputDirectory="PreserveNewest" />
         <None Update="server\Dockerfile" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
 
