@@ -9,5 +9,5 @@ public class EveryBellShould
         => SleighBells.Ring(10)
             .Should()
             .HaveCount(10)
-            .And.AllSatisfy(sound => sound.Should().Contain("DING"));
+            .And.AllSatisfy(sound => sound.Should().StartWith("DING"));
 }
