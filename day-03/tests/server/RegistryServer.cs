@@ -35,15 +35,17 @@ public sealed class RegistryServer : IAsyncLifetime
     {
         await linuxWithCron.CreateAsync();
 
-        var clock = ServerClock.StartingAt(JustBefore6AmUtc);
         server = new ContainerBuilder(linuxWithCron)
             .WithEnvironment("TZ", TimeZoneOtherThanUtc)
             .WithResourceMapping(FilePath.Of("backup.sh"), DirectoryPath.Of(RegistryDirectory), fileMode: Unix.FileMode755)
             .WithResourceMapping(FilePath.Of("backup.cron"), DirectoryPath.Of("/tmp"))
-            .WithResourceMapping(clock.FakeTimeSettings, FilePath.Of("/etc/faketimerc"))
             .WithResourceMapping(ServerClock.FakeTimeForEveryProcess, FilePath.Of("/etc/ld.so.preload"))
             .Build();
         await server.StartAsync();
+
+        var clock = ServerClock.StartingAt(JustBefore6AmUtc);
+        await server.CopyAsync(clock.FakeTimeSettings, "/etc/faketimerc");
+        await server.ExecAsync(["sh", "-c", "crontab /tmp/backup.cron && crond"]);
 
         await clock.WaitUntil(OnceTheBackupIsDone);
     }
