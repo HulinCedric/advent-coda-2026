@@ -1,2 +1,0 @@
-CRON_TZ=UTC
-0 6 * * * cd /opt/registry && ./backup.sh >> backup.log

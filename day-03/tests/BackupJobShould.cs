@@ -5,11 +5,9 @@ namespace Day03.Tests;
 
 public class BackupJobShould(RegistryServer server) : IClassFixture<RegistryServer>
 {
-    private static CronJob TheBackupJob => CronJob.ReadFrom("backup.cron");
-
     [Fact]
-    public void Run_Every_Day_At_6_AM()
-        => TheBackupJob.Entry
+    public async Task Run_Every_Day_At_6_AM()
+        => (await server.InstalledBackupJob()).Entry
             .Should()
             .StartWith(new CronBuilder().Daily(hour: 6).Build());
 

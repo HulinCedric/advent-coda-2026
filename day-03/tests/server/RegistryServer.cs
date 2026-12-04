@@ -9,6 +9,7 @@ public sealed class RegistryServer : IAsyncLifetime
 {
     private const string RegistryDirectory = "/opt/registry";
     private const string TimeZoneOtherThanUtc = "Europe/Paris";
+    private const string InstalledCronJob = "/etc/cron.d/santa-registry-backup";
 
     private static readonly DateTime JustBefore6AmUtc = new(2026, 12, 24, 5, 59, 52, DateTimeKind.Utc);
     private static readonly DateTime OnceTheBackupIsDone = new(2026, 12, 24, 6, 0, 8, DateTimeKind.Utc);
@@ -25,6 +26,12 @@ public sealed class RegistryServer : IAsyncLifetime
         return listing.Stdout.Split('\n', StringSplitOptions.RemoveEmptyEntries);
     }
 
+    public async Task<CronJob> InstalledBackupJob()
+    {
+        var crontab = await server.ExecAsync(["cat", InstalledCronJob]);
+        return CronJob.ReadFrom(crontab.Stdout);
+    }
+
     public async Task<string> BackupLog()
     {
         var log = await server.ExecAsync(["cat", $"{RegistryDirectory}/backup.log"]);
@@ -35,15 +42,17 @@ public sealed class RegistryServer : IAsyncLifetime
     {
         await linuxWithCron.CreateAsync();
 
-        var clock = ServerClock.StartingAt(JustBefore6AmUtc);
         server = new ContainerBuilder(linuxWithCron)
             .WithEnvironment("TZ", TimeZoneOtherThanUtc)
             .WithResourceMapping(FilePath.Of("backup.sh"), DirectoryPath.Of(RegistryDirectory), fileMode: Unix.FileMode755)
-            .WithResourceMapping(FilePath.Of("backup.cron"), DirectoryPath.Of("/tmp"))
-            .WithResourceMapping(clock.FakeTimeSettings, FilePath.Of("/etc/faketimerc"))
+            .WithResourceMapping(FilePath.Of("install-backup.sh"), DirectoryPath.Of(RegistryDirectory), fileMode: Unix.FileMode755)
             .WithResourceMapping(ServerClock.FakeTimeForEveryProcess, FilePath.Of("/etc/ld.so.preload"))
             .Build();
         await server.StartAsync();
+
+        var clock = ServerClock.StartingAt(JustBefore6AmUtc);
+        await server.CopyAsync(clock.FakeTimeSettings, "/etc/faketimerc");
+        await server.ExecAsync(["sh", "-c", $"{RegistryDirectory}/install-backup.sh && crond"]);
 
         await clock.WaitUntil(OnceTheBackupIsDone);
     }
