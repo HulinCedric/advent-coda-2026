@@ -12,3 +12,4 @@ Les énoncés et le code de départ proviennent de [codadvent.fr](https://codadv
 | 01       | [Le message sous la surface](day-01/README.md) | Décoder la suite binaire trouvée dans l'enveloppe. | C# |
 | 02       | [Le registre corrompu](day-02/README.md) | Redonner du sens au code du registre des enfants, sans changer son comportement. | C# |
 | 03       | [Une histoire de sauvegarde](day-03/README.md) | Automatiser la sauvegarde quotidienne du registre des enfants. | Bash |
+| 04       | [Un rythme instable](day-04/README.md) | Rétablir le rythme des clochettes du traîneau. | C# |
