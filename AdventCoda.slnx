@@ -22,7 +22,6 @@
   </Folder>
   <Folder Name="/Chapitre 4 - Un rythme instable/">
     <File Path="day-04/README.md" />
-    <File Path="day-04/clochettes" />
     <Project Path="day-04/src/Day04.csproj" />
     <Project Path="day-04/tests/Day04.Tests.csproj" />
   </Folder>
