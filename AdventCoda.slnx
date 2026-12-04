@@ -20,4 +20,10 @@
     <File Path="day-03/install-backup.sh" />
     <Project Path="day-03/tests/Day03.Tests.csproj" />
   </Folder>
+  <Folder Name="/Chapitre 4 - Un rythme instable/">
+    <File Path="day-04/README.md" />
+    <File Path="day-04/clochettes" />
+    <Project Path="day-04/src/Day04.csproj" />
+    <Project Path="day-04/tests/Day04.Tests.csproj" />
+  </Folder>
 </Solution>
