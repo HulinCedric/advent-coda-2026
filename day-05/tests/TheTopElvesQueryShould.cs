@@ -51,11 +51,13 @@ public sealed class WorkshopsQuery(string connectionString)
         return ToWorkshops(topElves);
     }
 
-    private static IEnumerable<Workshop> ToWorkshops(IEnumerable<TopElfRow> topElves) =>
-        topElves.GroupBy(topElf => topElf.Workshop, ToWorkshop);
+    private static IEnumerable<Workshop> ToWorkshops(IEnumerable<TopElfRow> topElves)
+        => topElves.GroupBy(topElf => topElf.Workshop, ToWorkshop);
 
-    private static Workshop ToWorkshop(string workshop, IEnumerable<TopElfRow> topElvesOfWorkshop) =>
-        new(workshop, topElvesOfWorkshop.Select(topElf => new Elf(topElf.ElfName, topElf.TotalScore, topElf.LastProductionDate)));
+    private static Workshop ToWorkshop(string workshop, IEnumerable<TopElfRow> topElvesOfWorkshop)
+        => new(
+            workshop,
+            topElvesOfWorkshop.Select(topElf => new Elf(topElf.ElfName, topElf.TotalScore, topElf.LastProductionDate)));
 
     private sealed record TopElfRow(string Workshop, string ElfName, long TotalScore, string LastProductionDate);
 }
