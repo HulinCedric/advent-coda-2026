@@ -28,5 +28,6 @@
   <Folder Name="/Chapitre 5 - Un classement sous influence/">
     <File Path="day-05/README.md" />
     <File Path="day-05/workshops.db" />
+    <Project Path="day-05/tests/Day05.Tests.csproj" />
   </Folder>
 </Solution>
