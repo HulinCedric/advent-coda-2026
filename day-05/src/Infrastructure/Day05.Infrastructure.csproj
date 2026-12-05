@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <PackageReference Include="Dapper" />
+        <PackageReference Include="Microsoft.Data.Sqlite" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Core\Day05.Core.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Content Include="..\..\workshops.db" Link="workshops.db" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+
+</Project>
