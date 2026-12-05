@@ -46,7 +46,10 @@ public sealed class WorkshopsQuery(string connectionString)
     private static Workshop ToWorkshop(string workshop, IEnumerable<TopElfRow> topElvesOfWorkshop)
         => new(
             workshop,
-            topElvesOfWorkshop.Select(topElf => new Elf(topElf.elf_name, topElf.total_score, DateOnly.Parse(topElf.last_production_date, CultureInfo.InvariantCulture))));
+            topElvesOfWorkshop.Select(topElf => new Elf(
+                topElf.elf_name,
+                topElf.total_score,
+                DateOnly.Parse(topElf.last_production_date, CultureInfo.InvariantCulture))));
 
     [SuppressMessage("ReSharper", "InconsistentNaming", Justification = "Mirrors the query's column names for Dapper")]
     private sealed record TopElfRow(string workshop, string elf_name, long total_score, string last_production_date);
