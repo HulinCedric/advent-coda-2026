@@ -34,10 +34,22 @@ public class TheTopElvesQueryShould
         await using var workshops = new SqliteConnection("Data Source=workshops.db;Mode=ReadOnly");
 
         DefaultTypeMap.MatchNamesWithUnderscores = true;
-        var topElves = await workshops.QueryAsync<TopElf>(TopElvesQuery);
+        var topElves = await workshops.QueryAsync<TopElfRow>(TopElvesQuery);
 
-        await Verify(topElves);
+        var topElvesByWorkshop = ToWorkshops(topElves);
+
+        await Verify(topElvesByWorkshop);
     }
+
+    private static IEnumerable<Workshop> ToWorkshops(IEnumerable<TopElfRow> topElves) =>
+        topElves.GroupBy(topElf => topElf.Workshop, ToWorkshop);
+
+    private static Workshop ToWorkshop(string workshop, IEnumerable<TopElfRow> topElvesOfWorkshop) =>
+        new(workshop, topElvesOfWorkshop.Select(topElf => new Elf(topElf.ElfName, topElf.TotalScore, topElf.LastProductionDate)));
 }
 
-public record TopElf(string Workshop, string ElfName, long TotalScore, string LastProductionDate);
+public record TopElfRow(string Workshop, string ElfName, long TotalScore, string LastProductionDate);
+
+public record Workshop(string Name, IEnumerable<Elf> TopElves);
+
+public record Elf(string Name, long TotalScore, string LastProductionDate);
