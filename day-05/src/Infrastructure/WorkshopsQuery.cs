@@ -26,7 +26,7 @@ public sealed class WorkshopsQuery(string connectionString) : Workshops
                                      from elves
                                          inner join productions on elves.id = productions.elf_id
                                          inner join production_dates on productions.id = production_dates.production_id
-                                     group by elves.workshop, elves.name)
+                                     group by elves.id, elves.workshop, elves.name)
                                where workshop_rank <= 3
                                order by workshop, total_score desc, elf_name
                                """;
