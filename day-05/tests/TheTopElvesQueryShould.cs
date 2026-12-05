@@ -42,21 +42,20 @@ public sealed class WorkshopsQuery(string connectionString)
     {
         await using var workshops = new SqliteConnection(connectionString);
 
-        DefaultTypeMap.MatchNamesWithUnderscores = true;
         var topElves = await workshops.QueryAsync<TopElfRow>(Sql);
 
         return ToWorkshops(topElves);
     }
 
     private static IEnumerable<Workshop> ToWorkshops(IEnumerable<TopElfRow> topElves)
-        => topElves.GroupBy(topElf => topElf.Workshop, ToWorkshop);
+        => topElves.GroupBy(topElf => topElf.workshop, ToWorkshop);
 
     private static Workshop ToWorkshop(string workshop, IEnumerable<TopElfRow> topElvesOfWorkshop)
         => new(
             workshop,
-            topElvesOfWorkshop.Select(topElf => new Elf(topElf.ElfName, topElf.TotalScore, DateOnly.Parse(topElf.LastProductionDate, CultureInfo.InvariantCulture))));
+            topElvesOfWorkshop.Select(topElf => new Elf(topElf.elf_name, topElf.total_score, DateOnly.Parse(topElf.last_production_date, CultureInfo.InvariantCulture))));
 
-    private sealed record TopElfRow(string Workshop, string ElfName, long TotalScore, string LastProductionDate);
+    private sealed record TopElfRow(string workshop, string elf_name, long total_score, string last_production_date);
 }
 
 public sealed record Workshop(string Name, IEnumerable<Elf> TopElves);
