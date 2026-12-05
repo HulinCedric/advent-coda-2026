@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using Dapper;
+using Day05.Core;
 using Microsoft.Data.Sqlite;
 
 namespace Day05.Tests;
@@ -59,7 +60,3 @@ public sealed class WorkshopsQuery(string connectionString)
     [SuppressMessage("ReSharper", "InconsistentNaming", Justification = "Mirrors the query's column names for Dapper")]
     private sealed record TopElfRow(string workshop, string elf_name, long total_score, string last_production_date);
 }
-
-public sealed record Workshop(string Name, IEnumerable<Elf> TopElves);
-
-public sealed record Elf(string Name, long TotalScore, DateOnly LastProductionDate);
