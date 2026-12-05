@@ -48,8 +48,8 @@ public class TheTopElvesQueryShould
         new(workshop, topElvesOfWorkshop.Select(topElf => new Elf(topElf.ElfName, topElf.TotalScore, topElf.LastProductionDate)));
 }
 
-public record TopElfRow(string Workshop, string ElfName, long TotalScore, string LastProductionDate);
+public sealed record TopElfRow(string Workshop, string ElfName, long TotalScore, string LastProductionDate);
 
-public record Workshop(string Name, IEnumerable<Elf> TopElves);
+public sealed record Workshop(string Name, IEnumerable<Elf> TopElves);
 
-public record Elf(string Name, long TotalScore, string LastProductionDate);
+public sealed record Elf(string Name, long TotalScore, string LastProductionDate);
