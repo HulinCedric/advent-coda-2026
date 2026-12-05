@@ -1,3 +1,4 @@
+using System.Globalization;
 using Dapper;
 using Microsoft.Data.Sqlite;
 
@@ -9,7 +10,7 @@ public class TheTopElvesQueryShould
 
     [Fact]
     public async Task Return_The_3_Best_Elves_Of_Each_Workshop()
-        => await Verify(await _workshops.TopElvesOfEachWorkshop());
+        => await Verify(await _workshops.TopElvesOfEachWorkshop()).DontScrubDateTimes();
 }
 
 public sealed class WorkshopsQuery(string connectionString)
@@ -53,11 +54,11 @@ public sealed class WorkshopsQuery(string connectionString)
     private static Workshop ToWorkshop(string workshop, IEnumerable<TopElfRow> topElvesOfWorkshop)
         => new(
             workshop,
-            topElvesOfWorkshop.Select(topElf => new Elf(topElf.ElfName, topElf.TotalScore, topElf.LastProductionDate)));
+            topElvesOfWorkshop.Select(topElf => new Elf(topElf.ElfName, topElf.TotalScore, DateOnly.Parse(topElf.LastProductionDate, CultureInfo.InvariantCulture))));
 
     private sealed record TopElfRow(string Workshop, string ElfName, long TotalScore, string LastProductionDate);
 }
 
 public sealed record Workshop(string Name, IEnumerable<Elf> TopElves);
 
-public sealed record Elf(string Name, long TotalScore, string LastProductionDate);
+public sealed record Elf(string Name, long TotalScore, DateOnly LastProductionDate);
