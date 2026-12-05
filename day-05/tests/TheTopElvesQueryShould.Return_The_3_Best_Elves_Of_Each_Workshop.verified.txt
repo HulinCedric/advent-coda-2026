@@ -1,0 +1,162 @@
+﻿[
+  {
+    Name: East-Puzzle,
+    TopElves: [
+      {
+        Name: Max4,
+        TotalScore: 40235,
+        LastProductionDate: 2024-12-30
+      },
+      {
+        Name: Hopper130,
+        TotalScore: 35412,
+        LastProductionDate: 2024-12-31
+      },
+      {
+        Name: Steve84,
+        TotalScore: 33848,
+        LastProductionDate: 2024-12-31
+      }
+    ]
+  },
+  {
+    Name: East-Train,
+    TopElves: [
+      {
+        Name: Lucas56,
+        TotalScore: 41835,
+        LastProductionDate: 2024-12-28
+      },
+      {
+        Name: Joyce6,
+        TotalScore: 36853,
+        LastProductionDate: 2024-12-24
+      },
+      {
+        Name: Nancy39,
+        TotalScore: 35487,
+        LastProductionDate: 2024-12-29
+      }
+    ]
+  },
+  {
+    Name: North-1,
+    TopElves: [
+      {
+        Name: Dustin113,
+        TotalScore: 43148,
+        LastProductionDate: 2024-12-31
+      },
+      {
+        Name: Max83,
+        TotalScore: 33719,
+        LastProductionDate: 2024-12-30
+      },
+      {
+        Name: Eleven54,
+        TotalScore: 33633,
+        LastProductionDate: 2024-12-31
+      }
+    ]
+  },
+  {
+    Name: North-2,
+    TopElves: [
+      {
+        Name: Eleven145,
+        TotalScore: 42600,
+        LastProductionDate: 2024-12-29
+      },
+      {
+        Name: Jonathan68,
+        TotalScore: 38539,
+        LastProductionDate: 2024-12-31
+      },
+      {
+        Name: Steve141,
+        TotalScore: 35380,
+        LastProductionDate: 2024-12-29
+      }
+    ]
+  },
+  {
+    Name: South-Board,
+    TopElves: [
+      {
+        Name: Eleven35,
+        TotalScore: 39772,
+        LastProductionDate: 2024-12-30
+      },
+      {
+        Name: Joyce16,
+        TotalScore: 34989,
+        LastProductionDate: 2024-12-31
+      },
+      {
+        Name: Eleven50,
+        TotalScore: 31945,
+        LastProductionDate: 2024-12-28
+      }
+    ]
+  },
+  {
+    Name: South-Sports,
+    TopElves: [
+      {
+        Name: Lucas51,
+        TotalScore: 36626,
+        LastProductionDate: 2024-12-31
+      },
+      {
+        Name: Jonathan115,
+        TotalScore: 36178,
+        LastProductionDate: 2024-12-31
+      },
+      {
+        Name: Billy42,
+        TotalScore: 35477,
+        LastProductionDate: 2024-12-31
+      }
+    ]
+  },
+  {
+    Name: West-Action,
+    TopElves: [
+      {
+        Name: Jonathan25,
+        TotalScore: 35246,
+        LastProductionDate: 2024-12-31
+      },
+      {
+        Name: Eleven46,
+        TotalScore: 35200,
+        LastProductionDate: 2024-12-29
+      },
+      {
+        Name: Nancy64,
+        TotalScore: 34609,
+        LastProductionDate: 2024-12-30
+      }
+    ]
+  },
+  {
+    Name: West-Doll,
+    TopElves: [
+      {
+        Name: Steve76,
+        TotalScore: 44732,
+        LastProductionDate: 2024-12-31
+      },
+      {
+        Name: Will144,
+        TotalScore: 43567,
+        LastProductionDate: 2024-12-31
+      },
+      {
+        Name: Max74,
+        TotalScore: 40467,
+        LastProductionDate: 2024-12-29
+      }
+    ]
+  }
+]
