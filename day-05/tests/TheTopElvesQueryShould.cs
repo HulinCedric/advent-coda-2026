@@ -8,15 +8,15 @@ public class TheTopElvesQueryShould
     [Fact]
     public async Task Return_The_3_Best_Elves_Of_Each_Workshop()
     {
-        var topElvesQuery = new TopElvesQuery("Data Source=workshops.db;Mode=ReadOnly");
+        var workshops = new WorkshopsQuery("Data Source=workshops.db;Mode=ReadOnly");
 
-        var topElvesByWorkshop = await topElvesQuery.TopElvesOfEachWorkshop();
+        var topElvesByWorkshop = await workshops.TopElvesOfEachWorkshop();
 
         await Verify(topElvesByWorkshop);
     }
 }
 
-public sealed class TopElvesQuery(string connectionString)
+public sealed class WorkshopsQuery(string connectionString)
 {
     //Écrire une **requête SQL** qui retourne pour chaque atelier les 3 meilleurs elfes classés par `total_score` décroissant avec les informations suivantes :
     // 
