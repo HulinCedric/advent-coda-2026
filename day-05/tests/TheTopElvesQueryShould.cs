@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using Dapper;
 using Microsoft.Data.Sqlite;
@@ -55,6 +56,7 @@ public sealed class WorkshopsQuery(string connectionString)
             workshop,
             topElvesOfWorkshop.Select(topElf => new Elf(topElf.elf_name, topElf.total_score, DateOnly.Parse(topElf.last_production_date, CultureInfo.InvariantCulture))));
 
+    [SuppressMessage("ReSharper", "InconsistentNaming", Justification = "Mirrors the query's column names for Dapper")]
     private sealed record TopElfRow(string workshop, string elf_name, long total_score, string last_production_date);
 }
 
