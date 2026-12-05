@@ -5,15 +5,11 @@ namespace Day05.Tests;
 
 public class TheTopElvesQueryShould
 {
+    private readonly WorkshopsQuery _workshops = new("Data Source=workshops.db;Mode=ReadOnly");
+
     [Fact]
     public async Task Return_The_3_Best_Elves_Of_Each_Workshop()
-    {
-        var workshops = new WorkshopsQuery("Data Source=workshops.db;Mode=ReadOnly");
-
-        var topElvesByWorkshop = await workshops.TopElvesOfEachWorkshop();
-
-        await Verify(topElvesByWorkshop);
-    }
+        => await Verify(await _workshops.TopElvesOfEachWorkshop());
 }
 
 public sealed class WorkshopsQuery(string connectionString)
