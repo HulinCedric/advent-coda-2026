@@ -33,8 +33,11 @@ public class TheTopElvesQueryShould
     {
         await using var workshops = new SqliteConnection("Data Source=workshops.db;Mode=ReadOnly");
 
-        var topElves = await workshops.QueryAsync(TopElvesQuery);
+        DefaultTypeMap.MatchNamesWithUnderscores = true;
+        var topElves = await workshops.QueryAsync<TopElf>(TopElvesQuery);
 
-        await Verify(topElves).DontSortDictionaries();
+        await Verify(topElves);
     }
 }
+
+public record TopElf(string Workshop, string ElfName, long TotalScore, string LastProductionDate);

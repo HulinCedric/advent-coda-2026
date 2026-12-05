@@ -1,146 +1,146 @@
 ﻿[
   {
-    workshop: East-Puzzle,
-    elf_name: Max4,
-    total_score: 40235,
-    last_production_date: 2024-12-30
+    Workshop: East-Puzzle,
+    ElfName: Max4,
+    TotalScore: 40235,
+    LastProductionDate: 2024-12-30
   },
   {
-    workshop: East-Puzzle,
-    elf_name: Hopper130,
-    total_score: 35412,
-    last_production_date: 2024-12-31
+    Workshop: East-Puzzle,
+    ElfName: Hopper130,
+    TotalScore: 35412,
+    LastProductionDate: 2024-12-31
   },
   {
-    workshop: East-Puzzle,
-    elf_name: Steve84,
-    total_score: 33848,
-    last_production_date: 2024-12-31
+    Workshop: East-Puzzle,
+    ElfName: Steve84,
+    TotalScore: 33848,
+    LastProductionDate: 2024-12-31
   },
   {
-    workshop: East-Train,
-    elf_name: Lucas56,
-    total_score: 41835,
-    last_production_date: 2024-12-28
+    Workshop: East-Train,
+    ElfName: Lucas56,
+    TotalScore: 41835,
+    LastProductionDate: 2024-12-28
   },
   {
-    workshop: East-Train,
-    elf_name: Joyce6,
-    total_score: 36853,
-    last_production_date: 2024-12-24
+    Workshop: East-Train,
+    ElfName: Joyce6,
+    TotalScore: 36853,
+    LastProductionDate: 2024-12-24
   },
   {
-    workshop: East-Train,
-    elf_name: Nancy39,
-    total_score: 35487,
-    last_production_date: 2024-12-29
+    Workshop: East-Train,
+    ElfName: Nancy39,
+    TotalScore: 35487,
+    LastProductionDate: 2024-12-29
   },
   {
-    workshop: North-1,
-    elf_name: Dustin113,
-    total_score: 43148,
-    last_production_date: 2024-12-31
+    Workshop: North-1,
+    ElfName: Dustin113,
+    TotalScore: 43148,
+    LastProductionDate: 2024-12-31
   },
   {
-    workshop: North-1,
-    elf_name: Max83,
-    total_score: 33719,
-    last_production_date: 2024-12-30
+    Workshop: North-1,
+    ElfName: Max83,
+    TotalScore: 33719,
+    LastProductionDate: 2024-12-30
   },
   {
-    workshop: North-1,
-    elf_name: Eleven54,
-    total_score: 33633,
-    last_production_date: 2024-12-31
+    Workshop: North-1,
+    ElfName: Eleven54,
+    TotalScore: 33633,
+    LastProductionDate: 2024-12-31
   },
   {
-    workshop: North-2,
-    elf_name: Eleven145,
-    total_score: 42600,
-    last_production_date: 2024-12-29
+    Workshop: North-2,
+    ElfName: Eleven145,
+    TotalScore: 42600,
+    LastProductionDate: 2024-12-29
   },
   {
-    workshop: North-2,
-    elf_name: Jonathan68,
-    total_score: 38539,
-    last_production_date: 2024-12-31
+    Workshop: North-2,
+    ElfName: Jonathan68,
+    TotalScore: 38539,
+    LastProductionDate: 2024-12-31
   },
   {
-    workshop: North-2,
-    elf_name: Steve141,
-    total_score: 35380,
-    last_production_date: 2024-12-29
+    Workshop: North-2,
+    ElfName: Steve141,
+    TotalScore: 35380,
+    LastProductionDate: 2024-12-29
   },
   {
-    workshop: South-Board,
-    elf_name: Eleven35,
-    total_score: 39772,
-    last_production_date: 2024-12-30
+    Workshop: South-Board,
+    ElfName: Eleven35,
+    TotalScore: 39772,
+    LastProductionDate: 2024-12-30
   },
   {
-    workshop: South-Board,
-    elf_name: Joyce16,
-    total_score: 34989,
-    last_production_date: 2024-12-31
+    Workshop: South-Board,
+    ElfName: Joyce16,
+    TotalScore: 34989,
+    LastProductionDate: 2024-12-31
   },
   {
-    workshop: South-Board,
-    elf_name: Eleven50,
-    total_score: 31945,
-    last_production_date: 2024-12-28
+    Workshop: South-Board,
+    ElfName: Eleven50,
+    TotalScore: 31945,
+    LastProductionDate: 2024-12-28
   },
   {
-    workshop: South-Sports,
-    elf_name: Lucas51,
-    total_score: 36626,
-    last_production_date: 2024-12-31
+    Workshop: South-Sports,
+    ElfName: Lucas51,
+    TotalScore: 36626,
+    LastProductionDate: 2024-12-31
   },
   {
-    workshop: South-Sports,
-    elf_name: Jonathan115,
-    total_score: 36178,
-    last_production_date: 2024-12-31
+    Workshop: South-Sports,
+    ElfName: Jonathan115,
+    TotalScore: 36178,
+    LastProductionDate: 2024-12-31
   },
   {
-    workshop: South-Sports,
-    elf_name: Billy42,
-    total_score: 35477,
-    last_production_date: 2024-12-31
+    Workshop: South-Sports,
+    ElfName: Billy42,
+    TotalScore: 35477,
+    LastProductionDate: 2024-12-31
   },
   {
-    workshop: West-Action,
-    elf_name: Jonathan25,
-    total_score: 35246,
-    last_production_date: 2024-12-31
+    Workshop: West-Action,
+    ElfName: Jonathan25,
+    TotalScore: 35246,
+    LastProductionDate: 2024-12-31
   },
   {
-    workshop: West-Action,
-    elf_name: Eleven46,
-    total_score: 35200,
-    last_production_date: 2024-12-29
+    Workshop: West-Action,
+    ElfName: Eleven46,
+    TotalScore: 35200,
+    LastProductionDate: 2024-12-29
   },
   {
-    workshop: West-Action,
-    elf_name: Nancy64,
-    total_score: 34609,
-    last_production_date: 2024-12-30
+    Workshop: West-Action,
+    ElfName: Nancy64,
+    TotalScore: 34609,
+    LastProductionDate: 2024-12-30
   },
   {
-    workshop: West-Doll,
-    elf_name: Steve76,
-    total_score: 44732,
-    last_production_date: 2024-12-31
+    Workshop: West-Doll,
+    ElfName: Steve76,
+    TotalScore: 44732,
+    LastProductionDate: 2024-12-31
   },
   {
-    workshop: West-Doll,
-    elf_name: Will144,
-    total_score: 43567,
-    last_production_date: 2024-12-31
+    Workshop: West-Doll,
+    ElfName: Will144,
+    TotalScore: 43567,
+    LastProductionDate: 2024-12-31
   },
   {
-    workshop: West-Doll,
-    elf_name: Max74,
-    total_score: 40467,
-    last_production_date: 2024-12-29
+    Workshop: West-Doll,
+    ElfName: Max74,
+    TotalScore: 40467,
+    LastProductionDate: 2024-12-29
   }
 ]
