@@ -6,7 +6,7 @@ using Microsoft.Data.Sqlite;
 
 namespace Day05.Infrastructure;
 
-public sealed class WorkshopsQuery(string connectionString)
+public sealed class WorkshopsQuery(string connectionString) : IWorkshops
 {
     //Écrire une **requête SQL** qui retourne pour chaque atelier les 3 meilleurs elfes classés par `total_score` décroissant avec les informations suivantes :
     // 
