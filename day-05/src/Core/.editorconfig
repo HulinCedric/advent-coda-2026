@@ -1,0 +1,4 @@
+[*.cs]
+# Ports are named in domain language (Workshops), not with an I prefix
+dotnet_diagnostic.CA1715.severity = none
+resharper_csharp_naming_rule.interfaces = AaBb
