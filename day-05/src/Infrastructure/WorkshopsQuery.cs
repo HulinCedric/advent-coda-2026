@@ -31,7 +31,7 @@ public sealed class WorkshopsQuery(string connectionString)
                                order by workshop, total_score desc
                                """;
 
-    public async Task<IEnumerable<Workshop>> TopElvesOfEachWorkshop()
+    public async Task<IReadOnlyList<Workshop>> TopElvesOfEachWorkshop()
     {
         await using var workshops = new SqliteConnection(connectionString);
 
@@ -40,8 +40,8 @@ public sealed class WorkshopsQuery(string connectionString)
         return ToWorkshops(topElves);
     }
 
-    private static IEnumerable<Workshop> ToWorkshops(IEnumerable<TopElfRow> topElves)
-        => topElves.GroupBy(topElf => topElf.workshop, ToWorkshop);
+    private static IReadOnlyList<Workshop> ToWorkshops(IEnumerable<TopElfRow> topElves)
+        => [.. topElves.GroupBy(topElf => topElf.workshop, ToWorkshop)];
 
     private static Workshop ToWorkshop(string workshop, IEnumerable<TopElfRow> topElvesOfWorkshop)
         => new(
