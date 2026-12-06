@@ -15,22 +15,15 @@ public static class ParserExtensions
         { '✦', 2 }
     };
 
-    private static int ParseToDecimalUnsafe(string input)
-        => input.Reverse()
+    private static Option<int> ParseToDecimal(string input)
+    {
+        if (input.Any(c => !Symbols.ContainsKey(c)))
+            return Option<int>.None;
+
+        return input.Reverse()
             .Select((c, index) => Symbols[c] * (int)Math.Pow(5, index))
             .Sum();
-
-    public static int ToDecimalUnsafe(this string input) => ParseToDecimalUnsafe(input);
-
-    public static Option<int> ToDecimal(this string input)
-    {
-        try
-        {
-            return ParseToDecimalUnsafe(input);
-        }
-        catch
-        {
-            return Option<int>.None;
-        }
     }
+
+    public static Option<int> ToDecimal(this string input) => ParseToDecimal(input);
 }
