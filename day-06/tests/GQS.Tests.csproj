@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <Using Include="Xunit" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\src\GQS.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Content Include="..\gqs.txt" Link="gqs.txt" CopyToOutputDirectory="PreserveNewest"/>
+    </ItemGroup>
+
+</Project>

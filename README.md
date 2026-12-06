@@ -14,3 +14,4 @@ Les énoncés et le code de départ proviennent de [codadvent.fr](https://codadv
 | 03       | [Une histoire de sauvegarde](day-03/README.md) | Automatiser la sauvegarde quotidienne du registre des enfants. | Bash |
 | 04       | [Un rythme instable](day-04/README.md) | Rétablir le rythme des clochettes du traîneau. | C# |
 | 05       | [Un classement sous influence](day-05/README.md) | Classer les meilleurs elfes de chaque atelier. | SQL |
+| 06       | [Un système trop fragile…](day-06/README.md) | Rendre le système GQS robuste face aux lignes corrompues. | C# |
