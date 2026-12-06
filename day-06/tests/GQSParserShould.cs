@@ -1,3 +1,4 @@
+using LanguageExt;
 using NFluent;
 
 namespace GQS.Tests;
@@ -14,6 +15,11 @@ public class GqsParserShould
     [InlineData("✦**", 56)]
     [InlineData("✦00*0❄✦", 31372)]
     public void Parse_GQS_Returns_Its_Decimal_Representation(string gqs, int expectedValue)
-        => Check.That(gqs.ToDecimal())
+        => Check.That(gqs.ToDecimalUnsafe())
             .IsEqualTo(expectedValue);
+
+    [Fact]
+    public void Fail_to_parse_Invalid_GQS()
+        => Check.That("🎄".ToDecimal())
+            .IsEqualTo(Option<int>.None);
 }
