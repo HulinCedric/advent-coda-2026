@@ -1,3 +1,4 @@
+using System.Globalization;
 using LanguageExt;
 using static LanguageExt.Prelude;
 
@@ -12,6 +13,14 @@ public sealed record Report(decimal Average, Seq<Report.LineToFix> LinesToFix)
         return new Report(AverageOfValidValues(parsedLines), LinesToFixAmong(parsedLines));
     }
 
+    public string Print()
+        => $"""
+            ✅ Moyenne des GQS valides : {Average.ToString("0.0", CultureInfo.InvariantCulture)}
+
+            {LinesToFix.Count} lignes à corriger :
+            {string.Join('\n', LinesToFix.Map(line => line.Print()))}
+            """;
+
     private static Seq<ParsedLine> Parse(string[] lines)
         => toSeq(lines).Map((content, index) => new ParsedLine(index + 1, content, content.ToDecimal()));
 
@@ -23,7 +32,10 @@ public sealed record Report(decimal Average, Seq<Report.LineToFix> LinesToFix)
             .Filter(line => line.Value.IsNone)
             .Map(line => new LineToFix(line.Number, line.Content));
 
-    public sealed record LineToFix(int Number, string Content);
+    public sealed record LineToFix(int Number, string Content)
+    {
+        public string Print() => $"    Ligne {Number} : {Content}";
+    }
 
     private sealed record ParsedLine(int Number, string Content, Option<decimal> Value);
 }
