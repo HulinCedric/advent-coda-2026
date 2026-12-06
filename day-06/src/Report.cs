@@ -22,7 +22,11 @@ public sealed record Report(decimal Average, Seq<Report.LineToFix> LinesToFix)
             """;
 
     private static Seq<ParsedLine> Parse(string[] lines)
-        => toSeq(lines).Map((content, index) => new ParsedLine(index + 1, content, content.ToDecimal()));
+        => toSeq(lines)
+            .Map((content, index) => new ParsedLine(
+                Number: index + 1,
+                Content: content,
+                Value: content.ToDecimal()));
 
     private static decimal AverageOfValidValues(Seq<ParsedLine> parsedLines)
         => parsedLines.Map(line => line.Value).Somes().Kind().Average();
