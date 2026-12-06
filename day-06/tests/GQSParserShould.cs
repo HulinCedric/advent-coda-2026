@@ -19,8 +19,10 @@ public class GqsParserShould
         => Check.That(gqs.ToDecimal())
             .IsEqualTo(Some(expectedValue));
 
-    [Fact]
-    public void Fail_to_parse_Invalid_GQS()
-        => Check.That("🎄".ToDecimal())
+    [Theory]
+    [InlineData("🎄")]
+    [InlineData("☃❄0*✦🎄")]
+    public void Fail_to_parse_Invalid_GQS(string invalidGqs)
+        => Check.That(invalidGqs.ToDecimal())
             .IsEqualTo(Option<int>.None);
 }
