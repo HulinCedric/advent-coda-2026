@@ -20,6 +20,16 @@ public class ReportShould
     }
 
     [Fact]
+    public void Compute_an_average_of_zero_when_no_line_is_valid()
+    {
+        var lines = new[] { CorruptedLine };
+
+        var report = Report.From(lines);
+
+        Check.That(report.Average).IsEqualTo(0m);
+    }
+
+    [Fact]
     public void List_the_lines_to_fix_with_their_number()
     {
         var lines = new[] { TwentyFive, CorruptedLine, Five };
@@ -27,6 +37,16 @@ public class ReportShould
         var report = Report.From(lines);
 
         Check.That(report.LinesToFix).IsEqualTo(Seq(new Report.LineToFix(2, CorruptedLine)));
+    }
+
+    [Fact]
+    public void List_the_lines_to_fix_even_when_no_line_is_valid()
+    {
+        var lines = new[] { CorruptedLine };
+
+        var report = Report.From(lines);
+
+        Check.That(report.LinesToFix).IsEqualTo(Seq(new Report.LineToFix(1, CorruptedLine)));
     }
 
     [Fact]
