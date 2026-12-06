@@ -1,0 +1,29 @@
+using LanguageExt;
+using static LanguageExt.Prelude;
+
+namespace GQS;
+
+public sealed record Report(decimal Average, Seq<Report.LineToFix> LinesToFix)
+{
+    public static Report From(string[] lines)
+    {
+        var parsedLines = Parse(lines);
+
+        return new Report(AverageOfValidValues(parsedLines), LinesToFixAmong(parsedLines));
+    }
+
+    private static Seq<ParsedLine> Parse(string[] lines)
+        => toSeq(lines).Map((content, index) => new ParsedLine(index + 1, content, content.ToDecimal()));
+
+    private static decimal AverageOfValidValues(Seq<ParsedLine> parsedLines)
+        => parsedLines.Map(line => line.Value).Somes().Kind().Average();
+
+    private static Seq<LineToFix> LinesToFixAmong(Seq<ParsedLine> parsedLines)
+        => parsedLines
+            .Filter(line => line.Value.IsNone)
+            .Map(line => new LineToFix(line.Number, line.Content));
+
+    public sealed record LineToFix(int Number, string Content);
+
+    private sealed record ParsedLine(int Number, string Content, Option<decimal> Value);
+}
