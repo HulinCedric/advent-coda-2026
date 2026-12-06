@@ -1,5 +1,4 @@
-using NFluent;
-using static LanguageExt.Prelude;
+using FluentAssertions;
 
 namespace GQS.Tests;
 
@@ -16,7 +15,7 @@ public class ReportShould
 
         var report = Report.From(lines);
 
-        Check.That(report.Average).IsEqualTo(15m);
+        report.Average.Should().Be(15m);
     }
 
     [Fact]
@@ -26,7 +25,7 @@ public class ReportShould
 
         var report = Report.From(lines);
 
-        Check.That(report.Average).IsEqualTo(0m);
+        report.Average.Should().Be(0m);
     }
 
     [Fact]
@@ -36,7 +35,7 @@ public class ReportShould
 
         var report = Report.From(lines);
 
-        Check.That(report.LinesToFix).IsEqualTo(Seq(new Report.LineToFix(2, CorruptedLine)));
+        report.LinesToFix.Should().Equal(new Report.LineToFix(2, CorruptedLine));
     }
 
     [Fact]
@@ -46,7 +45,7 @@ public class ReportShould
 
         var report = Report.From(lines);
 
-        Check.That(report.LinesToFix).IsEqualTo(Seq(new Report.LineToFix(1, CorruptedLine)));
+        report.LinesToFix.Should().Equal(new Report.LineToFix(1, CorruptedLine));
     }
 
     [Fact]
