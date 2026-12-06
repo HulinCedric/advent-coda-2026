@@ -32,4 +32,10 @@
     <Project Path="day-05/src/Infrastructure/Day05.Infrastructure.csproj" />
     <Project Path="day-05/tests/Day05.Tests.csproj" />
   </Folder>
+  <Folder Name="/Chapitre 6 - Un système trop fragile…/">
+    <File Path="day-06/README.md" />
+    <File Path="day-06/gqs.txt" />
+    <Project Path="day-06/src/GQS.csproj" />
+    <Project Path="day-06/tests/GQS.Tests.csproj" />
+  </Folder>
 </Solution>
