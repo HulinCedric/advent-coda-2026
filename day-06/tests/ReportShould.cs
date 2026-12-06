@@ -35,7 +35,7 @@ public class ReportShould
 
         var report = Report.From(lines);
 
-        report.LinesToFix.Should().Equal(new Report.LineToFix(2, CorruptedLine));
+        report.LinesToFix.Should().BeEquivalentTo([new Report.LineToFix(2, CorruptedLine)]);
     }
 
     [Fact]
@@ -45,7 +45,7 @@ public class ReportShould
 
         var report = Report.From(lines);
 
-        report.LinesToFix.Should().Equal(new Report.LineToFix(1, CorruptedLine));
+        report.LinesToFix.Should().BeEquivalentTo([new Report.LineToFix(1, CorruptedLine)]);
     }
 
     [Fact]

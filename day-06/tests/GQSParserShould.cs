@@ -15,7 +15,7 @@ public class GqsParserShould
     [InlineData("✦00*0❄✦", 31372)]
     [InlineData("*00000000000000000000000", 11920928955078125)]
     public void Parse_GQS_Returns_Its_Decimal_Representation(string gqs, decimal expectedValue)
-        => gqs.ToDecimal().Should().BeSome(expectedValue);
+        => gqs.ToDecimal().Should().Be(expectedValue);
 
     [Theory]
     [InlineData("🎄")]

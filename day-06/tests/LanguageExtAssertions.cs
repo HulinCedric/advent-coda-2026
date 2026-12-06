@@ -15,12 +15,12 @@ public static class LanguageExtAssertions
 
 public sealed class OptionAssertions<T>(Option<T> subject, AssertionChain chain)
 {
-    public AndConstraint<OptionAssertions<T>> BeSome(T expected, string because = "", params object[] becauseArgs)
+    public AndConstraint<OptionAssertions<T>> Be(T expected, string because = "", params object[] becauseArgs)
     {
         chain
             .BecauseOf(because, becauseArgs)
             .ForCondition(subject.Equals(Some(expected)))
-            .FailWith("Expected {context:option} to be Some({0}){reason}, but found {1}.", expected, subject);
+            .FailWith("Expected {context:option} to be {0}{reason}, but found {1}.", expected, subject);
 
         return new AndConstraint<OptionAssertions<T>>(this);
     }
