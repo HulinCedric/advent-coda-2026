@@ -12,4 +12,8 @@
         <ProjectReference Include="..\src\GQS.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+        <Content Include="..\gqs.txt" Link="gqs.txt" CopyToOutputDirectory="PreserveNewest"/>
+    </ItemGroup>
+
 </Project>
