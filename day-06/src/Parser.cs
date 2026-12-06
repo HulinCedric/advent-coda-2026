@@ -14,15 +14,15 @@ public static class ParserExtensions
         ('*', 1),
         ('✦', 2));
 
-    private static Option<int> ParseToDecimal(string input)
+    private static Option<decimal> ParseToDecimal(string input)
         => toSeq(input)
             .Traverse(symbol => Symbols.Find(symbol))
             .Map(digits => digits.Rev().Map(PlaceValue).Kind().Sum())
             .As();
 
-    private static int PlaceValue(int digit, int position) => digit * Power(position);
+    private static decimal PlaceValue(int digit, int position) => digit * Power(position);
 
-    private static int Power(int position) => (int)Math.Pow(Base, position);
+    private static decimal Power(int position) => (decimal)Math.Pow(Base, position);
 
-    public static Option<int> ToDecimal(this string input) => ParseToDecimal(input);
+    public static Option<decimal> ToDecimal(this string input) => ParseToDecimal(input);
 }
