@@ -1,3 +1,4 @@
+using System.Numerics;
 using LanguageExt;
 using static LanguageExt.Prelude;
 
@@ -22,7 +23,7 @@ public static class ParserExtensions
 
     private static decimal PlaceValue(int digit, int position) => digit * Power(position);
 
-    private static decimal Power(int position) => (decimal)Math.Pow(Base, position);
+    private static decimal Power(int position) => (decimal)BigInteger.Pow(Base, position);
 
     public static Option<decimal> ToDecimal(this string input) => ParseToDecimal(input);
 }
