@@ -9,7 +9,7 @@
     <PackageVersion Include="Microsoft.Data.Sqlite" Version="11.0.0" />
     <PackageVersion Include="Soenneker.Cron.Builder" Version="11.0.398" />
     <PackageVersion Include="Testcontainers" Version="4.17.0" />
-    <PackageVersion Include="Verify.XunitV3" Version="33.8.0" />
+    <PackageVersion Include="Verify.XunitV3" Version="33.9.0" />
     <PackageVersion Include="xunit.v3" Version="4.0.4" />
   </ItemGroup>
 </Project>
