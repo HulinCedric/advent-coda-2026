@@ -1,0 +1,5 @@
+﻿✅ Moyenne des GQS valides : 15.0
+
+2 lignes à corriger :
+    Ligne 2 : 🎄abc
+    Ligne 4 : ☃❄1

@@ -28,4 +28,24 @@ public class ReportShould
 
         Check.That(report.LinesToFix).IsEqualTo(Seq(new Report.LineToFix(2, CorruptedLine)));
     }
+
+    [Fact]
+    public Task Print_the_average_and_the_lines_to_fix()
+    {
+        var lines = new[] { TwentyFive, "🎄abc", Five, "☃❄1" };
+
+        var report = Report.From(lines);
+
+        return Verify(report.Print());
+    }
+
+    [Fact]
+    public Task Print_the_report_of_the_GQS_file()
+    {
+        var lines = File.ReadAllLines("gqs.txt");
+
+        var report = Report.From(lines);
+
+        return Verify(report.Print());
+    }
 }
