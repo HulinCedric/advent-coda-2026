@@ -1,0 +1,4 @@
+[*.cs]
+# The starter is kept as provided: RepairEvent's Object parameter and the Program class
+dotnet_diagnostic.CA1720.severity = none
+dotnet_diagnostic.CA1852.severity = none

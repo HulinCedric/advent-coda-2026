@@ -15,3 +15,4 @@ Les énoncés et le code de départ proviennent de [codadvent.fr](https://codadv
 | 04       | [Un rythme instable](day-04/README.md) | Rétablir le rythme des clochettes du traîneau. | C# |
 | 05       | [Un classement sous influence](day-05/README.md) | Classer les meilleurs elfes de chaque atelier. | SQL |
 | 06       | [Un système trop fragile…](day-06/README.md) | Rendre le système GQS robuste face aux lignes corrompues. | C# |
+| 07       | [Une disparition ?](day-07/README.md) | Identifier l’anomalie temporelle qui provoque la disparition de Tiko. | C# |
