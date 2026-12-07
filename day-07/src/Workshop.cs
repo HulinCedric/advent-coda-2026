@@ -23,5 +23,5 @@ public class Workshop(TimeProvider timeProvider)
 
     public IReadOnlyList<IWorkshopEvent> Events => _events.AsReadOnly();
 
-    private DateTime Now() => timeProvider.GetLocalNow().DateTime;
+    private DateTimeOffset Now() => timeProvider.GetLocalNow();
 }

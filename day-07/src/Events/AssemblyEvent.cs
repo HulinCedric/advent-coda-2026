@@ -1,7 +1,7 @@
 namespace Workshop.Events;
 
 public record AssemblyEvent(
-    DateTime Timestamp,
+    DateTimeOffset Timestamp,
     string Elf,
     int Quantity,
     string Toy
