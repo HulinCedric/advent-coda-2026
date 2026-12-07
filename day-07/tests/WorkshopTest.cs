@@ -1,3 +1,5 @@
+using FluentAssertions;
+
 namespace Workshop.Tests;
 
 public class WorkshopTest
@@ -39,7 +41,7 @@ public class WorkshopTest
     }
 
     [Fact]
-    public Task Discover_timeline()
+    public void All_events_should_be_in_utc()
     {
         _workshop.Login(Tiko);
         _workshop.Assemble(Tiko, 1, "train");
@@ -49,10 +51,6 @@ public class WorkshopTest
         _workshop.Repair(Brum, "traîneau");
         _workshop.Logout(Tiko);
 
-
-        // Reveal :
-        // Timestamp: 2026-12-07 09:51:08.217572 Local,
-        // Timestamp: 2026-12-07 08:51:08.217572 Utc,
-        return Verify(_workshop.Events).DontScrubDateTimes();
+        _workshop.Events.Should().AllSatisfy(@event => @event.Timestamp.Kind.Should().Be(DateTimeKind.Utc));
     }
 }
