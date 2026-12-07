@@ -41,7 +41,7 @@ public class WorkshopTest
     }
 
     [Fact]
-    public void All_events_should_be_in_utc()
+    public void Timeline_should_keep_events_in_chronological_order()
     {
         _workshop.Login(Tiko);
         _workshop.Assemble(Tiko, 1, "train");
@@ -51,6 +51,6 @@ public class WorkshopTest
         _workshop.Repair(Brum, "traîneau");
         _workshop.Logout(Tiko);
 
-        _workshop.Events.Should().AllSatisfy(@event => @event.Timestamp.Kind.Should().Be(DateTimeKind.Utc));
+        _workshop.Events.Should().BeInAscendingOrder(@event => @event.Timestamp);
     }
 }
