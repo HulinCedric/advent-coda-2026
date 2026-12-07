@@ -37,4 +37,22 @@ public class WorkshopTest
         Assert.Contains("Tiko a assemblé 1 train", lines[1]);
         Assert.Contains("Tiko s’est déconnecté", lines[2]);
     }
+
+    [Fact]
+    public Task Discover_timeline()
+    {
+        _workshop.Login(Tiko);
+        _workshop.Assemble(Tiko, 1, "train");
+        _workshop.Login(Luma);
+        _workshop.PackageToys(Luma, 3, "poupées");
+        _workshop.Login(Brum);
+        _workshop.Repair(Brum, "traîneau");
+        _workshop.Logout(Tiko);
+
+
+        // Reveal :
+        // Timestamp: 2026-12-07 09:51:08.217572 Local,
+        // Timestamp: 2026-12-07 08:51:08.217572 Utc,
+        return Verify(_workshop.Events).DontScrubDateTimes();
+    }
 }
