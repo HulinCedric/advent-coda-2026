@@ -38,4 +38,9 @@
     <Project Path="day-06/src/GQS.csproj" />
     <Project Path="day-06/tests/GQS.Tests.csproj" />
   </Folder>
+  <Folder Name="/Chapitre 7 - Une disparition/">
+    <File Path="day-07/README.md" />
+    <Project Path="day-07/src/Workshop.csproj" />
+    <Project Path="day-07/tests/Workshop.Tests.csproj" />
+  </Folder>
 </Solution>
