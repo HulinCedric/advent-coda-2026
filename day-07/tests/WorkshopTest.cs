@@ -8,7 +8,7 @@ public class WorkshopTest
     private const string Luma = "Luma";
     private const string Brum = "Brum";
 
-    private readonly Workshop _workshop = new(TimeProvider.System);
+    private readonly Workshop _workshop = new(new ParisTimeProvider());
 
     [Fact]
     public void Timeline_should_contain_all_business_events()
@@ -53,4 +53,10 @@ public class WorkshopTest
 
         _workshop.Events.Should().BeInAscendingOrder(@event => @event.Timestamp);
     }
+}
+
+file sealed class ParisTimeProvider : TimeProvider
+{
+    public override TimeZoneInfo LocalTimeZone { get; } =
+        TimeZoneInfo.FindSystemTimeZoneById("Europe/Paris");
 }
