@@ -53,10 +53,30 @@ public class WorkshopTest
 
         _workshop.Events.Should().BeInAscendingOrder(@event => @event.Timestamp);
     }
+
+    [Fact]
+    public void Timeline_should_print_events_at_the_workshop_local_time()
+    {
+        var nineAmUtc = new DateTimeOffset(2026, 12, 24, 9, 0, 0, TimeSpan.Zero);
+        var workshop = new Workshop(new StoppedParisTimeProvider(nineAmUtc));
+
+        workshop.Login(Tiko);
+        workshop.Logout(Tiko);
+
+        workshop.Events
+            .Select(@event => @event.ToString())
+            .Should()
+            .Equal("[10:00:00] Tiko s’est connecté", "[10:00:00] Tiko s’est déconnecté");
+    }
 }
 
-file sealed class ParisTimeProvider : TimeProvider
+file class ParisTimeProvider : TimeProvider
 {
     public override TimeZoneInfo LocalTimeZone { get; } =
         TimeZoneInfo.FindSystemTimeZoneById("Europe/Paris");
+}
+
+file sealed class StoppedParisTimeProvider(DateTimeOffset utcNow) : ParisTimeProvider
+{
+    public override DateTimeOffset GetUtcNow() => utcNow;
 }

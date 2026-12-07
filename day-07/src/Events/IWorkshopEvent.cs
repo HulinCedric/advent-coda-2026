@@ -2,6 +2,6 @@ namespace Workshop.Events;
 
 public interface IWorkshopEvent
 {
-    DateTime Timestamp { get; }
+    DateTimeOffset Timestamp { get; }
     string Elf { get; }
 }
