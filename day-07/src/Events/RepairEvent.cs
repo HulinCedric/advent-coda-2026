@@ -1,7 +1,7 @@
 namespace Workshop.Events;
 
 public record RepairEvent(
-    DateTime Timestamp,
+    DateTimeOffset Timestamp,
     string Elf,
     string Object
 ) : IWorkshopEvent
