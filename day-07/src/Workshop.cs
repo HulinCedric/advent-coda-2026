@@ -2,7 +2,7 @@ using Workshop.Events;
 
 namespace Workshop;
 
-public class Workshop
+public class Workshop(TimeProvider timeProvider)
 {
     private readonly List<IWorkshopEvent> _events = [];
 
@@ -23,5 +23,5 @@ public class Workshop
 
     public IReadOnlyList<IWorkshopEvent> Events => _events.AsReadOnly();
 
-    private static DateTime Now() => DateTime.Now;
+    private DateTime Now() => timeProvider.GetLocalNow().DateTime;
 }

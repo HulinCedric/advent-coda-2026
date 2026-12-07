@@ -8,7 +8,7 @@ class Program
 
     public static void Main(string[] args)
     {
-        var workshop = new Workshop();
+        var workshop = new Workshop(TimeProvider.System);
 
         workshop.Login(Luma);
 

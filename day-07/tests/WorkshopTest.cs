@@ -8,7 +8,7 @@ public class WorkshopTest
     private const string Luma = "Luma";
     private const string Brum = "Brum";
 
-    private readonly Workshop _workshop = new();
+    private readonly Workshop _workshop = new(TimeProvider.System);
 
     [Fact]
     public void Timeline_should_contain_all_business_events()
