@@ -44,6 +44,7 @@ Alors l’état déduit est RÉVEIL
 
 - 🟩 L’exemple où la température monte de -12 à -4 : `-12, -8, -4` → RÉVEIL
 - 🟩 L’exemple où la température reste à -12 : `-12, -12, -12` → pas RÉVEIL
+- 🟩 L’exemple où la température monte un peu en restant positive : `1, 2, 3` → RÉVEIL
 
 ### 🟥 Questions
 
@@ -64,6 +65,8 @@ Alors l’état déduit est OUVERTURE
 ### 🟦 Règle : une séquence est OUVERTURE quand ses températures sont fortement croissantes
 
 - 🟩 L’exemple où la température monte de -4 à 6 : `-4, 0, 6` → OUVERTURE
+- 🟩 L’exemple où la température monte beaucoup sans devenir positive : `-20, -10, 0` → OUVERTURE
+- 🟩 L’exemple où la température monte un peu en restant positive : `1, 2, 3` → pas OUVERTURE
 
 ## 🟨 US4 — Reconnaître une stabilité active
 
