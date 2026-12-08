@@ -121,3 +121,37 @@ Alors l’état déduit est DANGER
 ### 🟥 Questions
 
 - `6, 0, -6` chute sans montée avant : son état DANGER est déduit, pas confirmé. Est-ce un DANGER ? Et à partir de quand une chute est-elle brutale ?
+
+## Outcome
+
+### Règles affinées
+
+| État | Règle |
+|------|-------|
+| DORMANT | trois températures identiques et non élevées |
+| RÉVEIL | températures strictement croissantes, écart total sous le seuil critique |
+| OUVERTURE | températures strictement croissantes, écart total qui atteint le seuil critique |
+| STABLE | trois températures identiques et élevées |
+| DANGER | variation ascendante suivie d’une chute brutale |
+
+### Exemples clés
+
+| Séquence | État | Pourquoi |
+|----------|------|----------|
+| `-12, -12, -12` | DORMANT | identiques, sous 6 |
+| `6, 6, 6` | STABLE | identiques, à partir de 6 |
+| `-12, -8, -4` | RÉVEIL | écart total 8, sous le seuil critique |
+| `-9, -5, 0` | RÉVEIL | écart total 9, juste sous le seuil critique |
+| `-4, 0, 6` | OUVERTURE | écart total 10, atteint le seuil critique |
+| `0, 6, -6` | DANGER | monte puis chute |
+
+### Compréhension partagée
+
+- Ce n’est pas la température brute qui compte, mais son évolution : variation, écart total, chute.
+- Deux valeurs portent les frontières : la température élevée (6) et le seuil critique (10).
+
+### À faire confirmer par les lutins
+
+- Les états du tableau sont déduits, pas confirmés : les valeurs 6 et 10 viennent chacune d’un seul exemple.
+- À partir de quand une chute est-elle brutale, et `6, 0, -6` est-elle un DANGER sans montée avant ?
+- Quel état donner à une séquence qui ne suit aucune règle, comme `6, 7, 6` ou `-12, -8, -10` ?
