@@ -9,6 +9,7 @@
 - **Montée** : séquence dont les températures sont strictement croissantes.
 - **Seuil critique** : écart total à partir duquel une montée est forte ; il vaut 10.
 - **Température élevée** : température d’au moins 6.
+- **Température froide** : température sous 6.
 - **Chute brutale** : variation descendante d’au moins 12.
 - **Inversion brutale** : variation ascendante suivie d’une chute brutale.
 - **État** : description qualitative de la zone selon la séquence (DORMANT, RÉVEIL, OUVERTURE, STABLE, DANGER).
@@ -25,7 +26,7 @@ Quand aucune variation n’est observée
 Alors l’état déduit est DORMANT
 ```
 
-### 🟦 Règle : une séquence constante non élevée est DORMANT
+### 🟦 Règle : une séquence constante froide est DORMANT
 
 - 🟩 L’exemple où la température reste à -12 : `-12, -12, -12` → DORMANT
 - 🟩 L’exemple où la température monte : `-12, -8, -4` → pas DORMANT
@@ -140,7 +141,7 @@ Alors l’état déduit est DANGER
 
 | État | Règle |
 |------|-------|
-| DORMANT | séquence constante non élevée |
+| DORMANT | séquence constante froide |
 | RÉVEIL | montée dont l’écart total reste sous le seuil critique |
 | OUVERTURE | montée dont l’écart total atteint le seuil critique |
 | STABLE | séquence constante élevée |
