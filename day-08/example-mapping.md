@@ -145,7 +145,7 @@ Alors l’état déduit est DANGER
 | RÉVEIL | montée dont l’écart total reste sous le seuil critique |
 | OUVERTURE | montée dont l’écart total atteint le seuil critique |
 | STABLE | séquence constante élevée |
-| DANGER | variation ascendante suivie d’une chute brutale |
+| DANGER | inversion brutale (variation ascendante suivie d’une chute d’au moins 12) |
 
 ### Exemples clés
 
@@ -155,16 +155,20 @@ Alors l’état déduit est DANGER
 | `6, 6, 6` | STABLE | identiques, à partir de 6 |
 | `-12, -8, -4` | RÉVEIL | écart total 8, sous le seuil critique |
 | `-9, -5, 0` | RÉVEIL | écart total 9, juste sous le seuil critique |
+| `-12, -8, -8` | aucun | palier, donc pas une montée |
 | `-4, 0, 6` | OUVERTURE | écart total 10, atteint le seuil critique |
-| `0, 6, -6` | DANGER | monte puis chute |
+| `-10, -10, 0` | aucun | écart total 10, mais palier, donc pas une montée |
+| `0, 6, -6` | DANGER | monte puis chute de 12 |
+| `0, 6, -5` | aucun | monte puis chute de 11, sous la chute brutale |
 
 ### Compréhension partagée
 
 - Ce n’est pas la température brute qui compte, mais son évolution : variation, écart total, chute.
-- Deux valeurs portent les frontières : la température élevée (6) et le seuil critique (10).
+- Les règles combinent une forme (séquence constante, montée, inversion) et une ampleur.
+- Trois valeurs portent les frontières : la température élevée (6), le seuil critique (10) et la chute brutale (12).
 
 ### À faire confirmer par les lutins
 
-- Les états du tableau sont déduits, pas confirmés : les valeurs 6 et 10 viennent chacune d’un seul exemple.
-- À partir de quand une chute est-elle brutale, et `6, 0, -6` est-elle un DANGER sans montée avant ?
+- Les états du tableau sont déduits, pas confirmés : les valeurs 6, 10 et 12 viennent chacune d’un seul exemple.
+- `6, 0, -6` est-elle un DANGER sans montée avant, et une chute brutale se mesure-t-elle sur une variation ou sur toute la séquence ?
 - Quel état donner à une séquence qui ne suit aucune règle, comme `6, 7, 6` ou `-12, -8, -10` ?
