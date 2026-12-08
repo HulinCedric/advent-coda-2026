@@ -4,6 +4,8 @@
 
 - **Séquence de températures** : liste ordonnée de 3 mesures consécutives provenant d’une zone surveillée.
 - **Variation** : différence entre deux mesures consécutives dans la séquence.
+- **Écart total** : différence entre la dernière et la première mesure de la séquence.
+- **Seuil critique** : écart total au-delà duquel une montée n’est plus modérée.
 - **Inversion brutale** : chute rapide de la température après une montée ou une valeur élevée constante.
 - **État** : description qualitative de la zone selon la séquence (DORMANT, RÉVEIL, OUVERTURE, STABLE, DANGER).
 
@@ -48,7 +50,7 @@ Alors l’état déduit est RÉVEIL
 
 ### 🟥 Questions
 
-- `-4, 0, 6` est strictement croissante, mais le tableau la donne OUVERTURE, pas RÉVEIL : à partir de quand une augmentation n’est-elle plus modérée ? (à traiter avec US3)
+- `-4, 0, 6` est strictement croissante, mais le tableau la donne OUVERTURE, pas RÉVEIL : quelle est la valeur du seuil critique ? (voir US3)
 
 ## 🟨 US3 — Identifier une ouverture imminente
 
@@ -62,7 +64,7 @@ Quand l’écart total dépasse un seuil critique
 Alors l’état déduit est OUVERTURE
 ```
 
-### 🟦 Règle : une séquence est OUVERTURE quand ses températures sont fortement croissantes
+### 🟦 Règle : une séquence est OUVERTURE quand ses températures sont strictement croissantes et que leur écart total dépasse le seuil critique
 
 - 🟩 L’exemple où la température monte de -4 à 6 : `-4, 0, 6` → OUVERTURE
 - 🟩 L’exemple où la température monte beaucoup sans devenir positive : `-20, -10, 0` → OUVERTURE
