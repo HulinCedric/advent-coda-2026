@@ -5,7 +5,7 @@
 - **Séquence de températures** : liste ordonnée de 3 mesures consécutives provenant d’une zone surveillée.
 - **Variation** : différence entre deux mesures consécutives dans la séquence.
 - **Écart total** : différence entre la dernière et la première mesure de la séquence.
-- **Seuil critique** : écart total au-delà duquel une montée n’est plus modérée ; il vaut 8.
+- **Seuil critique** : écart total à partir duquel une montée est forte ; il vaut 10 (hypothèse tirée du plus petit exemple connu, `-4, 0, 6`).
 - **Température élevée** : température d’au moins 6 (hypothèse tirée du seul exemple connu, `6, 6, 6`).
 - **Inversion brutale** : chute rapide de la température après une montée ou une valeur élevée constante.
 - **État** : description qualitative de la zone selon la séquence (DORMANT, RÉVEIL, OUVERTURE, STABLE, DANGER).
@@ -43,12 +43,12 @@ Quand l’augmentation est modérée
 Alors l’état déduit est RÉVEIL
 ```
 
-### 🟦 Règle : une séquence est RÉVEIL quand ses températures sont strictement croissantes et que leur écart total ne dépasse pas le seuil critique
+### 🟦 Règle : une séquence est RÉVEIL quand ses températures sont strictement croissantes et que leur écart total reste sous le seuil critique
 
 - 🟩 L’exemple où la température monte de -12 à -4 : `-12, -8, -4` → RÉVEIL
 - 🟩 L’exemple où la température reste à -12 : `-12, -12, -12` → pas RÉVEIL
 - 🟩 L’exemple où la température monte un peu en restant positive : `1, 2, 3` → RÉVEIL
-- 🟩 L’exemple où l’écart total dépasse tout juste le seuil critique : `-9, -5, 0` → pas RÉVEIL
+- 🟩 L’exemple où l’écart total reste juste sous le seuil critique : `-9, -5, 0` → RÉVEIL
 
 ## 🟨 US3 — Identifier une ouverture imminente
 
@@ -62,12 +62,12 @@ Quand l’écart total dépasse un seuil critique
 Alors l’état déduit est OUVERTURE
 ```
 
-### 🟦 Règle : une séquence est OUVERTURE quand ses températures sont strictement croissantes et que leur écart total dépasse le seuil critique
+### 🟦 Règle : une séquence est OUVERTURE quand ses températures sont strictement croissantes et que leur écart total atteint le seuil critique
 
 - 🟩 L’exemple où la température monte de -4 à 6 : `-4, 0, 6` → OUVERTURE
 - 🟩 L’exemple où la température monte beaucoup sans devenir positive : `-20, -10, 0` → OUVERTURE
 - 🟩 L’exemple où la température monte un peu en restant positive : `1, 2, 3` → pas OUVERTURE
-- 🟩 L’exemple où l’écart total dépasse tout juste le seuil critique : `-9, -5, 0` → OUVERTURE
+- 🟩 L’exemple où l’écart total reste juste sous le seuil critique : `-9, -5, 0` → pas OUVERTURE
 
 ## 🟨 US4 — Reconnaître une stabilité active
 
