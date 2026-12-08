@@ -5,6 +5,8 @@
 - **Séquence de températures** : liste ordonnée de 3 mesures consécutives provenant d’une zone surveillée.
 - **Variation** : différence entre deux mesures consécutives dans la séquence.
 - **Écart total** : différence entre la dernière et la première mesure de la séquence.
+- **Séquence constante** : séquence dont les trois températures sont identiques.
+- **Montée** : séquence dont les températures sont strictement croissantes.
 - **Seuil critique** : écart total à partir duquel une montée est forte ; il vaut 10.
 - **Température élevée** : température d’au moins 6.
 - **Inversion brutale** : chute rapide de la température après une montée ou une valeur élevée constante.
@@ -22,7 +24,7 @@ Quand aucune variation n’est observée
 Alors l’état déduit est DORMANT
 ```
 
-### 🟦 Règle : une séquence est DORMANT quand ses trois températures sont identiques et non élevées
+### 🟦 Règle : une séquence constante non élevée est DORMANT
 
 - 🟩 L’exemple où la température reste à -12 : `-12, -12, -12` → DORMANT
 - 🟩 L’exemple où la température monte : `-12, -8, -4` → pas DORMANT
@@ -45,7 +47,7 @@ Quand l’augmentation est modérée
 Alors l’état déduit est RÉVEIL
 ```
 
-### 🟦 Règle : une séquence est RÉVEIL quand ses températures sont strictement croissantes et que leur écart total reste sous le seuil critique
+### 🟦 Règle : une montée dont l’écart total reste sous le seuil critique est RÉVEIL
 
 - 🟩 L’exemple où la température monte de -12 à -4 : `-12, -8, -4` → RÉVEIL
 - 🟩 L’exemple où la température reste à -12 : `-12, -12, -12` → pas RÉVEIL
@@ -69,7 +71,7 @@ Quand l’écart total dépasse un seuil critique
 Alors l’état déduit est OUVERTURE
 ```
 
-### 🟦 Règle : une séquence est OUVERTURE quand ses températures sont strictement croissantes et que leur écart total atteint le seuil critique
+### 🟦 Règle : une montée dont l’écart total atteint le seuil critique est OUVERTURE
 
 - 🟩 L’exemple où la température monte de -4 à 6 : `-4, 0, 6` → OUVERTURE
 - 🟩 L’exemple où la température monte beaucoup sans devenir positive : `-20, -10, 0` → OUVERTURE
@@ -93,7 +95,7 @@ Quand aucune variation n’est détectée
 Alors l’état déduit est STABLE
 ```
 
-### 🟦 Règle : une séquence est STABLE quand ses trois températures sont identiques et élevées
+### 🟦 Règle : une séquence constante élevée est STABLE
 
 - 🟩 L’exemple où la température reste à 6 : `6, 6, 6` → STABLE
 
@@ -128,10 +130,10 @@ Alors l’état déduit est DANGER
 
 | État | Règle |
 |------|-------|
-| DORMANT | trois températures identiques et non élevées |
-| RÉVEIL | températures strictement croissantes, écart total sous le seuil critique |
-| OUVERTURE | températures strictement croissantes, écart total qui atteint le seuil critique |
-| STABLE | trois températures identiques et élevées |
+| DORMANT | séquence constante non élevée |
+| RÉVEIL | montée dont l’écart total reste sous le seuil critique |
+| OUVERTURE | montée dont l’écart total atteint le seuil critique |
+| STABLE | séquence constante élevée |
 | DANGER | variation ascendante suivie d’une chute brutale |
 
 ### Exemples clés
