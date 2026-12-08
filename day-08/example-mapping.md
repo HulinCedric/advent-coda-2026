@@ -233,6 +233,7 @@ Alors l’état déduit est DANGER
 - `6, 0, -6` chute depuis une température élevée sans montée avant : son état DANGER est déduit, pas confirmé. Est-ce un DANGER ?
 - `6, 0, -6` chute de 12 en tout, mais de 6 à chaque variation : une chute brutale se mesure-t-elle sur une variation ou sur toute la séquence ?
 - `0, 6, -6` chute de 12 exactement : une chute brutale commence-t-elle à 12, ou faut-il dépasser 12 ?
+- La définition du tableau parle de « valeur élevée constante » : faut-il un palier élevé avant la chute ? `6, 0, -6` n’en a pas.
 
 ```mermaid
 flowchart TD
@@ -253,6 +254,8 @@ flowchart TD
     S -.- Q2
     Q3["`0, 6, -6 chute de 12 exactement : une chute brutale commence-t-elle à 12, ou faut-il dépasser 12 ?`"]:::question
     S -.- Q3
+    Q4["`La définition du tableau parle de « valeur élevée constante » : faut-il un palier élevé avant la chute ? 6, 0, -6 n’en a pas.`"]:::question
+    S -.- Q4
     classDef story fill:#fff59d,stroke:#f9a825,color:#000
     classDef rule fill:#90caf9,stroke:#1565c0,color:#000
     classDef example fill:#a5d6a7,stroke:#2e7d32,color:#000
@@ -269,7 +272,7 @@ flowchart TD
 | RÉVEIL | montée dont l’écart total reste sous le seuil critique |
 | OUVERTURE | montée dont l’écart total atteint le seuil critique |
 | STABLE | séquence constante élevée |
-| DANGER | chute brutale (d’au moins 12) après une variation ascendante ; après une valeur élevée constante, à confirmer |
+| DANGER | chute brutale (d’au moins 12) après une variation ascendante ; chute depuis une température élevée sans montée avant, à confirmer |
 
 ### Exemples clés
 
