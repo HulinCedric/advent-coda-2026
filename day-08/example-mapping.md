@@ -148,7 +148,7 @@ Alors l’état déduit est DANGER
 | RÉVEIL | montée dont l’écart total reste sous le seuil critique |
 | OUVERTURE | montée dont l’écart total atteint le seuil critique |
 | STABLE | séquence constante élevée |
-| DANGER | inversion brutale (variation ascendante suivie d’une chute d’au moins 12) |
+| DANGER | chute brutale (d’au moins 12) après une variation ascendante ; après une valeur élevée constante, à confirmer |
 
 ### Exemples clés
 
@@ -160,7 +160,6 @@ Alors l’état déduit est DANGER
 | `-9, -5, 0` | RÉVEIL | écart total 9, juste sous le seuil critique |
 | `-12, -8, -8` | aucun | palier, donc pas une montée |
 | `-4, 0, 6` | OUVERTURE | écart total 10, atteint le seuil critique |
-| `-10, -10, 0` | aucun | écart total 10, mais palier, donc pas une montée |
 | `0, 6, -6` | DANGER | monte puis chute de 12 |
 | `0, 6, -5` | aucun | monte puis chute de 11, sous la chute brutale |
 
@@ -174,4 +173,7 @@ Alors l’état déduit est DANGER
 
 - Les états du tableau sont déduits, pas confirmés : les valeurs 6, 10 et 12 viennent chacune d’un seul exemple.
 - `6, 0, -6` est-elle un DANGER sans montée avant, et une chute brutale se mesure-t-elle sur une variation ou sur toute la séquence ?
+- Les frontières sont placées sur l’exemple connu (6, 10, 12 inclus), alors que le Gherkin d’US3 dit « dépasse » : faut-il les inclure ?
+- « Fortement croissantes » exige-t-il que chaque variation monte, et l’écart total est-il bien la différence entre la dernière et la première mesure ?
+- Les exemples ajoutés pendant la séance (`20, 20, 20`, `-12, -8, -8`, `-9, -5, 0`, `0, 6, -5`, `0, 2, 1`, `-20, -10, 0`, `1, 2, 3`) sont déduits de nos règles ou de nos réponses : les lutins les confirment-ils ?
 - Quel état donner à une séquence qui ne suit aucune règle, comme `6, 7, 6` ou `-12, -8, -10` ?
