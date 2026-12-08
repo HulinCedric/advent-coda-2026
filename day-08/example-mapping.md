@@ -11,7 +11,7 @@
 - **Température élevée** : température d’au moins 6.
 - **Température froide** : température sous 6.
 - **Chute brutale** : variation descendante d’au moins 12.
-- **Inversion brutale** : variation ascendante suivie d’une chute brutale.
+- **Inversion brutale** : chute rapide de la température après une montée ou valeur élevée constante.
 - **État** : description qualitative de la zone selon la séquence (DORMANT, RÉVEIL, OUVERTURE, STABLE, DANGER).
 
 ## 🟨 US1 — Comprendre l’état DORMANT
@@ -122,7 +122,7 @@ Quand la tendance s’inverse fortement
 Alors l’état déduit est DANGER
 ```
 
-### 🟦 Règle : une inversion brutale est DANGER
+### 🟦 Règle : une chute brutale après une variation ascendante est DANGER
 
 - 🟩 L’exemple où la température monte puis chute fortement : `0, 6, -6` → DANGER
 - 🟩 L’exemple où la chute reste juste sous la chute brutale : `0, 6, -5` → pas DANGER
