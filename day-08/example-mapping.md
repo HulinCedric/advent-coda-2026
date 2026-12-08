@@ -28,6 +28,11 @@ Alors l’état déduit est DORMANT
 - 🟩 L’exemple où la température monte : `-12, -8, -4` → pas DORMANT
 - 🟩 L’exemple où la température reste élevée, à 6 : `6, 6, 6` → pas DORMANT
 
+### 🟥 Questions
+
+- `-12, -12, -12` → DORMANT est déduit, pas confirmé : une zone froide et immobile est-elle vraiment sans danger ?
+- La frontière avec STABLE est fixée à 6 d’après un seul exemple : `5, 5, 5` est-elle DORMANT ?
+
 ## 🟨 US2 — Détecter un réveil progressif
 
 > **En tant que** lutin de surveillance\
@@ -46,6 +51,11 @@ Alors l’état déduit est RÉVEIL
 - 🟩 L’exemple où la température reste à -12 : `-12, -12, -12` → pas RÉVEIL
 - 🟩 L’exemple où la température monte un peu en restant positive : `1, 2, 3` → RÉVEIL
 - 🟩 L’exemple où l’écart total reste juste sous le seuil critique : `-9, -5, 0` → RÉVEIL
+
+### 🟥 Questions
+
+- `-12, -8, -4` → RÉVEIL est déduit, pas confirmé : le seuil critique vaut-il bien 10, fixé d’après un seul exemple d’OUVERTURE ?
+- La story parle de montée « progressive » : une montée irrégulière comme `0, 1, 8` est-elle encore un RÉVEIL ?
 
 ## 🟨 US3 — Identifier une ouverture imminente
 
@@ -66,6 +76,11 @@ Alors l’état déduit est OUVERTURE
 - 🟩 L’exemple où la température monte un peu en restant positive : `1, 2, 3` → pas OUVERTURE
 - 🟩 L’exemple où l’écart total reste juste sous le seuil critique : `-9, -5, 0` → pas OUVERTURE
 
+### 🟥 Questions
+
+- `-4, 0, 6` → OUVERTURE est déduit, pas confirmé : un écart total de 10 suffit-il vraiment à annoncer une ouverture ?
+- La story parle de hausse « continue », le Gherkin d’un écart total : une hausse concentrée sur une seule variation, comme `0, 1, 11`, est-elle une OUVERTURE ?
+
 ## 🟨 US4 — Reconnaître une stabilité active
 
 > **En tant que** responsable de l’atelier\
@@ -81,6 +96,11 @@ Alors l’état déduit est STABLE
 ### 🟦 Règle : une séquence est STABLE quand ses trois températures sont identiques et élevées
 
 - 🟩 L’exemple où la température reste à 6 : `6, 6, 6` → STABLE
+
+### 🟥 Questions
+
+- `6, 6, 6` → STABLE est déduit, pas confirmé : une température élevée commence-t-elle bien à 6 ?
+- Le Gherkin exige « aucune variation » : une zone élevée qui oscille un peu, comme `6, 7, 6`, est-elle STABLE ?
 
 ## 🟨 US5 — Alerter en cas de danger
 
