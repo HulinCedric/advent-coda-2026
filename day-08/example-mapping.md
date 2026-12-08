@@ -22,14 +22,11 @@ Quand aucune variation n’est observée
 Alors l’état déduit est DORMANT
 ```
 
-### 🟦 Règle : une séquence est DORMANT quand ses trois températures sont identiques
+### 🟦 Règle : une séquence est DORMANT quand ses trois températures sont identiques et non élevées
 
 - 🟩 L’exemple où la température reste à -12 : `-12, -12, -12` → DORMANT
 - 🟩 L’exemple où la température monte : `-12, -8, -4` → pas DORMANT
-
-### 🟥 Questions
-
-- `6, 6, 6` a trois températures identiques, mais le tableau et US4 la donnent STABLE, pas DORMANT : à partir de quelle température considère-t-on une séquence comme élevée ? (à traiter avec US4)
+- 🟩 L’exemple où la température reste élevée, à 6 : `6, 6, 6` → pas DORMANT
 
 ## 🟨 US2 — Détecter un réveil progressif
 
