@@ -40,7 +40,7 @@ Quand l’augmentation est modérée
 Alors l’état déduit est RÉVEIL
 ```
 
-### 🟦 Règle : (à formuler)
+### 🟦 Règle : une séquence est RÉVEIL quand ses températures sont strictement croissantes
 
 - 🟩 L’exemple où la température monte de -12 à -4 : `-12, -8, -4` → RÉVEIL
 
