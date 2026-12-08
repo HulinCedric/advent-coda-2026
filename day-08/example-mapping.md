@@ -53,6 +53,7 @@ Alors l’état déduit est RÉVEIL
 - 🟩 L’exemple où la température reste à -12 : `-12, -12, -12` → pas RÉVEIL
 - 🟩 L’exemple où la température monte un peu en restant positive : `1, 2, 3` → RÉVEIL
 - 🟩 L’exemple où l’écart total reste juste sous le seuil critique : `-9, -5, 0` → RÉVEIL
+- 🟩 L’exemple où la température monte puis marque un palier : `-12, -8, -8` → pas RÉVEIL
 
 ### 🟥 Questions
 
@@ -77,6 +78,7 @@ Alors l’état déduit est OUVERTURE
 - 🟩 L’exemple où la température monte beaucoup sans devenir positive : `-20, -10, 0` → OUVERTURE
 - 🟩 L’exemple où la température monte un peu en restant positive : `1, 2, 3` → pas OUVERTURE
 - 🟩 L’exemple où l’écart total reste juste sous le seuil critique : `-9, -5, 0` → pas OUVERTURE
+- 🟩 L’exemple où l’écart total atteint le seuil critique après un palier : `-10, -10, 0` → pas OUVERTURE
 
 ### 🟥 Questions
 
@@ -98,6 +100,8 @@ Alors l’état déduit est STABLE
 ### 🟦 Règle : une séquence constante élevée est STABLE
 
 - 🟩 L’exemple où la température reste à 6 : `6, 6, 6` → STABLE
+- 🟩 L’exemple où la température reste bien au-dessus de 6 : `20, 20, 20` → STABLE
+- 🟩 L’exemple où la température reste à -12 : `-12, -12, -12` → pas STABLE
 
 ### 🟥 Questions
 
