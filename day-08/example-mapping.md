@@ -45,6 +45,10 @@ Alors l’état déduit est RÉVEIL
 - 🟩 L’exemple où la température monte de -12 à -4 : `-12, -8, -4` → RÉVEIL
 - 🟩 L’exemple où la température reste à -12 : `-12, -12, -12` → pas RÉVEIL
 
+### 🟥 Questions
+
+- `-4, 0, 6` est strictement croissante, mais le tableau la donne OUVERTURE, pas RÉVEIL : à partir de quand une augmentation n’est-elle plus modérée ? (à traiter avec US3)
+
 ## 🟨 US3 — Identifier une ouverture imminente
 
 > **En tant que** lutin de sécurité\
