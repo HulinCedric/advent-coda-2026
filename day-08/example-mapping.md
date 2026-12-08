@@ -93,3 +93,11 @@ Alors l’état déduit est STABLE
 Quand la tendance s’inverse fortement
 Alors l’état déduit est DANGER
 ```
+
+### 🟦 Règle : une séquence est DANGER quand une variation ascendante est suivie d’une chute brutale
+
+- 🟩 L’exemple où la température monte puis chute fortement : `0, 6, -6` → DANGER
+
+### 🟥 Questions
+
+- `6, 0, -6` chute sans montée avant : son état DANGER est déduit, pas confirmé. Est-ce un DANGER ? Et à partir de quand une chute est-elle brutale ?
