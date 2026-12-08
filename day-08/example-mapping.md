@@ -5,8 +5,8 @@
 - **Séquence de températures** : liste ordonnée de 3 mesures consécutives provenant d’une zone surveillée.
 - **Variation** : différence entre deux mesures consécutives dans la séquence.
 - **Écart total** : différence entre la dernière et la première mesure de la séquence.
-- **Seuil critique** : écart total à partir duquel une montée est forte ; il vaut 10 (hypothèse tirée du plus petit exemple connu, `-4, 0, 6`).
-- **Température élevée** : température d’au moins 6 (hypothèse tirée du seul exemple connu, `6, 6, 6`).
+- **Seuil critique** : écart total à partir duquel une montée est forte ; il vaut 10.
+- **Température élevée** : température d’au moins 6.
 - **Inversion brutale** : chute rapide de la température après une montée ou une valeur élevée constante.
 - **État** : description qualitative de la zone selon la séquence (DORMANT, RÉVEIL, OUVERTURE, STABLE, DANGER).
 
