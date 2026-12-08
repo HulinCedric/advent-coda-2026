@@ -43,6 +43,7 @@ Alors l’état déduit est RÉVEIL
 ### 🟦 Règle : une séquence est RÉVEIL quand ses températures sont strictement croissantes
 
 - 🟩 L’exemple où la température monte de -12 à -4 : `-12, -8, -4` → RÉVEIL
+- 🟩 L’exemple où la température reste à -12 : `-12, -12, -12` → pas RÉVEIL
 
 ## 🟨 US3 — Identifier une ouverture imminente
 
