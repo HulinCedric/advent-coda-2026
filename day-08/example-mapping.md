@@ -1,0 +1,81 @@
+# Example Mapping — Les températures fracturées
+
+## Langage commun
+
+- **Séquence de températures** : liste ordonnée de 3 mesures consécutives provenant d’une zone surveillée.
+- **Variation** : différence entre deux mesures consécutives dans la séquence.
+- **Inversion brutale** : chute rapide de la température après une montée ou une valeur élevée constante.
+- **État** : description qualitative de la zone selon la séquence (DORMANT, RÉVEIL, OUVERTURE, STABLE, DANGER).
+
+## 🟨 US1 — Comprendre l’état DORMANT
+
+> **En tant que** lutin analyste\
+> **Je veux** identifier quand une zone est considérée comme dormante\
+> **Afin de** savoir quand elle ne représente aucun danger immédiat
+
+```gherkin
+Étant donné une séquence de températures identiques
+Quand aucune variation n’est observée
+Alors l’état déduit est DORMANT
+```
+
+### 🟦 Règle : une séquence est DORMANT quand ses trois températures sont identiques
+
+- 🟩 L’exemple où la température reste à -12 : `-12, -12, -12` → DORMANT
+- 🟩 L’exemple où la température monte : `-12, -8, -4` → pas DORMANT
+
+### 🟥 Questions
+
+- `6, 6, 6` a trois températures identiques, mais le tableau et US4 la donnent STABLE, pas DORMANT : à partir de quelle température considère-t-on une séquence comme élevée ? (à traiter avec US4)
+
+## 🟨 US2 — Détecter un réveil progressif
+
+> **En tant que** lutin de surveillance\
+> **Je veux** reconnaître une montée progressive de température\
+> **Afin d'** anticiper une activité imminente
+
+```gherkin
+Étant donné une séquence de températures strictement croissantes
+Quand l’augmentation est modérée
+Alors l’état déduit est RÉVEIL
+```
+
+### 🟦 Règle : (à formuler)
+
+- 🟩 L’exemple où la température monte de -12 à -4 : `-12, -8, -4` → RÉVEIL
+
+## 🟨 US3 — Identifier une ouverture imminente
+
+> **En tant que** lutin de sécurité\
+> **Je veux** détecter une hausse rapide et continue de température\
+> **Afin de** savoir qu’une ouverture est possible
+
+```gherkin
+Étant donné une séquence de températures fortement croissantes
+Quand l’écart total dépasse un seuil critique
+Alors l’état déduit est OUVERTURE
+```
+
+## 🟨 US4 — Reconnaître une stabilité active
+
+> **En tant que** responsable de l’atelier\
+> **Je veux** différencier une zone stable froide d’une zone stable active\
+> **Afin de** ne pas confondre sécurité et activité contrôlée
+
+```gherkin
+Étant donné une séquence de températures élevées et constantes
+Quand aucune variation n’est détectée
+Alors l’état déduit est STABLE
+```
+
+## 🟨 US5 — Alerter en cas de danger
+
+> **En tant que** lutin en première ligne\
+> **Je veux** être alerté lors d’une inversion brutale de température\
+> **Afin de** déclencher une procédure d’urgence
+
+```gherkin
+Étant donné une séquence avec une variation ascendante suivie d’une chute brutale
+Quand la tendance s’inverse fortement
+Alors l’état déduit est DANGER
+```
