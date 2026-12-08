@@ -6,6 +6,7 @@
 - **Variation** : différence entre deux mesures consécutives dans la séquence.
 - **Écart total** : différence entre la dernière et la première mesure de la séquence.
 - **Seuil critique** : écart total au-delà duquel une montée n’est plus modérée ; il vaut 8.
+- **Température élevée** : température d’au moins 6 (hypothèse tirée du seul exemple connu, `6, 6, 6`).
 - **Inversion brutale** : chute rapide de la température après une montée ou une valeur élevée constante.
 - **État** : description qualitative de la zone selon la séquence (DORMANT, RÉVEIL, OUVERTURE, STABLE, DANGER).
 
@@ -79,6 +80,10 @@ Alors l’état déduit est OUVERTURE
 Quand aucune variation n’est détectée
 Alors l’état déduit est STABLE
 ```
+
+### 🟦 Règle : une séquence est STABLE quand ses trois températures sont identiques et élevées
+
+- 🟩 L’exemple où la température reste à 6 : `6, 6, 6` → STABLE
 
 ## 🟨 US5 — Alerter en cas de danger
 
