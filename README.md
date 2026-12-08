@@ -16,3 +16,4 @@ Les énoncés et le code de départ proviennent de [codadvent.fr](https://codadv
 | 05       | [Un classement sous influence](day-05/README.md) | Classer les meilleurs elfes de chaque atelier. | SQL |
 | 06       | [Un système trop fragile…](day-06/README.md) | Rendre le système GQS robuste face aux lignes corrompues. | C# |
 | 07       | [Une disparition ?](day-07/README.md) | Identifier l’anomalie temporelle qui provoque la disparition de Tiko. | C# |
+| 08       | [Les températures fracturées](day-08/README.md) | Formaliser par Example Mapping les règles qui relient l’évolution des températures à un état. | Markdown |
