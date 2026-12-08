@@ -61,6 +61,10 @@ Quand l’écart total dépasse un seuil critique
 Alors l’état déduit est OUVERTURE
 ```
 
+### 🟦 Règle : une séquence est OUVERTURE quand ses températures sont fortement croissantes
+
+- 🟩 L’exemple où la température monte de -4 à 6 : `-4, 0, 6` → OUVERTURE
+
 ## 🟨 US4 — Reconnaître une stabilité active
 
 > **En tant que** responsable de l’atelier\
