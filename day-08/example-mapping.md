@@ -80,12 +80,14 @@ Alors l’état déduit est OUVERTURE
 - 🟩 L’exemple où la température monte beaucoup sans devenir positive : `-20, -10, 0` → OUVERTURE
 - 🟩 L’exemple où la température monte un peu en restant positive : `1, 2, 3` → pas OUVERTURE
 - 🟩 L’exemple où l’écart total reste juste sous le seuil critique : `-9, -5, 0` → pas OUVERTURE
-- 🟩 L’exemple où l’écart total atteint le seuil critique après un palier : `-10, -10, 0` → pas OUVERTURE
 
 ### 🟥 Questions
 
 - `-4, 0, 6` → OUVERTURE est déduit, pas confirmé : un écart total de 10 suffit-il vraiment à annoncer une ouverture ?
 - La story parle de hausse « continue », le Gherkin d’un écart total : une hausse concentrée sur une seule variation, comme `0, 1, 11`, est-elle une OUVERTURE ?
+- Le Gherkin dit que l’écart total « dépasse » le seuil critique : un écart total égal au seuil est-il une OUVERTURE ?
+- Le Gherkin dit « fortement croissantes », pas « strictement » : une séquence avec un palier ou un creux, comme `-10, -10, 0` ou `-10, -12, 0`, est-elle une OUVERTURE ?
+- Le statement ne définit pas l’écart total : est-ce bien la différence entre la dernière et la première mesure ?
 
 ## 🟨 US4 — Reconnaître une stabilité active
 
@@ -134,6 +136,7 @@ Alors l’état déduit est DANGER
 
 - `6, 0, -6` chute depuis une température élevée sans montée avant : son état DANGER est déduit, pas confirmé. Est-ce un DANGER ?
 - `6, 0, -6` chute de 12 en tout, mais de 6 à chaque variation : une chute brutale se mesure-t-elle sur une variation ou sur toute la séquence ?
+- `0, 6, -6` chute de 12 exactement : une chute brutale commence-t-elle à 12, ou faut-il dépasser 12 ?
 
 ## Outcome
 
