@@ -9,7 +9,8 @@
 - **Montée** : séquence dont les températures sont strictement croissantes.
 - **Seuil critique** : écart total à partir duquel une montée est forte ; il vaut 10.
 - **Température élevée** : température d’au moins 6.
-- **Inversion brutale** : chute rapide de la température après une montée ou une valeur élevée constante.
+- **Chute brutale** : variation descendante d’au moins 12.
+- **Inversion brutale** : variation ascendante suivie d’une chute brutale.
 - **État** : description qualitative de la zone selon la séquence (DORMANT, RÉVEIL, OUVERTURE, STABLE, DANGER).
 
 ## 🟨 US1 — Comprendre l’état DORMANT
@@ -120,13 +121,18 @@ Quand la tendance s’inverse fortement
 Alors l’état déduit est DANGER
 ```
 
-### 🟦 Règle : une séquence est DANGER quand une variation ascendante est suivie d’une chute brutale
+### 🟦 Règle : une inversion brutale est DANGER
 
 - 🟩 L’exemple où la température monte puis chute fortement : `0, 6, -6` → DANGER
+- 🟩 L’exemple où la chute reste juste sous la chute brutale : `0, 6, -5` → pas DANGER
+- 🟩 L’exemple où la température monte puis baisse un peu : `0, 2, 1` → pas DANGER
+
+### 🟦 Règle à confirmer : une chute depuis une température élevée, sans montée avant, est DANGER
 
 ### 🟥 Questions
 
-- `6, 0, -6` chute sans montée avant : son état DANGER est déduit, pas confirmé. Est-ce un DANGER ? Et à partir de quand une chute est-elle brutale ?
+- `6, 0, -6` chute depuis une température élevée sans montée avant : son état DANGER est déduit, pas confirmé. Est-ce un DANGER ?
+- `6, 0, -6` chute de 12 en tout, mais de 6 à chaque variation : une chute brutale se mesure-t-elle sur une variation ou sur toute la séquence ?
 
 ## Outcome
 
