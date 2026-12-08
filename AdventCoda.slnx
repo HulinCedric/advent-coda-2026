@@ -43,4 +43,7 @@
     <Project Path="day-07/src/Workshop.csproj" />
     <Project Path="day-07/tests/Workshop.Tests.csproj" />
   </Folder>
+  <Folder Name="/Chapitre 8 - Les températures fracturées/">
+    <File Path="day-08/README.md" />
+  </Folder>
 </Solution>
