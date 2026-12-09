@@ -10,7 +10,7 @@ public class ATemperatureSequenceShould
     [InlineData(0, 0, 0)]
     [InlineData(-5, -5, -5)]
     [InlineData(-8, -8, -8)]
-    public void Be_DORMANT_when_constant_at_or_below_zero(params int[] temperatures)
+    public void Be_DORMANT_when_constant_and_not_positive(params int[] temperatures)
     {
         // When
         var sequence = TemperatureSequence.Interpret(temperatures);
@@ -26,7 +26,7 @@ public class ATemperatureSequenceShould
     [InlineData(15, 15, 15)]
     [InlineData(8, 8, 8)]
     [InlineData(1, 1, 1)]
-    public void Be_STABLE_when_constant_above_zero(params int[] temperatures)
+    public void Be_STABLE_when_constant_and_positive(params int[] temperatures)
     {
         // When
         var sequence = TemperatureSequence.Interpret(temperatures);
