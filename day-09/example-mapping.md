@@ -3,6 +3,8 @@
 La séance du [jour 08](../day-08/example-mapping.md) refaite avec ce que le chapitre 9 nous a appris : les règles écrites de l’énoncé, la réponse des lutins et les décisions prises en TDD.
 Le jour 08 reste tel quel, pour garder la trace de ce que nous avions deviné.
 
+Chaque règle garde ses exemples clés : un cas typique, les cas à la frontière et au moins un contre-exemple. Tous les exemples de l’énoncé restent vérifiés par les tests.
+
 Les cartes de chaque story sont dessinées dans [example-mapping-diagrams.md](example-mapping-diagrams.md).
 Le langage commun complet est dans [ubiquitous-language.md](ubiquitous-language.md), et chaque story s’exécute en Gherkin dans [tests/Features](tests/Features).
 
@@ -30,8 +32,6 @@ Gherkin : [US1-Dormant.feature](tests/Features/US1-Dormant.feature)
 ### 🟦 Règle : les températures sont constantes
 
 - 🟩 L’exemple où la température reste à -12 : `-12 -12 -12` → DORMANT
-- 🟩 L’exemple où la température reste à -5 : `-5 -5 -5` → DORMANT
-- 🟩 L’exemple où la température reste à -8 : `-8 -8 -8` → DORMANT
 - 🟩 L’exemple où la température monte : `-12 -8 -4` → pas DORMANT
 
 ### 🟦 Règle : les températures sont négatives, 0 compris
@@ -55,10 +55,7 @@ Gherkin : [US2-Awakening.feature](tests/Features/US2-Awakening.feature)
 ### 🟦 Règle : la croissance est stricte
 
 - 🟩 L’exemple où la température monte de -12 à -4 : `-12 -8 -4` → RÉVEIL
-- 🟩 L’exemple où la température monte jusqu’à 0 : `-6 -3 0` → RÉVEIL
 - 🟩 L’exemple où la température passe 0 en montant : `-3 0 3` → RÉVEIL
-- 🟩 L’exemple où la température monte en restant positive : `1 3 5` → RÉVEIL
-- 🟩 L’exemple où la température monte de façon irrégulière : `-4 -2 1` → RÉVEIL
 - 🟩 L’exemple où la température marque un palier avant de monter : `1 1 5` → pas RÉVEIL
 - 🟩 L’exemple où la température monte puis marque un palier : `1 5 5` → pas RÉVEIL
 
@@ -82,16 +79,14 @@ Gherkin : [US3-Opening.feature](tests/Features/US3-Opening.feature)
 
 ### 🟦 Règle : la croissance est stricte
 
-- 🟩 L’exemple où la température monte de -10 à 5 : `-10 0 5` → OUVERTURE
 - 🟩 L’exemple où la température monte en restant positive : `5 10 20` → OUVERTURE
-- 🟩 L’exemple où la température passe 0 en montant vite : `-8 -2 5` → OUVERTURE
 - 🟩 L’exemple du jour 08 où la température marque un palier avant de monter : `-10 -10 0` → pas OUVERTURE
 - 🟩 L’exemple du jour 08 où la température creuse avant de monter : `-10 -12 0` → pas OUVERTURE
 
 ### 🟦 Règle : le delta dépasse le seuil critique
 
-- 🟩 L’exemple où la température monte de -4 à 8 : `-4 0 8` → OUVERTURE
 - 🟩 L’exemple où le delta dépasse juste le seuil critique : `0 5 11` → OUVERTURE
+- 🟩 L’exemple que les lutins ont ajouté en corrigeant le tableau : `-4 0 8` → OUVERTURE
 - 🟩 L’exemple où le delta atteint seulement le seuil critique : `-4 0 6` → pas OUVERTURE
 
 ### 🟪 Questions tranchées
@@ -112,10 +107,6 @@ Gherkin : [US4-Stable.feature](tests/Features/US4-Stable.feature)
 ### 🟦 Règle : les températures sont constantes
 
 - 🟩 L’exemple où la température reste à 6 : `6 6 6` → STABLE
-- 🟩 L’exemple où la température reste à 10 : `10 10 10` → STABLE
-- 🟩 L’exemple où la température reste à 3 : `3 3 3` → STABLE
-- 🟩 L’exemple où la température reste à 15 : `15 15 15` → STABLE
-- 🟩 L’exemple où la température reste à 8 : `8 8 8` → STABLE
 - 🟩 L’exemple où la température monte : `6 8 10` → pas STABLE
 
 ### 🟦 Règle : les températures sont positives
@@ -139,15 +130,12 @@ Gherkin : [US5-Danger.feature](tests/Features/US5-Danger.feature)
 ### 🟦 Règle : la première température est positive
 
 - 🟩 L’exemple où la température chute de 6 à -6 : `6 0 -6` → DANGER
-- 🟩 L’exemple où la température chute de 9 à -1 : `9 5 -1` → DANGER
-- 🟩 L’exemple où la température chute de 7 à -5 : `7 2 -5` → DANGER
 - 🟩 L’exemple où la chute part de 0 : `0 -3 -6` → pas DANGER
 - 🟩 L’exemple du jour 08 où la température monte depuis 0 puis chute : `0 6 -6` → pas DANGER
 
 ### 🟦 Règle : la dernière température est inférieure d’au moins 6 à la première
 
 - 🟩 L’exemple où la température chute de 12 à -2 : `12 6 -2` → DANGER
-- 🟩 L’exemple où la température chute de 10 à 0 : `10 5 0` → DANGER
 - 🟩 L’exemple où la chute atteint juste le seuil de chute brutale : `6 3 0` → DANGER
 - 🟩 L’exemple où la chute reste juste sous le seuil de chute brutale : `6 3 1` → pas DANGER
 
@@ -174,15 +162,10 @@ Gherkin : [US6-DefaultState.feature](tests/Features/US6-DefaultState.feature)
 
 ### 🟦 Règle : une séquence qu’aucune règle ne reconnaît est STABLE par défaut
 
-- 🟩 L’exemple où la température baisse sans chute brutale : `4 2 0` → STABLE
-- 🟩 L’exemple où la chute part d’une température négative : `0 -3 -6` → STABLE
 - 🟩 L’exemple où la température baisse puis remonte plus haut : `8 2 10` → STABLE
 - 🟩 L’exemple où la température baisse puis remonte en restant négative : `-2 -5 -2` → STABLE
-- 🟩 L’exemple où la température marque un palier avant de monter : `1 1 5` → STABLE
-- 🟩 L’exemple où la température monte puis marque un palier : `1 5 5` → STABLE
-- 🟩 L’exemple où la chute reste juste sous la chute brutale : `6 3 1` → STABLE
 - 🟩 L’exemple du jour 08 où une zone active oscille : `6 7 6` → STABLE
-- 🟩 L’exemple du jour 08 où une zone froide monte puis redescend : `-12 -8 -10` → STABLE
+- 🟩 L’exemple où une autre règle reconnaît la séquence : `-12 -8 -4` → pas STABLE
 
 ### 🟪 Questions tranchées
 
