@@ -6,7 +6,7 @@ public static class PortalDetector
         => TemperatureSequence.From(temperatures).State;
 }
 
-public abstract class TemperatureSequence
+public closed record TemperatureSequence
 {
     protected const int CriticalThreshold = 10;
 
@@ -36,7 +36,7 @@ public abstract class TemperatureSequence
         => temperatures.Max() - temperatures.Min();
 }
 
-public sealed class DormantSequence : TemperatureSequence
+public sealed record DormantSequence : TemperatureSequence
 {
     public override string State => "DORMANT";
 
@@ -47,7 +47,7 @@ public sealed class DormantSequence : TemperatureSequence
         => temperatures.All(temperature => temperature <= 0);
 }
 
-public sealed class AwakeningSequence : TemperatureSequence
+public sealed record AwakeningSequence : TemperatureSequence
 {
     public override string State => "RÉVEIL";
 
@@ -55,7 +55,7 @@ public sealed class AwakeningSequence : TemperatureSequence
         => IsRising(temperatures) && DeltaOf(temperatures) <= CriticalThreshold;
 }
 
-public sealed class OpeningSequence : TemperatureSequence
+public sealed record OpeningSequence : TemperatureSequence
 {
     public override string State => "OUVERTURE";
 
@@ -63,7 +63,7 @@ public sealed class OpeningSequence : TemperatureSequence
         => IsRising(temperatures) && DeltaOf(temperatures) > CriticalThreshold;
 }
 
-public sealed class DangerousSequence : TemperatureSequence
+public sealed record DangerousSequence : TemperatureSequence
 {
     private const int SharpDropThreshold = 6;
 
@@ -81,7 +81,7 @@ public sealed class DangerousSequence : TemperatureSequence
     }
 }
 
-public sealed class StableSequence : TemperatureSequence
+public sealed record StableSequence : TemperatureSequence
 {
     public override string State => "STABLE";
 
