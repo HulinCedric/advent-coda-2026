@@ -14,5 +14,8 @@ public sealed record DangerSequence(Temperatures Temperatures) : TemperatureSequ
 
     private static bool DropSharply(Temperatures temperatures)
         => temperatures is [var first, _, var last]
-           && first > 0 && last <= first - SharpDropThreshold;
+           && IsPositive(first) && last <= first - SharpDropThreshold;
+
+    private static bool IsPositive(int temperature)
+        => temperature > 0;
 }
