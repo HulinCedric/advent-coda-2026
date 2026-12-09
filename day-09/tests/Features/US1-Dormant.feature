@@ -4,7 +4,7 @@ Fonctionnalité: Comprendre l’état DORMANT
   Je veux identifier quand une zone est considérée comme dormante
   Afin de savoir quand elle ne représente aucun danger immédiat
 
-  Règle: Des températures constantes et pas positives sont DORMANT
+  Règle: Des températures constantes et négatives sont DORMANT
 
     Plan du scénario: Une zone inactive qui ne varie pas
       Étant donné la séquence de températures <températures>
