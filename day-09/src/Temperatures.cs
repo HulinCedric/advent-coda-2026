@@ -1,0 +1,1 @@
+global using Temperatures = System.Collections.Generic.IReadOnlyList<int>;

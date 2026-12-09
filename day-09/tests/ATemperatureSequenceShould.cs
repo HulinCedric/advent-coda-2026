@@ -1,4 +1,5 @@
 using FluentAssertions;
+using Day09.Sequences;
 
 namespace Day09.Tests;
 
