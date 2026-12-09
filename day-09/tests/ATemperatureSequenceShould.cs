@@ -12,10 +12,10 @@ public class ATemperatureSequenceShould
     public void Be_DORMANT_when_constant_at_or_below_zero(params int[] temperatures)
     {
         // When
-        var state = PortalDetector.StateOf(temperatures);
+        var sequence = TemperatureSequence.Interpret(temperatures);
 
         // Then
-        state.Should().Be("DORMANT");
+        sequence.Should().BeOfType<DormantSequence>();
     }
 
     [Theory]
@@ -28,10 +28,10 @@ public class ATemperatureSequenceShould
     public void Be_STABLE_when_constant_above_zero(params int[] temperatures)
     {
         // When
-        var state = PortalDetector.StateOf(temperatures);
+        var sequence = TemperatureSequence.Interpret(temperatures);
 
         // Then
-        state.Should().Be("STABLE");
+        sequence.Should().BeOfType<StableSequence>();
     }
 
     [Theory]
@@ -45,10 +45,10 @@ public class ATemperatureSequenceShould
     public void Be_STABLE_by_default_when_no_rule_applies(params int[] temperatures)
     {
         // When
-        var state = PortalDetector.StateOf(temperatures);
+        var sequence = TemperatureSequence.Interpret(temperatures);
 
         // Then
-        state.Should().Be("STABLE");
+        sequence.Should().BeOfType<StableSequence>();
     }
 
     [Theory]
@@ -61,10 +61,10 @@ public class ATemperatureSequenceShould
     public void Be_RÉVEIL_when_rising_with_a_delta_of_at_most_10(params int[] temperatures)
     {
         // When
-        var state = PortalDetector.StateOf(temperatures);
+        var sequence = TemperatureSequence.Interpret(temperatures);
 
         // Then
-        state.Should().Be("RÉVEIL");
+        sequence.Should().BeOfType<AwakeningSequence>();
     }
 
     [Theory]
@@ -76,10 +76,10 @@ public class ATemperatureSequenceShould
     public void Be_OUVERTURE_when_rising_with_a_delta_above_10(params int[] temperatures)
     {
         // When
-        var state = PortalDetector.StateOf(temperatures);
+        var sequence = TemperatureSequence.Interpret(temperatures);
 
         // Then
-        state.Should().Be("OUVERTURE");
+        sequence.Should().BeOfType<OpeningSequence>();
     }
 
     [Theory]
@@ -92,9 +92,9 @@ public class ATemperatureSequenceShould
     public void Be_DANGER_on_a_sharp_drop_from_a_positive_first_temperature(params int[] temperatures)
     {
         // When
-        var state = PortalDetector.StateOf(temperatures);
+        var sequence = TemperatureSequence.Interpret(temperatures);
 
         // Then
-        state.Should().Be("DANGER");
+        sequence.Should().BeOfType<DangerSequence>();
     }
 }
