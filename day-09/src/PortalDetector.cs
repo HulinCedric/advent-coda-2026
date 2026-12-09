@@ -34,7 +34,8 @@ public closed record TemperatureSequence(IReadOnlyList<int> Temperatures)
         => temperatures.Distinct().Count() == 1;
 
     protected static bool AreRising(int[] temperatures)
-        => temperatures[0] < temperatures[1] && temperatures[1] < temperatures[2];
+        => temperatures is [var first, var second, var third]
+           && first < second && second < third;
 
     protected static int DeltaOf(int[] temperatures)
         => temperatures.Max() - temperatures.Min();
@@ -85,12 +86,8 @@ public sealed record DangerousSequence(IReadOnlyList<int> Temperatures) : Temper
             : None;
 
     private static bool IsSharpDrop(int[] temperatures)
-    {
-        var first = temperatures[0];
-        var last = temperatures[^1];
-
-        return first > 0 && last <= first - SharpDropThreshold;
-    }
+        => temperatures is [var first, _, var last]
+           && first > 0 && last <= first - SharpDropThreshold;
 }
 
 public sealed record StableSequence(IReadOnlyList<int> Temperatures) : TemperatureSequence(Temperatures)
