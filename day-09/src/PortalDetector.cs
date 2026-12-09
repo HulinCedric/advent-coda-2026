@@ -10,14 +10,21 @@ public abstract class TemperatureSequence
 {
     protected const int CriticalThreshold = 10;
 
+    private static readonly TemperatureSequence[] Sequences =
+    [
+        new DormantSequence(),
+        new AwakeningSequence(),
+        new OpeningSequence(),
+        new DangerousSequence(),
+        new StableSequence(),
+    ];
+
     public abstract string State { get; }
 
     public static TemperatureSequence From(int[] temperatures)
-        => DormantSequence.TryFrom(temperatures)
-           ?? AwakeningSequence.TryFrom(temperatures)
-           ?? OpeningSequence.TryFrom(temperatures)
-           ?? DangerousSequence.TryFrom(temperatures)
-           ?? (TemperatureSequence)new StableSequence();
+        => Sequences.First(sequence => sequence.Describes(temperatures));
+
+    protected abstract bool Describes(int[] temperatures);
 
     protected static bool IsRising(int[] temperatures)
         => temperatures[0] < temperatures[1] && temperatures[1] < temperatures[2];
@@ -30,8 +37,8 @@ public sealed class DormantSequence : TemperatureSequence
 {
     public override string State => "DORMANT";
 
-    public static DormantSequence? TryFrom(int[] temperatures)
-        => IsConstant(temperatures) && AllValuesAtOrBelowZero(temperatures) ? new DormantSequence() : null;
+    protected override bool Describes(int[] temperatures)
+        => IsConstant(temperatures) && AllValuesAtOrBelowZero(temperatures);
 
     private static bool IsConstant(int[] temperatures)
         => temperatures.Distinct().Count() == 1;
@@ -44,16 +51,16 @@ public sealed class AwakeningSequence : TemperatureSequence
 {
     public override string State => "RÉVEIL";
 
-    public static AwakeningSequence? TryFrom(int[] temperatures)
-        => IsRising(temperatures) && DeltaOf(temperatures) <= CriticalThreshold ? new AwakeningSequence() : null;
+    protected override bool Describes(int[] temperatures)
+        => IsRising(temperatures) && DeltaOf(temperatures) <= CriticalThreshold;
 }
 
 public sealed class OpeningSequence : TemperatureSequence
 {
     public override string State => "OUVERTURE";
 
-    public static OpeningSequence? TryFrom(int[] temperatures)
-        => IsRising(temperatures) && DeltaOf(temperatures) > CriticalThreshold ? new OpeningSequence() : null;
+    protected override bool Describes(int[] temperatures)
+        => IsRising(temperatures) && DeltaOf(temperatures) > CriticalThreshold;
 }
 
 public sealed class DangerousSequence : TemperatureSequence
@@ -62,8 +69,8 @@ public sealed class DangerousSequence : TemperatureSequence
 
     public override string State => "DANGER";
 
-    public static DangerousSequence? TryFrom(int[] temperatures)
-        => IsSharpDrop(temperatures) ? new DangerousSequence() : null;
+    protected override bool Describes(int[] temperatures)
+        => IsSharpDrop(temperatures);
 
     private static bool IsSharpDrop(int[] temperatures)
     {
@@ -77,4 +84,7 @@ public sealed class DangerousSequence : TemperatureSequence
 public sealed class StableSequence : TemperatureSequence
 {
     public override string State => "STABLE";
+
+    protected override bool Describes(int[] temperatures)
+        => true;
 }
