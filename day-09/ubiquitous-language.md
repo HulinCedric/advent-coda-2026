@@ -53,6 +53,6 @@ L’ordre dans lequel on les essaie ne change donc pas l’état.
 
 ## Gherkin
 
-Les Gherkin du jour 08, réécrits avec ce langage commun, s’exécutent avec Reqnroll dans [tests/Features](tests/Features) : une fonctionnalité par user story, avec son besoin, sa règle, ses exemples et ses questions ouvertes.
-Chaque plan du scénario porte les mêmes exemples qu’un test de [ATemperatureSequenceShould](tests/ATemperatureSequenceShould.cs).
+Les Gherkin du jour 08, réécrits avec ce langage commun, s’exécutent avec Reqnroll dans [tests/Features](tests/Features) : une fonctionnalité par user story, avec son besoin, puis une règle par carte bleue de l’[Example Mapping](example-mapping.md), illustrée par ses exemples et ses contre-exemples.
+Les tests de [ATemperatureSequenceShould](tests/ATemperatureSequenceShould.cs) gardent les exemples de l’énoncé, regroupés par état.
 La règle par défaut, nouvelle au jour 09, devient l’US6 « Classer toutes les séquences ».
