@@ -1,6 +1,6 @@
 # Example Mapping — Diagrammes
 
-Vue des cartes de [example-mapping.md](example-mapping.md) : 🟨 story, 🟦 règles, 🟩 exemples, 🟪 questions tranchées.
+Vue des cartes de [example-mapping.md](example-mapping.md) : 🟨 story, 🟦 règles, 🟩 exemples. Les questions du jour 08 sont toutes tranchées : leurs réponses sont dans les cartes.
 Les cartes du jour 08, avant ces réponses, sont dans [day-08/example-mapping-diagrams.md](../day-08/example-mapping-diagrams.md).
 
 ## US1 — Comprendre l’état DORMANT
@@ -22,14 +22,9 @@ flowchart TD
     R1E4 ~~~ R1E5
     R1E6["`-12 -8 -4 → pas DORMANT`"]:::example
     R1E5 ~~~ R1E6
-    Q1["`Une zone froide et immobile est-elle vraiment sans danger ? → **Oui** : l’énoncé décrit DORMANT comme une « zone inactive, aucune variation ».`"]:::answered
-    S -.- Q1
-    Q2["`La frontière avec STABLE est-elle à 6 ? → **Non, à 0** : des températures négatives sont DORMANT, des températures positives sont STABLE ; 5 5 5 est STABLE.`"]:::answered
-    S -.- Q2
     classDef story fill:#fff59d,stroke:#f9a825,color:#000
     classDef rule fill:#90caf9,stroke:#1565c0,color:#000
     classDef example fill:#a5d6a7,stroke:#2e7d32,color:#000
-    classDef answered fill:#ce93d8,stroke:#6a1b9a,color:#000
 ```
 
 ## US2 — Détecter un réveil progressif
@@ -55,14 +50,9 @@ flowchart TD
     R1E6 ~~~ R1E7
     R1E8["`1 5 5 → pas RÉVEIL`"]:::example
     R1E7 ~~~ R1E8
-    Q1["`Le seuil critique vaut-il bien 10 ? → **Oui** : l’énoncé écrit « delta ≤ 10 → RÉVEIL ».`"]:::answered
-    S -.- Q1
-    Q2["`Une montée irrégulière comme 0 1 8 est-elle encore un RÉVEIL ? → **Oui** : elle est strictement croissante et son delta vaut 8.`"]:::answered
-    S -.- Q2
     classDef story fill:#fff59d,stroke:#f9a825,color:#000
     classDef rule fill:#90caf9,stroke:#1565c0,color:#000
     classDef example fill:#a5d6a7,stroke:#2e7d32,color:#000
-    classDef answered fill:#ce93d8,stroke:#6a1b9a,color:#000
 ```
 
 ## US3 — Identifier une ouverture imminente
@@ -84,18 +74,9 @@ flowchart TD
     R1E4 ~~~ R1E5
     R1E6["`-4 0 6 → pas OUVERTURE`"]:::example
     R1E5 ~~~ R1E6
-    Q1["`Un écart de 10 suffit-il à annoncer une ouverture ? → **Non** : il faut dépasser 10. Les lutins l’ont confirmé et ont corrigé le tableau : -4 0 6 est un RÉVEIL.`"]:::answered
-    S -.- Q1
-    Q2["`Une hausse concentrée sur une seule variation, comme 0 1 11, est-elle une OUVERTURE ? → **Oui** : elle est strictement croissante et son delta vaut 11.`"]:::answered
-    S -.- Q2
-    Q3["`Une séquence avec un palier ou un creux, comme -10 -10 0 ou -10 -12 0, est-elle une OUVERTURE ? → **Non** : la croissance est stricte ; aucune règle ne la reconnaît, elle est STABLE par défaut.`"]:::answered
-    S -.- Q3
-    Q4["`L’écart se mesure-t-il entre la dernière et la première mesure ? → **Non** : le delta est la température maximale moins la minimale. Pour une croissance, les deux valent la même chose.`"]:::answered
-    S -.- Q4
     classDef story fill:#fff59d,stroke:#f9a825,color:#000
     classDef rule fill:#90caf9,stroke:#1565c0,color:#000
     classDef example fill:#a5d6a7,stroke:#2e7d32,color:#000
-    classDef answered fill:#ce93d8,stroke:#6a1b9a,color:#000
 ```
 
 ## US4 — Reconnaître une stabilité active
@@ -119,14 +100,9 @@ flowchart TD
     R1E5 ~~~ R1E6
     R1E7["`0 0 0 → pas STABLE`"]:::example
     R1E6 ~~~ R1E7
-    Q1["`Une température élevée commence-t-elle à 6 ? → **Non** : la zone est active dès que ses températures sont positives ; 1 1 1 est STABLE.`"]:::answered
-    S -.- Q1
-    Q2["`Une zone active qui oscille un peu, comme 6 7 6, est-elle STABLE ? → **Oui, mais par défaut** : ce n’est pas cette règle qui la reconnaît, c’est l’US6.`"]:::answered
-    S -.- Q2
     classDef story fill:#fff59d,stroke:#f9a825,color:#000
     classDef rule fill:#90caf9,stroke:#1565c0,color:#000
     classDef example fill:#a5d6a7,stroke:#2e7d32,color:#000
-    classDef answered fill:#ce93d8,stroke:#6a1b9a,color:#000
 ```
 
 ## US5 — Alerter en cas de danger
@@ -154,20 +130,9 @@ flowchart TD
     R1E7 ~~~ R1E8
     R1E9["`0 6 -6 → pas DANGER`"]:::example
     R1E8 ~~~ R1E9
-    Q1["`Une chute depuis une température élevée, sans montée avant, comme 6 0 -6, est-elle un DANGER ? → **Oui** : la règle ne demande ni montée ni palier avant la chute.`"]:::answered
-    S -.- Q1
-    Q2["`Une chute brutale se mesure-t-elle sur une variation ou sur toute la séquence ? → **Sur toute la séquence** : entre la première et la dernière température, quelle que soit celle du milieu.`"]:::answered
-    S -.- Q2
-    Q3["`Une chute brutale commence-t-elle à 12 ? → **Non, à 6** : la dernière température est inférieure ou égale à la première moins 6.`"]:::answered
-    S -.- Q3
-    Q4["`Faut-il un palier élevé avant la chute ? → **Non** : il faut seulement une première température positive.`"]:::answered
-    S -.- Q4
-    Q5["`Une première température de 0 est-elle positive ? → **Non** : 0 est négatif, comme pour la frontière entre DORMANT et STABLE ; 0 -3 -6 n’est pas un DANGER.`"]:::answered
-    S -.- Q5
     classDef story fill:#fff59d,stroke:#f9a825,color:#000
     classDef rule fill:#90caf9,stroke:#1565c0,color:#000
     classDef example fill:#a5d6a7,stroke:#2e7d32,color:#000
-    classDef answered fill:#ce93d8,stroke:#6a1b9a,color:#000
 ```
 
 ## US6 — Classer toutes les séquences
@@ -195,12 +160,7 @@ flowchart TD
     R1E7 ~~~ R1E8
     R1E9["`-12 -8 -10 → STABLE`"]:::example
     R1E8 ~~~ R1E9
-    Q1["`Quel état donner à une séquence qui ne suit aucune règle ? → **STABLE** : « Si ces règles ne suffisent pas, on déclare l’état STABLE par défaut ».`"]:::answered
-    S -.- Q1
-    Q2["`STABLE signifie « zone active mais constante » : une séquence ni active ni constante, comme -2 -5 -2, doit-elle vraiment être STABLE ? → **Oui** : la règle par défaut de l’énoncé prime sur le sens du mot.`"]:::answered
-    S -.- Q2
     classDef story fill:#fff59d,stroke:#f9a825,color:#000
     classDef rule fill:#90caf9,stroke:#1565c0,color:#000
     classDef example fill:#a5d6a7,stroke:#2e7d32,color:#000
-    classDef answered fill:#ce93d8,stroke:#6a1b9a,color:#000
 ```
