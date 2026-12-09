@@ -1,3 +1,4 @@
+using System.Globalization;
 using LanguageExt;
 using static LanguageExt.Prelude;
 using Temperatures = System.Collections.Generic.IReadOnlyList<int>;
@@ -7,6 +8,14 @@ namespace Day09;
 
 public static class PortalDetector
 {
+    public static string CountSequencesInEachState(IEnumerable<string> lines)
+        => string.Join('\n', lines
+            .Select(TemperaturesOf)
+            .Select(StateOf)
+            .GroupBy(state => state)
+            .OrderBy(states => states.Key, StringComparer.Ordinal)
+            .Select(states => $"{states.Key}: {states.Count()}"));
+
     public static string StateOf(Temperatures temperatures)
         => TemperatureSequence.Interpret(temperatures) switch
         {
@@ -16,6 +25,14 @@ public static class PortalDetector
             OpeningSequence => "OUVERTURE",
             DangerSequence => "DANGER",
         };
+
+    private static Temperatures TemperaturesOf(string line)
+        =>
+        [
+            .. line
+                .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                .Select(temperature => int.Parse(temperature, CultureInfo.InvariantCulture)),
+        ];
 }
 
 public closed record TemperatureSequence(Temperatures Temperatures)

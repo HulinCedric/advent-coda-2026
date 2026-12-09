@@ -1,5 +1,3 @@
-using System.Globalization;
-
 namespace Day09.Tests;
 
 public class PortalDetectorShould
@@ -11,17 +9,9 @@ public class PortalDetectorShould
         var lines = File.ReadAllLines("measures");
 
         // When
-        var countsByState = lines
-            .Select(line => line
-                .Split(' ', StringSplitOptions.RemoveEmptyEntries)
-                .Select(temperature => int.Parse(temperature, CultureInfo.InvariantCulture))
-                .ToArray())
-            .Select(PortalDetector.StateOf)
-            .GroupBy(state => state)
-            .OrderBy(states => states.Key, StringComparer.Ordinal)
-            .Select(states => $"{states.Key}: {states.Count()}");
+        var countsByState = PortalDetector.CountSequencesInEachState(lines);
 
         // Then
-        return Verify(string.Join('\n', countsByState));
+        return Verify(countsByState);
     }
 }
