@@ -32,4 +32,17 @@ public class ATemperatureSequenceShould
         // Then
         state.Should().Be("STABLE");
     }
+
+    [Fact]
+    public void Be_RÉVEIL_when_rising_with_a_delta_of_at_most_10()
+    {
+        // Given
+        int[] sequence = [-12, -8, -4];
+
+        // When
+        var state = PortalDetector.StateOf(sequence);
+
+        // Then
+        state.Should().Be("RÉVEIL");
+    }
 }
