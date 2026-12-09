@@ -10,6 +10,6 @@ public static class PortalDetector
         if (sequence[0] < sequence[1] && sequence[1] < sequence[2])
             return sequence.Max() - sequence.Min() > 10 ? "OUVERTURE" : "RÉVEIL";
 
-        return sequence.All(temperature => temperature <= 0) ? "DORMANT" : "STABLE";
+        return sequence.Distinct().Count() == 1 && sequence.All(temperature => temperature <= 0) ? "DORMANT" : "STABLE";
     }
 }

@@ -37,6 +37,7 @@ public class ATemperatureSequenceShould
     [InlineData(4, 2, 0)]
     [InlineData(0, -3, -6)]
     [InlineData(8, 2, 10)]
+    [InlineData(-2, -5, -2)]
     public void Be_STABLE_by_default_when_no_rule_applies(params int[] sequence)
     {
         // When
