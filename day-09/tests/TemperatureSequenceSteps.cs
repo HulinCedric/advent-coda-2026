@@ -8,17 +8,8 @@ namespace Day09.Tests;
 [Binding]
 public sealed class TemperatureSequenceSteps
 {
-    private static readonly Dictionary<string, Type> SequenceTypes = new()
-    {
-        ["DORMANT"] = typeof(DormantSequence),
-        ["STABLE"] = typeof(StableSequence),
-        ["RÉVEIL"] = typeof(AwakeningSequence),
-        ["OUVERTURE"] = typeof(OpeningSequence),
-        ["DANGER"] = typeof(DangerSequence),
-    };
-
     private int[] temperatures = [];
-    private TemperatureSequence? sequence;
+    private string state = "";
 
     [Given(@"^la séquence de températures (.+)$")]
     public void GivenTheTemperatureSequence(string temperatures)
@@ -31,9 +22,9 @@ public sealed class TemperatureSequenceSteps
 
     [When("on l’interprète")]
     public void WhenWeInterpretIt()
-        => sequence = TemperatureSequence.Interpret(temperatures);
+        => state = PortalDetector.StateOf(TemperatureSequence.Interpret(temperatures));
 
     [Then(@"^son état est (.+)$")]
-    public void ThenItsStateIs(string state)
-        => sequence.Should().BeOfType(SequenceTypes[state]);
+    public void ThenItsStateIs(string expectedState)
+        => state.Should().Be(expectedState);
 }
