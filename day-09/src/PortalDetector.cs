@@ -13,15 +13,22 @@ public closed record TemperatureSequence(IReadOnlyList<int> Temperatures)
 {
     protected const int CriticalThreshold = 10;
 
+    private static readonly Func<int[], Option<TemperatureSequence>>[] Parsers =
+    [
+        DormantSequence.Parse,
+        StableSequence.Parse,
+        AwakeningSequence.Parse,
+        OpeningSequence.Parse,
+        DangerousSequence.Parse,
+    ];
+
     public abstract string State { get; }
 
     public static TemperatureSequence From(int[] temperatures)
-        => (DormantSequence.Parse(temperatures)
-            | StableSequence.Parse(temperatures)
-            | AwakeningSequence.Parse(temperatures)
-            | OpeningSequence.Parse(temperatures)
-            | DangerousSequence.Parse(temperatures))
-           .IfNone(new StableSequence(temperatures));
+        => toSeq(Parsers)
+            .Choose(parse => parse(temperatures))
+            .Head
+            .IfNone(new StableSequence(temperatures));
 
     protected static bool IsConstant(int[] temperatures)
         => temperatures.Distinct().Count() == 1;
