@@ -27,4 +27,8 @@ public sealed class TemperatureSequenceSteps
     [Then(@"^son état est (.+)$")]
     public void ThenItsStateIs(string expectedState)
         => state.Should().Be(expectedState);
+
+    [Then(@"^son état n’est pas (.+)$")]
+    public void ThenItsStateIsNot(string unexpectedState)
+        => state.Should().NotBe(unexpectedState);
 }
