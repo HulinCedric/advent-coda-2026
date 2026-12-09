@@ -11,7 +11,7 @@ public class ATemperatureSequenceShould
         int[] sequence = [-12, -12, -12];
 
         // When
-        var state = "DORMANT";
+        var state = PortalDetector.StateOf(sequence);
 
         // Then
         state.Should().Be("DORMANT");
@@ -24,7 +24,7 @@ public class ATemperatureSequenceShould
         int[] sequence = [6, 6, 6];
 
         // When
-        var state = "STABLE";
+        var state = PortalDetector.StateOf(sequence);
 
         // Then
         state.Should().Be("STABLE");
