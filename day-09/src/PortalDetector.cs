@@ -30,10 +30,10 @@ public closed record TemperatureSequence(IReadOnlyList<int> Temperatures)
             .Head
             .IfNone(new StableSequence(temperatures));
 
-    protected static bool IsConstant(int[] temperatures)
+    protected static bool AreConstant(int[] temperatures)
         => temperatures.Distinct().Count() == 1;
 
-    protected static bool IsRising(int[] temperatures)
+    protected static bool AreRising(int[] temperatures)
         => temperatures[0] < temperatures[1] && temperatures[1] < temperatures[2];
 
     protected static int DeltaOf(int[] temperatures)
@@ -45,7 +45,7 @@ public sealed record DormantSequence(IReadOnlyList<int> Temperatures) : Temperat
     public override string State => "DORMANT";
 
     public static Option<TemperatureSequence> Parse(int[] temperatures)
-        => IsConstant(temperatures) && AllValuesAtOrBelowZero(temperatures)
+        => AreConstant(temperatures) && AllValuesAtOrBelowZero(temperatures)
             ? Some<TemperatureSequence>(new DormantSequence(temperatures))
             : None;
 
@@ -58,7 +58,7 @@ public sealed record AwakeningSequence(IReadOnlyList<int> Temperatures) : Temper
     public override string State => "RÉVEIL";
 
     public static Option<TemperatureSequence> Parse(int[] temperatures)
-        => IsRising(temperatures) && DeltaOf(temperatures) <= CriticalThreshold
+        => AreRising(temperatures) && DeltaOf(temperatures) <= CriticalThreshold
             ? Some<TemperatureSequence>(new AwakeningSequence(temperatures))
             : None;
 }
@@ -68,7 +68,7 @@ public sealed record OpeningSequence(IReadOnlyList<int> Temperatures) : Temperat
     public override string State => "OUVERTURE";
 
     public static Option<TemperatureSequence> Parse(int[] temperatures)
-        => IsRising(temperatures) && DeltaOf(temperatures) > CriticalThreshold
+        => AreRising(temperatures) && DeltaOf(temperatures) > CriticalThreshold
             ? Some<TemperatureSequence>(new OpeningSequence(temperatures))
             : None;
 }
@@ -98,7 +98,7 @@ public sealed record StableSequence(IReadOnlyList<int> Temperatures) : Temperatu
     public override string State => "STABLE";
 
     public static Option<TemperatureSequence> Parse(int[] temperatures)
-        => IsConstant(temperatures) && AllValuesAboveZero(temperatures)
+        => AreConstant(temperatures) && AllValuesAboveZero(temperatures)
             ? Some<TemperatureSequence>(new StableSequence(temperatures))
             : None;
 
