@@ -16,7 +16,7 @@ Ce fichier met à jour le [langage commun du jour 08](../day-08/example-mapping.
 | **Croissance** | chaque température est strictement plus haute que la précédente | `AreRising` |
 | **Delta** | température maximale − température minimale | `DeltaOf` |
 | **Seuil critique** | 10 : une croissance dont le delta le dépasse est une OUVERTURE | `CriticalThreshold` |
-| **Positive** | strictement supérieure à 0 | `first > 0` |
+| **Positive** | strictement supérieure à 0 | `IsPositive` |
 | **Chute brutale** | la première température est positive, et la dernière est inférieure ou égale à la première moins le seuil de chute brutale, quelle que soit celle du milieu | `DropSharply` |
 | **Seuil de chute brutale** | 6 | `SharpDropThreshold` |
 | **STABLE par défaut** | l’état d’une séquence qu’aucune règle ne reconnaît | `IfNone(new StableSequence(…))` |
