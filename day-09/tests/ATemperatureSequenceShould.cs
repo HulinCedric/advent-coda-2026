@@ -9,10 +9,10 @@ public class ATemperatureSequenceShould
     [InlineData(0, 0, 0)]
     [InlineData(-5, -5, -5)]
     [InlineData(-8, -8, -8)]
-    public void Be_DORMANT_when_constant_at_or_below_zero(params int[] sequence)
+    public void Be_DORMANT_when_constant_at_or_below_zero(params int[] temperatures)
     {
         // When
-        var state = PortalDetector.StateOf(sequence);
+        var state = PortalDetector.StateOf(temperatures);
 
         // Then
         state.Should().Be("DORMANT");
@@ -25,10 +25,10 @@ public class ATemperatureSequenceShould
     [InlineData(15, 15, 15)]
     [InlineData(8, 8, 8)]
     [InlineData(1, 1, 1)]
-    public void Be_STABLE_when_constant_above_zero(params int[] sequence)
+    public void Be_STABLE_when_constant_above_zero(params int[] temperatures)
     {
         // When
-        var state = PortalDetector.StateOf(sequence);
+        var state = PortalDetector.StateOf(temperatures);
 
         // Then
         state.Should().Be("STABLE");
@@ -42,10 +42,10 @@ public class ATemperatureSequenceShould
     [InlineData(1, 1, 5)]
     [InlineData(1, 5, 5)]
     [InlineData(6, 3, 1)]
-    public void Be_STABLE_by_default_when_no_rule_applies(params int[] sequence)
+    public void Be_STABLE_by_default_when_no_rule_applies(params int[] temperatures)
     {
         // When
-        var state = PortalDetector.StateOf(sequence);
+        var state = PortalDetector.StateOf(temperatures);
 
         // Then
         state.Should().Be("STABLE");
@@ -58,10 +58,10 @@ public class ATemperatureSequenceShould
     [InlineData(1, 3, 5)]
     [InlineData(-4, -2, 1)]
     [InlineData(-4, 0, 6)]
-    public void Be_RÉVEIL_when_rising_with_a_delta_of_at_most_10(params int[] sequence)
+    public void Be_RÉVEIL_when_rising_with_a_delta_of_at_most_10(params int[] temperatures)
     {
         // When
-        var state = PortalDetector.StateOf(sequence);
+        var state = PortalDetector.StateOf(temperatures);
 
         // Then
         state.Should().Be("RÉVEIL");
@@ -73,10 +73,10 @@ public class ATemperatureSequenceShould
     [InlineData(5, 10, 20)]
     [InlineData(-8, -2, 5)]
     [InlineData(0, 5, 11)]
-    public void Be_OUVERTURE_when_rising_with_a_delta_above_10(params int[] sequence)
+    public void Be_OUVERTURE_when_rising_with_a_delta_above_10(params int[] temperatures)
     {
         // When
-        var state = PortalDetector.StateOf(sequence);
+        var state = PortalDetector.StateOf(temperatures);
 
         // Then
         state.Should().Be("OUVERTURE");
@@ -89,10 +89,10 @@ public class ATemperatureSequenceShould
     [InlineData(7, 2, -5)]
     [InlineData(12, 6, -2)]
     [InlineData(6, 10, 0)]
-    public void Be_DANGER_when_dropping_by_at_least_6_from_a_positive_start(params int[] sequence)
+    public void Be_DANGER_when_dropping_by_at_least_6_from_a_positive_start(params int[] temperatures)
     {
         // When
-        var state = PortalDetector.StateOf(sequence);
+        var state = PortalDetector.StateOf(temperatures);
 
         // Then
         state.Should().Be("DANGER");
