@@ -2,6 +2,7 @@
 
 Le chapitre 9 donne les règles que le jour 08 avait dû deviner, et les lutins ont tranché les cas ambigus.
 Ce fichier met à jour le [langage commun du jour 08](../day-08/example-mapping.md#langage-commun) avec ce savoir, et le relie au [code de production](src).
+L’[Example Mapping du jour 09](example-mapping.md) reprend les stories du jour 08 avec ce savoir.
 
 ## Langage commun
 
