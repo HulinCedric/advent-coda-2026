@@ -33,12 +33,11 @@ public class ATemperatureSequenceShould
         state.Should().Be("STABLE");
     }
 
-    [Fact]
-    public void Be_STABLE_by_default_when_no_rule_applies()
+    [Theory]
+    [InlineData(4, 2, 0)]
+    [InlineData(0, -3, -6)]
+    public void Be_STABLE_by_default_when_no_rule_applies(params int[] sequence)
     {
-        // Given
-        int[] sequence = [4, 2, 0];
-
         // When
         var state = PortalDetector.StateOf(sequence);
 
