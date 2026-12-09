@@ -13,18 +13,21 @@ public abstract class TemperatureSequence
     private static readonly TemperatureSequence[] Sequences =
     [
         new DormantSequence(),
+        new StableSequence(),
         new AwakeningSequence(),
         new OpeningSequence(),
         new DangerousSequence(),
-        new StableSequence(),
     ];
 
     public abstract string State { get; }
 
     public static TemperatureSequence From(int[] temperatures)
-        => Sequences.First(sequence => sequence.Describes(temperatures));
+        => Sequences.FirstOrDefault(sequence => sequence.Describes(temperatures)) ?? new StableSequence();
 
     protected abstract bool Describes(int[] temperatures);
+
+    protected static bool IsConstant(int[] temperatures)
+        => temperatures.Distinct().Count() == 1;
 
     protected static bool IsRising(int[] temperatures)
         => temperatures[0] < temperatures[1] && temperatures[1] < temperatures[2];
@@ -39,9 +42,6 @@ public sealed class DormantSequence : TemperatureSequence
 
     protected override bool Describes(int[] temperatures)
         => IsConstant(temperatures) && AllValuesAtOrBelowZero(temperatures);
-
-    private static bool IsConstant(int[] temperatures)
-        => temperatures.Distinct().Count() == 1;
 
     private static bool AllValuesAtOrBelowZero(int[] temperatures)
         => temperatures.All(temperature => temperature <= 0);
@@ -86,5 +86,8 @@ public sealed class StableSequence : TemperatureSequence
     public override string State => "STABLE";
 
     protected override bool Describes(int[] temperatures)
-        => true;
+        => IsConstant(temperatures) && AllValuesAboveZero(temperatures);
+
+    private static bool AllValuesAboveZero(int[] temperatures)
+        => temperatures.All(temperature => temperature > 0);
 }
