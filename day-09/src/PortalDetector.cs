@@ -9,7 +9,7 @@ public static class PortalDetector
         => TemperatureSequence.From(temperatures).State;
 }
 
-public closed record TemperatureSequence
+public closed record TemperatureSequence(IReadOnlyList<int> Temperatures)
 {
     protected const int CriticalThreshold = 10;
 
@@ -21,7 +21,7 @@ public closed record TemperatureSequence
             | AwakeningSequence.Parse(temperatures)
             | OpeningSequence.Parse(temperatures)
             | DangerousSequence.Parse(temperatures))
-           .IfNone(new StableSequence());
+           .IfNone(new StableSequence(temperatures));
 
     protected static bool IsConstant(int[] temperatures)
         => temperatures.Distinct().Count() == 1;
@@ -33,40 +33,40 @@ public closed record TemperatureSequence
         => temperatures.Max() - temperatures.Min();
 }
 
-public sealed record DormantSequence : TemperatureSequence
+public sealed record DormantSequence(IReadOnlyList<int> Temperatures) : TemperatureSequence(Temperatures)
 {
     public override string State => "DORMANT";
 
     public static Option<TemperatureSequence> Parse(int[] temperatures)
         => IsConstant(temperatures) && AllValuesAtOrBelowZero(temperatures)
-            ? Some<TemperatureSequence>(new DormantSequence())
+            ? Some<TemperatureSequence>(new DormantSequence(temperatures))
             : None;
 
     private static bool AllValuesAtOrBelowZero(int[] temperatures)
         => temperatures.All(temperature => temperature <= 0);
 }
 
-public sealed record AwakeningSequence : TemperatureSequence
+public sealed record AwakeningSequence(IReadOnlyList<int> Temperatures) : TemperatureSequence(Temperatures)
 {
     public override string State => "RÉVEIL";
 
     public static Option<TemperatureSequence> Parse(int[] temperatures)
         => IsRising(temperatures) && DeltaOf(temperatures) <= CriticalThreshold
-            ? Some<TemperatureSequence>(new AwakeningSequence())
+            ? Some<TemperatureSequence>(new AwakeningSequence(temperatures))
             : None;
 }
 
-public sealed record OpeningSequence : TemperatureSequence
+public sealed record OpeningSequence(IReadOnlyList<int> Temperatures) : TemperatureSequence(Temperatures)
 {
     public override string State => "OUVERTURE";
 
     public static Option<TemperatureSequence> Parse(int[] temperatures)
         => IsRising(temperatures) && DeltaOf(temperatures) > CriticalThreshold
-            ? Some<TemperatureSequence>(new OpeningSequence())
+            ? Some<TemperatureSequence>(new OpeningSequence(temperatures))
             : None;
 }
 
-public sealed record DangerousSequence : TemperatureSequence
+public sealed record DangerousSequence(IReadOnlyList<int> Temperatures) : TemperatureSequence(Temperatures)
 {
     private const int SharpDropThreshold = 6;
 
@@ -74,7 +74,7 @@ public sealed record DangerousSequence : TemperatureSequence
 
     public static Option<TemperatureSequence> Parse(int[] temperatures)
         => IsSharpDrop(temperatures)
-            ? Some<TemperatureSequence>(new DangerousSequence())
+            ? Some<TemperatureSequence>(new DangerousSequence(temperatures))
             : None;
 
     private static bool IsSharpDrop(int[] temperatures)
@@ -86,13 +86,13 @@ public sealed record DangerousSequence : TemperatureSequence
     }
 }
 
-public sealed record StableSequence : TemperatureSequence
+public sealed record StableSequence(IReadOnlyList<int> Temperatures) : TemperatureSequence(Temperatures)
 {
     public override string State => "STABLE";
 
     public static Option<TemperatureSequence> Parse(int[] temperatures)
         => IsConstant(temperatures) && AllValuesAboveZero(temperatures)
-            ? Some<TemperatureSequence>(new StableSequence())
+            ? Some<TemperatureSequence>(new StableSequence(temperatures))
             : None;
 
     private static bool AllValuesAboveZero(int[] temperatures)
