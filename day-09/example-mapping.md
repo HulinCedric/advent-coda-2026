@@ -36,7 +36,7 @@ Gherkin : [US1-Dormant.feature](tests/Features/US1-Dormant.feature)
 - 🟩 L’exemple où la température reste juste positive : `1 1 1` → pas DORMANT
 - 🟩 L’exemple où la température monte : `-12 -8 -4` → pas DORMANT
 
-### ✅ Questions tranchées
+### 🟪 Questions tranchées
 
 - Une zone froide et immobile est-elle vraiment sans danger ? → **Oui** : l’énoncé décrit DORMANT comme une « zone inactive, aucune variation ».
 - La frontière avec STABLE est-elle à 6 ? → **Non, à 0** : des températures négatives sont DORMANT, des températures positives sont STABLE ; `5 5 5` est STABLE.
@@ -60,7 +60,7 @@ Gherkin : [US2-Awakening.feature](tests/Features/US2-Awakening.feature)
 - 🟩 L’exemple où la température marque un palier avant de monter : `1 1 5` → pas RÉVEIL
 - 🟩 L’exemple où la température monte puis marque un palier : `1 5 5` → pas RÉVEIL
 
-### ✅ Questions tranchées
+### 🟪 Questions tranchées
 
 - Le seuil critique vaut-il bien 10 ? → **Oui** : l’énoncé écrit « delta ≤ 10 → RÉVEIL ».
 - Une montée irrégulière comme `0 1 8` est-elle encore un RÉVEIL ? → **Oui** : elle est strictement croissante et son delta vaut 8.
@@ -82,7 +82,7 @@ Gherkin : [US3-Opening.feature](tests/Features/US3-Opening.feature)
 - 🟩 L’exemple où le delta dépasse juste le seuil critique : `0 5 11` → OUVERTURE
 - 🟩 L’exemple où le delta atteint seulement le seuil critique : `-4 0 6` → pas OUVERTURE
 
-### ✅ Questions tranchées
+### 🟪 Questions tranchées
 
 - Un écart de 10 suffit-il à annoncer une ouverture ? → **Non** : il faut dépasser 10. Les lutins l’ont confirmé et ont corrigé le tableau : `-4 0 6` est un RÉVEIL.
 - Une hausse concentrée sur une seule variation, comme `0 1 11`, est-elle une OUVERTURE ? → **Oui** : elle est strictement croissante et son delta vaut 11.
@@ -107,7 +107,7 @@ Gherkin : [US4-Stable.feature](tests/Features/US4-Stable.feature)
 - 🟩 L’exemple où la température reste juste positive : `1 1 1` → STABLE
 - 🟩 L’exemple où la température reste à 0 : `0 0 0` → pas STABLE
 
-### ✅ Questions tranchées
+### 🟪 Questions tranchées
 
 - Une température élevée commence-t-elle à 6 ? → **Non** : la zone est active dès que ses températures sont positives ; `1 1 1` est STABLE.
 - Une zone active qui oscille un peu, comme `6 7 6`, est-elle STABLE ? → **Oui, mais par défaut** : ce n’est pas cette règle qui la reconnaît, c’est l’US6.
@@ -132,7 +132,7 @@ Gherkin : [US5-Danger.feature](tests/Features/US5-Danger.feature)
 - 🟩 L’exemple où la chute part de 0 : `0 -3 -6` → pas DANGER
 - 🟩 L’exemple du jour 08 où la température monte depuis 0 puis chute : `0 6 -6` → pas DANGER
 
-### ✅ Questions tranchées
+### 🟪 Questions tranchées
 
 - Une chute depuis une température élevée, sans montée avant, comme `6 0 -6`, est-elle un DANGER ? → **Oui** : la règle ne demande ni montée ni palier avant la chute.
 - Une chute brutale se mesure-t-elle sur une variation ou sur toute la séquence ? → **Sur toute la séquence** : entre la première et la dernière température, quelle que soit celle du milieu.
@@ -160,7 +160,7 @@ Gherkin : [US6-DefaultState.feature](tests/Features/US6-DefaultState.feature)
 - 🟩 L’exemple du jour 08 où une zone active oscille : `6 7 6` → STABLE
 - 🟩 L’exemple du jour 08 où une zone froide monte puis redescend : `-12 -8 -10` → STABLE
 
-### ✅ Questions tranchées
+### 🟪 Questions tranchées
 
 - Quel état donner à une séquence qui ne suit aucune règle ? → **STABLE** : « Si ces règles ne suffisent pas, on déclare l’état STABLE par défaut ».
 - STABLE signifie « zone active mais constante » : une séquence ni active ni constante, comme `-2 -5 -2`, doit-elle vraiment être STABLE ? → **Oui** : la règle par défaut de l’énoncé prime sur le sens du mot.
