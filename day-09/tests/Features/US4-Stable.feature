@@ -4,7 +4,7 @@ Fonctionnalité: Reconnaître une stabilité active
   Je veux différencier une zone stable froide d’une zone stable active
   Afin de ne pas confondre sécurité et activité contrôlée
 
-  Règle: Des températures constantes au-dessus de zéro sont STABLE
+  Règle: Des températures constantes et positives sont STABLE
 
     Plan du scénario: Une zone active qui ne varie pas
       Étant donné la séquence de températures <températures>
