@@ -62,12 +62,14 @@ public class ATemperatureSequenceShould
         state.Should().Be("OUVERTURE");
     }
 
-    [Fact]
-    public void Be_DANGER_when_dropping_by_at_least_6_from_a_positive_start()
+    [Theory]
+    [InlineData(6, 0, -6)]
+    [InlineData(9, 5, -1)]
+    [InlineData(10, 5, 0)]
+    [InlineData(7, 2, -5)]
+    [InlineData(12, 6, -2)]
+    public void Be_DANGER_when_dropping_by_at_least_6_from_a_positive_start(params int[] sequence)
     {
-        // Given
-        int[] sequence = [6, 0, -6];
-
         // When
         var state = PortalDetector.StateOf(sequence);
 
