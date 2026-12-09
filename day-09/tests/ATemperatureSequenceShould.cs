@@ -39,6 +39,7 @@ public class ATemperatureSequenceShould
     [InlineData(-3, 0, 3)]
     [InlineData(1, 3, 5)]
     [InlineData(-4, -2, 1)]
+    [InlineData(-4, 0, 6)]
     public void Be_RÉVEIL_when_rising_with_a_delta_of_at_most_10(params int[] sequence)
     {
         // When
