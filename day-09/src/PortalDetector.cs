@@ -16,7 +16,7 @@ public static class PortalDetector
             .OrderBy(states => states.Key, StringComparer.Ordinal)
             .Select(states => $"{states.Key}: {states.Count()}"));
 
-    public static string StateOf(Temperatures temperatures)
+    private static string StateOf(Temperatures temperatures)
         => TemperatureSequence.Interpret(temperatures) switch
         {
             DormantSequence => "DORMANT",
