@@ -2,7 +2,6 @@ namespace Day09;
 
 public static class PortalDetector
 {
-    private const int CriticalThreshold = 10;
     private const int SharpDropThreshold = 6;
 
     public static string StateOf(int[] sequence)
@@ -10,8 +9,11 @@ public static class PortalDetector
         if (DormantSequence.TryFrom(sequence) is { } dormant)
             return dormant.State;
 
+        if (AwakeningSequence.TryFrom(sequence) is { } awakening)
+            return awakening.State;
+
         if (IsRising(sequence))
-            return DeltaOf(sequence) <= CriticalThreshold ? "RÉVEIL" : "OUVERTURE";
+            return "OUVERTURE";
 
         if (IsSharpDrop(sequence))
             return "DANGER";
@@ -21,9 +23,6 @@ public static class PortalDetector
 
     private static bool IsRising(int[] sequence)
         => sequence[0] < sequence[1] && sequence[1] < sequence[2];
-
-    private static int DeltaOf(int[] sequence)
-        => sequence.Max() - sequence.Min();
 
     private static bool IsSharpDrop(int[] sequence)
     {
@@ -36,7 +35,15 @@ public static class PortalDetector
 
 public abstract class TemperatureSequence
 {
+    protected const int CriticalThreshold = 10;
+
     public abstract string State { get; }
+
+    protected static bool IsRising(int[] temperatures)
+        => temperatures[0] < temperatures[1] && temperatures[1] < temperatures[2];
+
+    protected static int DeltaOf(int[] temperatures)
+        => temperatures.Max() - temperatures.Min();
 }
 
 public sealed class DormantSequence : TemperatureSequence
@@ -51,4 +58,12 @@ public sealed class DormantSequence : TemperatureSequence
 
     private static bool AllValuesAtOrBelowZero(int[] temperatures)
         => temperatures.All(temperature => temperature <= 0);
+}
+
+public sealed class AwakeningSequence : TemperatureSequence
+{
+    public override string State => "RÉVEIL";
+
+    public static AwakeningSequence? TryFrom(int[] temperatures)
+        => IsRising(temperatures) && DeltaOf(temperatures) <= CriticalThreshold ? new AwakeningSequence() : null;
 }
