@@ -8,7 +8,7 @@ namespace Day09;
 public static class PortalDetector
 {
     public static string StateOf(Temperatures temperatures)
-        => TemperatureSequence.From(temperatures).State;
+        => TemperatureSequence.Interpret(temperatures).State;
 }
 
 public closed record TemperatureSequence(Temperatures Temperatures)
@@ -26,7 +26,7 @@ public closed record TemperatureSequence(Temperatures Temperatures)
 
     public abstract string State { get; }
 
-    public static TemperatureSequence From(Temperatures temperatures)
+    public static TemperatureSequence Interpret(Temperatures temperatures)
         => toSeq(Parsers)
             .Choose(parse => parse(temperatures))
             .Head
