@@ -20,6 +20,7 @@
         <PackageReference Include="FluentAssertions" />
         <PackageReference Include="Verify.XunitV3" />
         <PackageReference Include="xunit.v3" />
+        <Compile Include="$(MSBuildThisFileDirectory)FluentAssertionsLicense.cs" Link="FluentAssertionsLicense.cs" />
     </ItemGroup>
     <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true' And $(MSBuildProjectName.EndsWith('.Tests'))">
         <TestingPlatformCommandLineArguments>$(TestingPlatformCommandLineArguments) --report-xunit-trx --report-xunit-trx-filename $(MSBuildProjectName).trx</TestingPlatformCommandLineArguments>
