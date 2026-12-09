@@ -8,7 +8,14 @@ namespace Day09;
 public static class PortalDetector
 {
     public static string StateOf(Temperatures temperatures)
-        => TemperatureSequence.Interpret(temperatures).State;
+        => TemperatureSequence.Interpret(temperatures) switch
+        {
+            DormantSequence => "DORMANT",
+            StableSequence => "STABLE",
+            AwakeningSequence => "RÉVEIL",
+            OpeningSequence => "OUVERTURE",
+            DangerSequence => "DANGER",
+        };
 }
 
 public closed record TemperatureSequence(Temperatures Temperatures)
@@ -23,8 +30,6 @@ public closed record TemperatureSequence(Temperatures Temperatures)
         OpeningSequence.Parse,
         DangerSequence.Parse,
     ];
-
-    public abstract string State { get; }
 
     public static TemperatureSequence Interpret(Temperatures temperatures)
         => toSeq(Parsers)
@@ -45,8 +50,6 @@ public closed record TemperatureSequence(Temperatures Temperatures)
 
 public sealed record DormantSequence(Temperatures Temperatures) : TemperatureSequence(Temperatures)
 {
-    public override string State => "DORMANT";
-
     public static Option<TemperatureSequence> Parse(Temperatures temperatures)
         => AreConstant(temperatures) && AreAtOrBelowZero(temperatures)
             ? new DormantSequence(temperatures)
@@ -58,8 +61,6 @@ public sealed record DormantSequence(Temperatures Temperatures) : TemperatureSeq
 
 public sealed record AwakeningSequence(Temperatures Temperatures) : TemperatureSequence(Temperatures)
 {
-    public override string State => "RÉVEIL";
-
     public static Option<TemperatureSequence> Parse(Temperatures temperatures)
         => AreRising(temperatures) && DeltaOf(temperatures) <= CriticalThreshold
             ? new AwakeningSequence(temperatures)
@@ -68,8 +69,6 @@ public sealed record AwakeningSequence(Temperatures Temperatures) : TemperatureS
 
 public sealed record OpeningSequence(Temperatures Temperatures) : TemperatureSequence(Temperatures)
 {
-    public override string State => "OUVERTURE";
-
     public static Option<TemperatureSequence> Parse(Temperatures temperatures)
         => AreRising(temperatures) && DeltaOf(temperatures) > CriticalThreshold
             ? new OpeningSequence(temperatures)
@@ -79,8 +78,6 @@ public sealed record OpeningSequence(Temperatures Temperatures) : TemperatureSeq
 public sealed record DangerSequence(Temperatures Temperatures) : TemperatureSequence(Temperatures)
 {
     private const int SharpDropThreshold = 6;
-
-    public override string State => "DANGER";
 
     public static Option<TemperatureSequence> Parse(Temperatures temperatures)
         => DropSharply(temperatures)
@@ -94,8 +91,6 @@ public sealed record DangerSequence(Temperatures Temperatures) : TemperatureSequ
 
 public sealed record StableSequence(Temperatures Temperatures) : TemperatureSequence(Temperatures)
 {
-    public override string State => "STABLE";
-
     public static Option<TemperatureSequence> Parse(Temperatures temperatures)
         => AreConstant(temperatures) && AreAboveZero(temperatures)
             ? new StableSequence(temperatures)
