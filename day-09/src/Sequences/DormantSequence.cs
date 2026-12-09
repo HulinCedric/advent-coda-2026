@@ -6,10 +6,10 @@ namespace Day09.Sequences;
 public sealed record DormantSequence(Temperatures Temperatures) : TemperatureSequence(Temperatures)
 {
     public static Option<TemperatureSequence> Parse(Temperatures temperatures)
-        => AreConstant(temperatures) && AreAtOrBelowZero(temperatures)
+        => AreConstant(temperatures) && AreNotPositive(temperatures)
             ? new DormantSequence(temperatures)
             : None;
 
-    private static bool AreAtOrBelowZero(Temperatures temperatures)
-        => temperatures.All(temperature => temperature <= 0);
+    private static bool AreNotPositive(Temperatures temperatures)
+        => !temperatures.Any(IsPositive);
 }
