@@ -35,4 +35,7 @@ public closed record TemperatureSequence(Temperatures Temperatures)
 
     protected static bool IsPositive(int temperature)
         => temperature > 0;
+
+    protected static bool IsNegative(int temperature)
+        => !IsPositive(temperature);
 }
