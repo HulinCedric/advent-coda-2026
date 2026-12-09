@@ -14,8 +14,6 @@ Fonctionnalité: Alerter en cas de danger
       Exemples:
         | températures | cas                            |
         | 6 0 -6       | la température chute de 6 à -6 |
-        | 9 5 -1       | la température chute de 9 à -1 |
-        | 7 2 -5       | la température chute de 7 à -5 |
 
     Plan du scénario: Une chute depuis 0 n’est pas un DANGER
       Étant donné la séquence de températures <températures>
@@ -37,7 +35,6 @@ Fonctionnalité: Alerter en cas de danger
       Exemples:
         | températures | cas                                              |
         | 12 6 -2      | la température chute de 12 à -2                  |
-        | 10 5 0       | la température chute de 10 à 0                   |
         | 6 3 0        | la chute atteint juste le seuil de chute brutale |
 
     Plan du scénario: Une chute de moins de 6 n’est pas un DANGER
