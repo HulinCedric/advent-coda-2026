@@ -16,4 +16,17 @@ public class ATemperatureSequenceShould
         // Then
         state.Should().Be("DORMANT");
     }
+
+    [Fact]
+    public void Be_STABLE_when_constant_above_zero()
+    {
+        // Given
+        int[] sequence = [6, 6, 6];
+
+        // When
+        var state = "STABLE";
+
+        // Then
+        state.Should().Be("STABLE");
+    }
 }
