@@ -7,8 +7,8 @@ public static class PortalDetector
 
     public static string StateOf(int[] sequence)
     {
-        if (IsConstant(sequence))
-            return AllValuesAtOrBelowZero(sequence) ? "DORMANT" : "STABLE";
+        if (DormantSequence.TryFrom(sequence) is { } dormant)
+            return dormant.State;
 
         if (IsRising(sequence))
             return DeltaOf(sequence) <= CriticalThreshold ? "RÉVEIL" : "OUVERTURE";
@@ -18,12 +18,6 @@ public static class PortalDetector
 
         return "STABLE";
     }
-
-    private static bool IsConstant(int[] sequence)
-        => sequence.Distinct().Count() == 1;
-
-    private static bool AllValuesAtOrBelowZero(int[] sequence)
-        => sequence.All(temperature => temperature <= 0);
 
     private static bool IsRising(int[] sequence)
         => sequence[0] < sequence[1] && sequence[1] < sequence[2];
@@ -38,4 +32,23 @@ public static class PortalDetector
 
         return first > 0 && last <= first - SharpDropThreshold;
     }
+}
+
+public abstract class TemperatureSequence
+{
+    public abstract string State { get; }
+}
+
+public sealed class DormantSequence : TemperatureSequence
+{
+    public override string State => "DORMANT";
+
+    public static DormantSequence? TryFrom(int[] temperatures)
+        => IsConstant(temperatures) && AllValuesAtOrBelowZero(temperatures) ? new DormantSequence() : null;
+
+    private static bool IsConstant(int[] temperatures)
+        => temperatures.Distinct().Count() == 1;
+
+    private static bool AllValuesAtOrBelowZero(int[] temperatures)
+        => temperatures.All(temperature => temperature <= 0);
 }
