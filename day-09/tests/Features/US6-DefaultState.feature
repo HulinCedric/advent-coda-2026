@@ -4,8 +4,6 @@ Fonctionnalité: Classer toutes les séquences
   Je veux que chaque séquence reçoive un état
   Afin que le comptage couvre toutes les zones surveillées
 
-  # 🟥 Question : STABLE signifie « zone active mais constante ». Une séquence ni active ni constante, comme -2 -5 -2, doit-elle vraiment être STABLE ?
-
   Règle: Une séquence qu’aucune règle ne reconnaît est STABLE par défaut
 
     Plan du scénario: Une zone qu’aucune règle ne décrit
