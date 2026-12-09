@@ -1,7 +1,7 @@
 # Langage commun — Le détecteur de portails
 
 Le chapitre 9 donne les règles que le jour 08 avait dû deviner, et les lutins ont tranché les cas ambigus.
-Ce fichier met à jour le [langage commun du jour 08](../day-08/example-mapping.md#langage-commun) avec ce savoir, et le relie au code de [PortalDetector.cs](src/PortalDetector.cs).
+Ce fichier met à jour le [langage commun du jour 08](../day-08/example-mapping.md#langage-commun) avec ce savoir, et le relie au [code de production](src).
 
 ## Langage commun
 
