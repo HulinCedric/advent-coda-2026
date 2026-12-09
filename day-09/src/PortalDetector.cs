@@ -1,6 +1,7 @@
 using LanguageExt;
 using static LanguageExt.Prelude;
 using Temperatures = System.Collections.Generic.IReadOnlyList<int>;
+using SequenceParsers = System.Func<System.Collections.Generic.IReadOnlyList<int>, LanguageExt.Option<Day09.TemperatureSequence>>[];
 
 namespace Day09;
 
@@ -14,7 +15,7 @@ public closed record TemperatureSequence(Temperatures Temperatures)
 {
     protected const int CriticalThreshold = 10;
 
-    private static readonly Func<Temperatures, Option<TemperatureSequence>>[] Parsers =
+    private static readonly SequenceParsers Parsers =
     [
         DormantSequence.Parse,
         StableSequence.Parse,
