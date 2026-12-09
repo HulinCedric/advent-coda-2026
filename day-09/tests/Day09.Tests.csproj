@@ -8,4 +8,8 @@
         <ProjectReference Include="..\src\Day09.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+        <Content Include="..\measures" Link="measures" CopyToOutputDirectory="PreserveNewest"/>
+    </ItemGroup>
+
 </Project>
