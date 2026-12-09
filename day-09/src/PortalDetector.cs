@@ -48,11 +48,11 @@ public sealed record DormantSequence(Temperatures Temperatures) : TemperatureSeq
     public override string State => "DORMANT";
 
     public static Option<TemperatureSequence> Parse(Temperatures temperatures)
-        => AreConstant(temperatures) && AllValuesAtOrBelowZero(temperatures)
+        => AreConstant(temperatures) && AreAtOrBelowZero(temperatures)
             ? new DormantSequence(temperatures)
             : None;
 
-    private static bool AllValuesAtOrBelowZero(Temperatures temperatures)
+    private static bool AreAtOrBelowZero(Temperatures temperatures)
         => temperatures.All(temperature => temperature <= 0);
 }
 
@@ -97,10 +97,10 @@ public sealed record StableSequence(Temperatures Temperatures) : TemperatureSequ
     public override string State => "STABLE";
 
     public static Option<TemperatureSequence> Parse(Temperatures temperatures)
-        => AreConstant(temperatures) && AllValuesAboveZero(temperatures)
+        => AreConstant(temperatures) && AreAboveZero(temperatures)
             ? new StableSequence(temperatures)
             : None;
 
-    private static bool AllValuesAboveZero(Temperatures temperatures)
+    private static bool AreAboveZero(Temperatures temperatures)
         => temperatures.All(temperature => temperature > 0);
 }
