@@ -4,6 +4,9 @@ public static class PortalDetector
 {
     public static string StateOf(int[] sequence)
     {
+        if (sequence[^1] < sequence[0])
+            return "DANGER";
+
         if (sequence.Distinct().Count() > 1)
             return sequence.Max() - sequence.Min() > 10 ? "OUVERTURE" : "RÉVEIL";
 

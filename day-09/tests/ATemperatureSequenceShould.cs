@@ -61,4 +61,17 @@ public class ATemperatureSequenceShould
         // Then
         state.Should().Be("OUVERTURE");
     }
+
+    [Fact]
+    public void Be_DANGER_when_dropping_by_at_least_6_from_a_positive_start()
+    {
+        // Given
+        int[] sequence = [6, 0, -6];
+
+        // When
+        var state = PortalDetector.StateOf(sequence);
+
+        // Then
+        state.Should().Be("DANGER");
+    }
 }
