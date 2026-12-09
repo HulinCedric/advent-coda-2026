@@ -21,7 +21,7 @@ public closed record TemperatureSequence(Temperatures Temperatures)
         StableSequence.Parse,
         AwakeningSequence.Parse,
         OpeningSequence.Parse,
-        DangerousSequence.Parse,
+        DangerSequence.Parse,
     ];
 
     public abstract string State { get; }
@@ -76,7 +76,7 @@ public sealed record OpeningSequence(Temperatures Temperatures) : TemperatureSeq
             : None;
 }
 
-public sealed record DangerousSequence(Temperatures Temperatures) : TemperatureSequence(Temperatures)
+public sealed record DangerSequence(Temperatures Temperatures) : TemperatureSequence(Temperatures)
 {
     private const int SharpDropThreshold = 6;
 
@@ -84,7 +84,7 @@ public sealed record DangerousSequence(Temperatures Temperatures) : TemperatureS
 
     public static Option<TemperatureSequence> Parse(Temperatures temperatures)
         => DropSharply(temperatures)
-            ? new DangerousSequence(temperatures)
+            ? new DangerSequence(temperatures)
             : None;
 
     private static bool DropSharply(Temperatures temperatures)
