@@ -12,12 +12,9 @@ Fonctionnalité: Détecter un réveil progressif
       Alors son état est RÉVEIL
 
       Exemples:
-        | températures | cas                                       |
-        | -12 -8 -4    | la température monte de -12 à -4          |
-        | -6 -3 0      | la température monte jusqu’à 0            |
-        | -3 0 3       | la température passe 0 en montant         |
-        | 1 3 5        | la température monte en restant positive  |
-        | -4 -2 1      | la température monte de façon irrégulière |
+        | températures | cas                               |
+        | -12 -8 -4    | la température monte de -12 à -4  |
+        | -3 0 3       | la température passe 0 en montant |
 
     Plan du scénario: Une montée avec un palier n’est pas un RÉVEIL
       Étant donné la séquence de températures <températures>

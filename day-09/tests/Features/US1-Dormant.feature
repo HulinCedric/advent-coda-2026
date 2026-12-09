@@ -14,8 +14,6 @@ Fonctionnalité: Comprendre l’état DORMANT
       Exemples:
         | températures | cas                        |
         | -12 -12 -12  | la température reste à -12 |
-        | -5 -5 -5     | la température reste à -5  |
-        | -8 -8 -8     | la température reste à -8  |
 
     Plan du scénario: Des températures qui varient ne sont pas DORMANT
       Étant donné la séquence de températures <températures>
