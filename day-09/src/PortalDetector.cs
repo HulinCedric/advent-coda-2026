@@ -1,30 +1,27 @@
+using LanguageExt;
+using static LanguageExt.Prelude;
+
 namespace Day09;
 
 public static class PortalDetector
 {
     public static string StateOf(int[] temperatures)
-        => TemperatureSequence.Parse(temperatures).State;
+        => TemperatureSequence.From(temperatures).State;
 }
 
 public closed record TemperatureSequence
 {
     protected const int CriticalThreshold = 10;
 
-    private static readonly TemperatureSequence[] Sequences =
-    [
-        new DormantSequence(),
-        new StableSequence(),
-        new AwakeningSequence(),
-        new OpeningSequence(),
-        new DangerousSequence(),
-    ];
-
     public abstract string State { get; }
 
-    public static TemperatureSequence Parse(int[] temperatures)
-        => Sequences.FirstOrDefault(sequence => sequence.Describes(temperatures)) ?? new StableSequence();
-
-    protected abstract bool Describes(int[] temperatures);
+    public static TemperatureSequence From(int[] temperatures)
+        => (DormantSequence.Parse(temperatures)
+            | StableSequence.Parse(temperatures)
+            | AwakeningSequence.Parse(temperatures)
+            | OpeningSequence.Parse(temperatures)
+            | DangerousSequence.Parse(temperatures))
+           .IfNone(new StableSequence());
 
     protected static bool IsConstant(int[] temperatures)
         => temperatures.Distinct().Count() == 1;
@@ -40,8 +37,10 @@ public sealed record DormantSequence : TemperatureSequence
 {
     public override string State => "DORMANT";
 
-    protected override bool Describes(int[] temperatures)
-        => IsConstant(temperatures) && AllValuesAtOrBelowZero(temperatures);
+    public static Option<TemperatureSequence> Parse(int[] temperatures)
+        => IsConstant(temperatures) && AllValuesAtOrBelowZero(temperatures)
+            ? Some<TemperatureSequence>(new DormantSequence())
+            : None;
 
     private static bool AllValuesAtOrBelowZero(int[] temperatures)
         => temperatures.All(temperature => temperature <= 0);
@@ -51,16 +50,20 @@ public sealed record AwakeningSequence : TemperatureSequence
 {
     public override string State => "RÉVEIL";
 
-    protected override bool Describes(int[] temperatures)
-        => IsRising(temperatures) && DeltaOf(temperatures) <= CriticalThreshold;
+    public static Option<TemperatureSequence> Parse(int[] temperatures)
+        => IsRising(temperatures) && DeltaOf(temperatures) <= CriticalThreshold
+            ? Some<TemperatureSequence>(new AwakeningSequence())
+            : None;
 }
 
 public sealed record OpeningSequence : TemperatureSequence
 {
     public override string State => "OUVERTURE";
 
-    protected override bool Describes(int[] temperatures)
-        => IsRising(temperatures) && DeltaOf(temperatures) > CriticalThreshold;
+    public static Option<TemperatureSequence> Parse(int[] temperatures)
+        => IsRising(temperatures) && DeltaOf(temperatures) > CriticalThreshold
+            ? Some<TemperatureSequence>(new OpeningSequence())
+            : None;
 }
 
 public sealed record DangerousSequence : TemperatureSequence
@@ -69,8 +72,10 @@ public sealed record DangerousSequence : TemperatureSequence
 
     public override string State => "DANGER";
 
-    protected override bool Describes(int[] temperatures)
-        => IsSharpDrop(temperatures);
+    public static Option<TemperatureSequence> Parse(int[] temperatures)
+        => IsSharpDrop(temperatures)
+            ? Some<TemperatureSequence>(new DangerousSequence())
+            : None;
 
     private static bool IsSharpDrop(int[] temperatures)
     {
@@ -85,8 +90,10 @@ public sealed record StableSequence : TemperatureSequence
 {
     public override string State => "STABLE";
 
-    protected override bool Describes(int[] temperatures)
-        => IsConstant(temperatures) && AllValuesAboveZero(temperatures);
+    public static Option<TemperatureSequence> Parse(int[] temperatures)
+        => IsConstant(temperatures) && AllValuesAboveZero(temperatures)
+            ? Some<TemperatureSequence>(new StableSequence())
+            : None;
 
     private static bool AllValuesAboveZero(int[] temperatures)
         => temperatures.All(temperature => temperature > 0);
