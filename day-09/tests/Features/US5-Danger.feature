@@ -4,8 +4,6 @@ Fonctionnalité: Alerter en cas de danger
   Je veux être alerté lors d’une chute brutale de température
   Afin de déclencher une procédure d’urgence
 
-  # 🟥 Question : une première température de 0 est-elle positive ? Nous l’avons lue comme strictement positive, donc 0 -3 -6 n’est pas un DANGER.
-
   Règle: Une chute brutale depuis une première température positive est un DANGER
 
     Plan du scénario: Une zone active qui se refroidit brutalement
