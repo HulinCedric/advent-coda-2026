@@ -48,7 +48,7 @@ public sealed record DormantSequence(Temperatures Temperatures) : TemperatureSeq
 
     public static Option<TemperatureSequence> Parse(Temperatures temperatures)
         => AreConstant(temperatures) && AllValuesAtOrBelowZero(temperatures)
-            ? Some<TemperatureSequence>(new DormantSequence(temperatures))
+            ? new DormantSequence(temperatures)
             : None;
 
     private static bool AllValuesAtOrBelowZero(Temperatures temperatures)
@@ -61,7 +61,7 @@ public sealed record AwakeningSequence(Temperatures Temperatures) : TemperatureS
 
     public static Option<TemperatureSequence> Parse(Temperatures temperatures)
         => AreRising(temperatures) && DeltaOf(temperatures) <= CriticalThreshold
-            ? Some<TemperatureSequence>(new AwakeningSequence(temperatures))
+            ? new AwakeningSequence(temperatures)
             : None;
 }
 
@@ -71,7 +71,7 @@ public sealed record OpeningSequence(Temperatures Temperatures) : TemperatureSeq
 
     public static Option<TemperatureSequence> Parse(Temperatures temperatures)
         => AreRising(temperatures) && DeltaOf(temperatures) > CriticalThreshold
-            ? Some<TemperatureSequence>(new OpeningSequence(temperatures))
+            ? new OpeningSequence(temperatures)
             : None;
 }
 
@@ -83,7 +83,7 @@ public sealed record DangerousSequence(Temperatures Temperatures) : TemperatureS
 
     public static Option<TemperatureSequence> Parse(Temperatures temperatures)
         => IsSharpDrop(temperatures)
-            ? Some<TemperatureSequence>(new DangerousSequence(temperatures))
+            ? new DangerousSequence(temperatures)
             : None;
 
     private static bool IsSharpDrop(Temperatures temperatures)
@@ -97,7 +97,7 @@ public sealed record StableSequence(Temperatures Temperatures) : TemperatureSequ
 
     public static Option<TemperatureSequence> Parse(Temperatures temperatures)
         => AreConstant(temperatures) && AllValuesAboveZero(temperatures)
-            ? Some<TemperatureSequence>(new StableSequence(temperatures))
+            ? new StableSequence(temperatures)
             : None;
 
     private static bool AllValuesAboveZero(Temperatures temperatures)
