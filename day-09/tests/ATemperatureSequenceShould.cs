@@ -64,6 +64,7 @@ public class ATemperatureSequenceShould
     }
 
     [Theory]
+    [InlineData(-4, 0, 8)]
     [InlineData(-10, 0, 5)]
     [InlineData(5, 10, 20)]
     [InlineData(-8, -2, 5)]
