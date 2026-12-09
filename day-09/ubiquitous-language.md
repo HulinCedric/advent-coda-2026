@@ -2,6 +2,7 @@
 
 Le chapitre 9 donne les règles que le jour 08 avait dû deviner, et les lutins ont tranché les cas ambigus.
 Ce fichier met à jour le [langage commun du jour 08](../day-08/example-mapping.md#langage-commun) avec ce savoir, et le relie au [code de production](src).
+L’[Example Mapping du jour 09](example-mapping.md) reprend les stories du jour 08 avec ce savoir.
 
 ## Langage commun
 
@@ -52,6 +53,6 @@ L’ordre dans lequel on les essaie ne change donc pas l’état.
 
 ## Gherkin
 
-Les Gherkin du jour 08, réécrits avec ce langage commun, s’exécutent avec Reqnroll dans [tests/Features](tests/Features) : une fonctionnalité par user story, avec son besoin, sa règle, ses exemples et ses questions ouvertes.
-Chaque plan du scénario porte les mêmes exemples qu’un test de [ATemperatureSequenceShould](tests/ATemperatureSequenceShould.cs).
+Les Gherkin du jour 08, réécrits avec ce langage commun, s’exécutent avec Reqnroll dans [tests/Features](tests/Features) : une fonctionnalité par user story, avec son besoin, puis une règle par carte bleue de l’[Example Mapping](example-mapping.md), illustrée par ses exemples et ses contre-exemples.
+Les tests de [ATemperatureSequenceShould](tests/ATemperatureSequenceShould.cs) gardent les exemples de l’énoncé, regroupés par état.
 La règle par défaut, nouvelle au jour 09, devient l’US6 « Classer toutes les séquences ».

@@ -50,6 +50,8 @@
   </Folder>
   <Folder Name="/Chapitre 9 - Le détecteur de portails/">
     <File Path="day-09/README.md" />
+    <File Path="day-09/example-mapping-diagrams.md" />
+    <File Path="day-09/example-mapping.md" />
     <File Path="day-09/measures" />
     <File Path="day-09/ubiquitous-language.md" />
     <Project Path="day-09/src/Day09.csproj" />

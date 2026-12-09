@@ -6,17 +6,22 @@ Fonctionnalité: Classer toutes les séquences
 
   Règle: Une séquence qu’aucune règle ne reconnaît est STABLE par défaut
 
-    Plan du scénario: Une zone qu’aucune règle ne décrit
+    Plan du scénario: Une séquence qu’aucune règle ne décrit est STABLE
       Étant donné la séquence de températures <températures>
       Quand on l’interprète
       Alors son état est STABLE
 
       Exemples:
-        | températures | pourquoi                                   |
-        | 4 2 0        | chute de 4, sous le seuil de chute brutale |
-        | 0 -3 -6      | première température pas positive          |
-        | 8 2 10       | ni constante, ni croissance, ni chute      |
-        | -2 -5 -2     | ni constante, ni croissance, ni chute      |
-        | 1 1 5        | palier, donc pas une croissance            |
-        | 1 5 5        | palier, donc pas une croissance            |
-        | 6 3 1        | chute de 5, sous le seuil de chute brutale |
+        | températures | cas                                                    |
+        | 8 2 10       | la température baisse puis remonte plus haut           |
+        | -2 -5 -2     | la température baisse puis remonte en restant négative |
+        | 6 7 6        | une zone active oscille (jour 08)                      |
+
+    Plan du scénario: Une séquence qu’une autre règle reconnaît n’est pas STABLE
+      Étant donné la séquence de températures <températures>
+      Quand on l’interprète
+      Alors son état n’est pas STABLE
+
+      Exemples:
+        | températures | cas                                   |
+        | -12 -8 -4    | une autre règle reconnaît la séquence |
