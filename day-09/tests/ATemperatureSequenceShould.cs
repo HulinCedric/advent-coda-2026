@@ -47,4 +47,17 @@ public class ATemperatureSequenceShould
         // Then
         state.Should().Be("RÉVEIL");
     }
+
+    [Fact]
+    public void Be_OUVERTURE_when_rising_with_a_delta_above_10()
+    {
+        // Given
+        int[] sequence = [-10, 0, 5];
+
+        // When
+        var state = PortalDetector.StateOf(sequence);
+
+        // Then
+        state.Should().Be("OUVERTURE");
+    }
 }
