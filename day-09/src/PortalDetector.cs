@@ -83,11 +83,11 @@ public sealed record DangerousSequence(Temperatures Temperatures) : TemperatureS
     public override string State => "DANGER";
 
     public static Option<TemperatureSequence> Parse(Temperatures temperatures)
-        => IsSharpDrop(temperatures)
+        => DropSharply(temperatures)
             ? new DangerousSequence(temperatures)
             : None;
 
-    private static bool IsSharpDrop(Temperatures temperatures)
+    private static bool DropSharply(Temperatures temperatures)
         => temperatures is [var first, _, var last]
            && first > 0 && last <= first - SharpDropThreshold;
 }
