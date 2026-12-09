@@ -2,8 +2,6 @@ namespace Day09;
 
 public static class PortalDetector
 {
-    private const int SharpDropThreshold = 6;
-
     public static string StateOf(int[] sequence)
     {
         if (DormantSequence.TryFrom(sequence) is { } dormant)
@@ -15,18 +13,10 @@ public static class PortalDetector
         if (OpeningSequence.TryFrom(sequence) is { } opening)
             return opening.State;
 
-        if (IsSharpDrop(sequence))
-            return "DANGER";
+        if (DangerousSequence.TryFrom(sequence) is { } dangerous)
+            return dangerous.State;
 
         return "STABLE";
-    }
-
-    private static bool IsSharpDrop(int[] sequence)
-    {
-        var first = sequence[0];
-        var last = sequence[^1];
-
-        return first > 0 && last <= first - SharpDropThreshold;
     }
 }
 
@@ -71,4 +61,22 @@ public sealed class OpeningSequence : TemperatureSequence
 
     public static OpeningSequence? TryFrom(int[] temperatures)
         => IsRising(temperatures) && DeltaOf(temperatures) > CriticalThreshold ? new OpeningSequence() : null;
+}
+
+public sealed class DangerousSequence : TemperatureSequence
+{
+    private const int SharpDropThreshold = 6;
+
+    public override string State => "DANGER";
+
+    public static DangerousSequence? TryFrom(int[] temperatures)
+        => IsSharpDrop(temperatures) ? new DangerousSequence() : null;
+
+    private static bool IsSharpDrop(int[] temperatures)
+    {
+        var first = temperatures[0];
+        var last = temperatures[^1];
+
+        return first > 0 && last <= first - SharpDropThreshold;
+    }
 }
