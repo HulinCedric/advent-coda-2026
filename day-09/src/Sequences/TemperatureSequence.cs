@@ -32,4 +32,7 @@ public closed record TemperatureSequence(Temperatures Temperatures)
 
     protected static int DeltaOf(Temperatures temperatures)
         => temperatures.Max() - temperatures.Min();
+
+    protected static bool IsPositive(int temperature)
+        => temperature > 0;
 }
