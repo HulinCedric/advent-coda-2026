@@ -18,12 +18,14 @@ public class ATemperatureSequenceShould
         state.Should().Be("DORMANT");
     }
 
-    [Fact]
-    public void Be_STABLE_when_constant_above_zero()
+    [Theory]
+    [InlineData(6, 6, 6)]
+    [InlineData(10, 10, 10)]
+    [InlineData(3, 3, 3)]
+    [InlineData(15, 15, 15)]
+    [InlineData(8, 8, 8)]
+    public void Be_STABLE_when_constant_above_zero(params int[] sequence)
     {
-        // Given
-        int[] sequence = [6, 6, 6];
-
         // When
         var state = PortalDetector.StateOf(sequence);
 
