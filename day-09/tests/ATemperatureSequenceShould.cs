@@ -68,6 +68,7 @@ public class ATemperatureSequenceShould
     [InlineData(-10, 0, 5)]
     [InlineData(5, 10, 20)]
     [InlineData(-8, -2, 5)]
+    [InlineData(0, 5, 11)]
     public void Be_OUVERTURE_when_rising_with_a_delta_above_10(params int[] sequence)
     {
         // When
