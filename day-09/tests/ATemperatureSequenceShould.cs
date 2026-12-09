@@ -24,6 +24,7 @@ public class ATemperatureSequenceShould
     [InlineData(3, 3, 3)]
     [InlineData(15, 15, 15)]
     [InlineData(8, 8, 8)]
+    [InlineData(1, 1, 1)]
     public void Be_STABLE_when_constant_above_zero(params int[] sequence)
     {
         // When
