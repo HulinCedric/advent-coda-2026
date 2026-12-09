@@ -27,14 +27,17 @@ Le langage commun complet est dans [ubiquitous-language.md](ubiquitous-language.
 
 Gherkin : [US1-Dormant.feature](tests/Features/US1-Dormant.feature)
 
-### 🟦 Règle : des températures constantes et négatives sont DORMANT
+### 🟦 Règle : les températures sont constantes
 
 - 🟩 L’exemple où la température reste à -12 : `-12 -12 -12` → DORMANT
-- 🟩 L’exemple où la température reste à 0 : `0 0 0` → DORMANT
 - 🟩 L’exemple où la température reste à -5 : `-5 -5 -5` → DORMANT
 - 🟩 L’exemple où la température reste à -8 : `-8 -8 -8` → DORMANT
-- 🟩 L’exemple où la température reste juste positive : `1 1 1` → pas DORMANT
 - 🟩 L’exemple où la température monte : `-12 -8 -4` → pas DORMANT
+
+### 🟦 Règle : les températures sont négatives, 0 compris
+
+- 🟩 L’exemple où la température reste à 0 : `0 0 0` → DORMANT
+- 🟩 L’exemple où la température reste juste positive : `1 1 1` → pas DORMANT
 
 ### 🟪 Questions tranchées
 
@@ -49,16 +52,20 @@ Gherkin : [US1-Dormant.feature](tests/Features/US1-Dormant.feature)
 
 Gherkin : [US2-Awakening.feature](tests/Features/US2-Awakening.feature)
 
-### 🟦 Règle : une croissance dont le delta ne dépasse pas le seuil critique est un RÉVEIL
+### 🟦 Règle : la croissance est stricte
 
 - 🟩 L’exemple où la température monte de -12 à -4 : `-12 -8 -4` → RÉVEIL
 - 🟩 L’exemple où la température monte jusqu’à 0 : `-6 -3 0` → RÉVEIL
 - 🟩 L’exemple où la température passe 0 en montant : `-3 0 3` → RÉVEIL
 - 🟩 L’exemple où la température monte en restant positive : `1 3 5` → RÉVEIL
 - 🟩 L’exemple où la température monte de façon irrégulière : `-4 -2 1` → RÉVEIL
-- 🟩 L’exemple où le delta atteint juste le seuil critique : `-4 0 6` → RÉVEIL
 - 🟩 L’exemple où la température marque un palier avant de monter : `1 1 5` → pas RÉVEIL
 - 🟩 L’exemple où la température monte puis marque un palier : `1 5 5` → pas RÉVEIL
+
+### 🟦 Règle : le delta ne dépasse pas le seuil critique
+
+- 🟩 L’exemple où le delta atteint juste le seuil critique : `-4 0 6` → RÉVEIL
+- 🟩 L’exemple où le delta dépasse juste le seuil critique : `0 5 11` → pas RÉVEIL
 
 ### 🟪 Questions tranchées
 
@@ -73,12 +80,17 @@ Gherkin : [US2-Awakening.feature](tests/Features/US2-Awakening.feature)
 
 Gherkin : [US3-Opening.feature](tests/Features/US3-Opening.feature)
 
-### 🟦 Règle : une croissance dont le delta dépasse le seuil critique est une OUVERTURE
+### 🟦 Règle : la croissance est stricte
 
-- 🟩 L’exemple où la température monte de -4 à 8 : `-4 0 8` → OUVERTURE
 - 🟩 L’exemple où la température monte de -10 à 5 : `-10 0 5` → OUVERTURE
 - 🟩 L’exemple où la température monte en restant positive : `5 10 20` → OUVERTURE
 - 🟩 L’exemple où la température passe 0 en montant vite : `-8 -2 5` → OUVERTURE
+- 🟩 L’exemple du jour 08 où la température marque un palier avant de monter : `-10 -10 0` → pas OUVERTURE
+- 🟩 L’exemple du jour 08 où la température creuse avant de monter : `-10 -12 0` → pas OUVERTURE
+
+### 🟦 Règle : le delta dépasse le seuil critique
+
+- 🟩 L’exemple où la température monte de -4 à 8 : `-4 0 8` → OUVERTURE
 - 🟩 L’exemple où le delta dépasse juste le seuil critique : `0 5 11` → OUVERTURE
 - 🟩 L’exemple où le delta atteint seulement le seuil critique : `-4 0 6` → pas OUVERTURE
 
@@ -97,13 +109,17 @@ Gherkin : [US3-Opening.feature](tests/Features/US3-Opening.feature)
 
 Gherkin : [US4-Stable.feature](tests/Features/US4-Stable.feature)
 
-### 🟦 Règle : des températures constantes et positives sont STABLE
+### 🟦 Règle : les températures sont constantes
 
 - 🟩 L’exemple où la température reste à 6 : `6 6 6` → STABLE
 - 🟩 L’exemple où la température reste à 10 : `10 10 10` → STABLE
 - 🟩 L’exemple où la température reste à 3 : `3 3 3` → STABLE
 - 🟩 L’exemple où la température reste à 15 : `15 15 15` → STABLE
 - 🟩 L’exemple où la température reste à 8 : `8 8 8` → STABLE
+- 🟩 L’exemple où la température monte : `6 8 10` → pas STABLE
+
+### 🟦 Règle : les températures sont positives
+
 - 🟩 L’exemple où la température reste juste positive : `1 1 1` → STABLE
 - 🟩 L’exemple où la température reste à 0 : `0 0 0` → pas STABLE
 
@@ -120,17 +136,25 @@ Gherkin : [US4-Stable.feature](tests/Features/US4-Stable.feature)
 
 Gherkin : [US5-Danger.feature](tests/Features/US5-Danger.feature)
 
-### 🟦 Règle : une chute brutale depuis une première température positive est un DANGER
+### 🟦 Règle : la première température est positive
 
 - 🟩 L’exemple où la température chute de 6 à -6 : `6 0 -6` → DANGER
 - 🟩 L’exemple où la température chute de 9 à -1 : `9 5 -1` → DANGER
-- 🟩 L’exemple où la température chute de 10 à 0 : `10 5 0` → DANGER
 - 🟩 L’exemple où la température chute de 7 à -5 : `7 2 -5` → DANGER
-- 🟩 L’exemple où la température chute de 12 à -2 : `12 6 -2` → DANGER
-- 🟩 L’exemple où la température monte avant de chuter : `6 10 0` → DANGER
-- 🟩 L’exemple où la chute reste juste sous la chute brutale : `6 3 1` → pas DANGER
 - 🟩 L’exemple où la chute part de 0 : `0 -3 -6` → pas DANGER
 - 🟩 L’exemple du jour 08 où la température monte depuis 0 puis chute : `0 6 -6` → pas DANGER
+
+### 🟦 Règle : la dernière température est inférieure d’au moins 6 à la première
+
+- 🟩 L’exemple où la température chute de 12 à -2 : `12 6 -2` → DANGER
+- 🟩 L’exemple où la température chute de 10 à 0 : `10 5 0` → DANGER
+- 🟩 L’exemple où la chute atteint juste le seuil de chute brutale : `6 3 0` → DANGER
+- 🟩 L’exemple où la chute reste juste sous le seuil de chute brutale : `6 3 1` → pas DANGER
+
+### 🟦 Règle : la température du milieu ne compte pas
+
+- 🟩 L’exemple où la température monte avant de chuter : `6 10 0` → DANGER
+- 🟩 L’exemple où la température plonge au milieu puis remonte : `9 -20 5` → pas DANGER
 
 ### 🟪 Questions tranchées
 
@@ -197,6 +221,7 @@ Gherkin : [US6-DefaultState.feature](tests/Features/US6-DefaultState.feature)
 - Les règles ne se recouvrent pas : des températures constantes ne montent ni ne chutent, et une croissance finit plus haut qu’elle ne commence. L’ordre dans lequel on les essaie ne change pas l’état.
 - Une seule frontière sépare la zone inactive de la zone active : 0 est négatif. DORMANT, STABLE et DANGER s’appuient tous sur elle.
 - Deux seuils portent les ampleurs : le seuil critique (10, à dépasser) et la chute brutale (6, à atteindre).
+- Chaque état combine des règles plus petites, et certaines sont partagées : « constantes » pour DORMANT et STABLE, « croissance stricte » pour RÉVEIL et OUVERTURE.
 - Toute séquence reçoit un état : ce que les règles ne reconnaissent pas est STABLE.
 
 ### Du jour 08 au jour 09

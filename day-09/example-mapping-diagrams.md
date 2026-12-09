@@ -8,20 +8,22 @@ Les cartes du jour 08, avant ces réponses, sont dans [day-08/example-mapping-di
 ```mermaid
 flowchart TD
     S["`US1 — Comprendre l’état DORMANT`"]:::story
-    R1["`Des températures constantes et négatives sont DORMANT`"]:::rule
+    R1["`Les températures sont constantes`"]:::rule
     S --> R1
     R1E1["`-12 -12 -12 → DORMANT`"]:::example
     R1 --> R1E1
-    R1E2["`0 0 0 → DORMANT`"]:::example
+    R1E2["`-5 -5 -5 → DORMANT`"]:::example
     R1E1 ~~~ R1E2
-    R1E3["`-5 -5 -5 → DORMANT`"]:::example
+    R1E3["`-8 -8 -8 → DORMANT`"]:::example
     R1E2 ~~~ R1E3
-    R1E4["`-8 -8 -8 → DORMANT`"]:::example
+    R1E4["`-12 -8 -4 → pas DORMANT`"]:::example
     R1E3 ~~~ R1E4
-    R1E5["`1 1 1 → pas DORMANT`"]:::example
-    R1E4 ~~~ R1E5
-    R1E6["`-12 -8 -4 → pas DORMANT`"]:::example
-    R1E5 ~~~ R1E6
+    R2["`Les températures sont négatives, 0 compris`"]:::rule
+    S --> R2
+    R2E1["`0 0 0 → DORMANT`"]:::example
+    R2 --> R2E1
+    R2E2["`1 1 1 → pas DORMANT`"]:::example
+    R2E1 ~~~ R2E2
     classDef story fill:#fff59d,stroke:#f9a825,color:#000
     classDef rule fill:#90caf9,stroke:#1565c0,color:#000
     classDef example fill:#a5d6a7,stroke:#2e7d32,color:#000
@@ -32,7 +34,7 @@ flowchart TD
 ```mermaid
 flowchart TD
     S["`US2 — Détecter un réveil progressif`"]:::story
-    R1["`Une croissance dont le delta ne dépasse pas le seuil critique est un RÉVEIL`"]:::rule
+    R1["`La croissance est stricte`"]:::rule
     S --> R1
     R1E1["`-12 -8 -4 → RÉVEIL`"]:::example
     R1 --> R1E1
@@ -44,12 +46,16 @@ flowchart TD
     R1E3 ~~~ R1E4
     R1E5["`-4 -2 1 → RÉVEIL`"]:::example
     R1E4 ~~~ R1E5
-    R1E6["`-4 0 6 → RÉVEIL`"]:::example
+    R1E6["`1 1 5 → pas RÉVEIL`"]:::example
     R1E5 ~~~ R1E6
-    R1E7["`1 1 5 → pas RÉVEIL`"]:::example
+    R1E7["`1 5 5 → pas RÉVEIL`"]:::example
     R1E6 ~~~ R1E7
-    R1E8["`1 5 5 → pas RÉVEIL`"]:::example
-    R1E7 ~~~ R1E8
+    R2["`Le delta ne dépasse pas le seuil critique`"]:::rule
+    S --> R2
+    R2E1["`-4 0 6 → RÉVEIL`"]:::example
+    R2 --> R2E1
+    R2E2["`0 5 11 → pas RÉVEIL`"]:::example
+    R2E1 ~~~ R2E2
     classDef story fill:#fff59d,stroke:#f9a825,color:#000
     classDef rule fill:#90caf9,stroke:#1565c0,color:#000
     classDef example fill:#a5d6a7,stroke:#2e7d32,color:#000
@@ -60,20 +66,26 @@ flowchart TD
 ```mermaid
 flowchart TD
     S["`US3 — Identifier une ouverture imminente`"]:::story
-    R1["`Une croissance dont le delta dépasse le seuil critique est une OUVERTURE`"]:::rule
+    R1["`La croissance est stricte`"]:::rule
     S --> R1
-    R1E1["`-4 0 8 → OUVERTURE`"]:::example
+    R1E1["`-10 0 5 → OUVERTURE`"]:::example
     R1 --> R1E1
-    R1E2["`-10 0 5 → OUVERTURE`"]:::example
+    R1E2["`5 10 20 → OUVERTURE`"]:::example
     R1E1 ~~~ R1E2
-    R1E3["`5 10 20 → OUVERTURE`"]:::example
+    R1E3["`-8 -2 5 → OUVERTURE`"]:::example
     R1E2 ~~~ R1E3
-    R1E4["`-8 -2 5 → OUVERTURE`"]:::example
+    R1E4["`-10 -10 0 → pas OUVERTURE`"]:::example
     R1E3 ~~~ R1E4
-    R1E5["`0 5 11 → OUVERTURE`"]:::example
+    R1E5["`-10 -12 0 → pas OUVERTURE`"]:::example
     R1E4 ~~~ R1E5
-    R1E6["`-4 0 6 → pas OUVERTURE`"]:::example
-    R1E5 ~~~ R1E6
+    R2["`Le delta dépasse le seuil critique`"]:::rule
+    S --> R2
+    R2E1["`-4 0 8 → OUVERTURE`"]:::example
+    R2 --> R2E1
+    R2E2["`0 5 11 → OUVERTURE`"]:::example
+    R2E1 ~~~ R2E2
+    R2E3["`-4 0 6 → pas OUVERTURE`"]:::example
+    R2E2 ~~~ R2E3
     classDef story fill:#fff59d,stroke:#f9a825,color:#000
     classDef rule fill:#90caf9,stroke:#1565c0,color:#000
     classDef example fill:#a5d6a7,stroke:#2e7d32,color:#000
@@ -84,7 +96,7 @@ flowchart TD
 ```mermaid
 flowchart TD
     S["`US4 — Reconnaître une stabilité active`"]:::story
-    R1["`Des températures constantes et positives sont STABLE`"]:::rule
+    R1["`Les températures sont constantes`"]:::rule
     S --> R1
     R1E1["`6 6 6 → STABLE`"]:::example
     R1 --> R1E1
@@ -96,10 +108,14 @@ flowchart TD
     R1E3 ~~~ R1E4
     R1E5["`8 8 8 → STABLE`"]:::example
     R1E4 ~~~ R1E5
-    R1E6["`1 1 1 → STABLE`"]:::example
+    R1E6["`6 8 10 → pas STABLE`"]:::example
     R1E5 ~~~ R1E6
-    R1E7["`0 0 0 → pas STABLE`"]:::example
-    R1E6 ~~~ R1E7
+    R2["`Les températures sont positives`"]:::rule
+    S --> R2
+    R2E1["`1 1 1 → STABLE`"]:::example
+    R2 --> R2E1
+    R2E2["`0 0 0 → pas STABLE`"]:::example
+    R2E1 ~~~ R2E2
     classDef story fill:#fff59d,stroke:#f9a825,color:#000
     classDef rule fill:#90caf9,stroke:#1565c0,color:#000
     classDef example fill:#a5d6a7,stroke:#2e7d32,color:#000
@@ -110,26 +126,34 @@ flowchart TD
 ```mermaid
 flowchart TD
     S["`US5 — Alerter en cas de danger`"]:::story
-    R1["`Une chute brutale depuis une première température positive est un DANGER`"]:::rule
+    R1["`La première température est positive`"]:::rule
     S --> R1
     R1E1["`6 0 -6 → DANGER`"]:::example
     R1 --> R1E1
     R1E2["`9 5 -1 → DANGER`"]:::example
     R1E1 ~~~ R1E2
-    R1E3["`10 5 0 → DANGER`"]:::example
+    R1E3["`7 2 -5 → DANGER`"]:::example
     R1E2 ~~~ R1E3
-    R1E4["`7 2 -5 → DANGER`"]:::example
+    R1E4["`0 -3 -6 → pas DANGER`"]:::example
     R1E3 ~~~ R1E4
-    R1E5["`12 6 -2 → DANGER`"]:::example
+    R1E5["`0 6 -6 → pas DANGER`"]:::example
     R1E4 ~~~ R1E5
-    R1E6["`6 10 0 → DANGER`"]:::example
-    R1E5 ~~~ R1E6
-    R1E7["`6 3 1 → pas DANGER`"]:::example
-    R1E6 ~~~ R1E7
-    R1E8["`0 -3 -6 → pas DANGER`"]:::example
-    R1E7 ~~~ R1E8
-    R1E9["`0 6 -6 → pas DANGER`"]:::example
-    R1E8 ~~~ R1E9
+    R2["`La dernière température est inférieure d’au moins 6 à la première`"]:::rule
+    S --> R2
+    R2E1["`12 6 -2 → DANGER`"]:::example
+    R2 --> R2E1
+    R2E2["`10 5 0 → DANGER`"]:::example
+    R2E1 ~~~ R2E2
+    R2E3["`6 3 0 → DANGER`"]:::example
+    R2E2 ~~~ R2E3
+    R2E4["`6 3 1 → pas DANGER`"]:::example
+    R2E3 ~~~ R2E4
+    R3["`La température du milieu ne compte pas`"]:::rule
+    S --> R3
+    R3E1["`6 10 0 → DANGER`"]:::example
+    R3 --> R3E1
+    R3E2["`9 -20 5 → pas DANGER`"]:::example
+    R3E1 ~~~ R3E2
     classDef story fill:#fff59d,stroke:#f9a825,color:#000
     classDef rule fill:#90caf9,stroke:#1565c0,color:#000
     classDef example fill:#a5d6a7,stroke:#2e7d32,color:#000
