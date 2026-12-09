@@ -85,6 +85,7 @@ public class ATemperatureSequenceShould
     [InlineData(10, 5, 0)]
     [InlineData(7, 2, -5)]
     [InlineData(12, 6, -2)]
+    [InlineData(6, 10, 0)]
     public void Be_DANGER_when_dropping_by_at_least_6_from_a_positive_start(params int[] sequence)
     {
         // When
