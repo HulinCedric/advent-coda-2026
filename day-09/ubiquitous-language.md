@@ -12,11 +12,12 @@ Ce fichier met à jour le [langage commun du jour 08](../day-08/example-mapping.
 | **État** | DORMANT, STABLE, RÉVEIL, OUVERTURE ou DANGER | `DormantSequence`, `StableSequence`, `AwakeningSequence`, `OpeningSequence`, `DangerSequence` |
 | **Températures constantes** | les trois températures sont identiques | `AreConstant` |
 | **Positives** | chaque température est positive : la zone est active | `ArePositive` |
-| **Pas positives** | aucune température n’est positive, 0 compris : la zone est inactive | `AreNotPositive` |
+| **Négatives** | chaque température est négative : la zone est inactive | `AreNegative` |
 | **Croissance** | chaque température est strictement plus haute que la précédente | `AreRising` |
 | **Delta** | température maximale − température minimale | `DeltaOf` |
 | **Seuil critique** | 10 : une croissance dont le delta le dépasse est une OUVERTURE | `CriticalThreshold` |
 | **Positive** | strictement supérieure à 0 | `IsPositive` |
+| **Négative** | pas positive : inférieure ou égale à 0, 0 compris | `IsNegative` |
 | **Chute brutale** | la première température est positive, et la dernière est inférieure ou égale à la première moins le seuil de chute brutale, quelle que soit celle du milieu | `DropSharply` |
 | **Seuil de chute brutale** | 6 | `SharpDropThreshold` |
 | **STABLE par défaut** | l’état d’une séquence qu’aucune règle ne reconnaît | `IfNone(new StableSequence(…))` |
@@ -26,7 +27,7 @@ Ce fichier met à jour le [langage commun du jour 08](../day-08/example-mapping.
 
 | État | Règle |
 |------|-------|
-| DORMANT | températures constantes, pas positives |
+| DORMANT | températures constantes, négatives |
 | STABLE | températures constantes, positives ; ou aucune autre règle |
 | RÉVEIL | croissance dont le delta ne dépasse pas le seuil critique |
 | OUVERTURE | croissance dont le delta dépasse le seuil critique |
@@ -41,7 +42,7 @@ L’ordre dans lequel on les essaie ne change donc pas l’état.
 |---------|---------|--------|
 | **Écart total** : dernière − première mesure | **Delta** : température maximale − température minimale | énoncé |
 | Seuil critique de 10, atteint : `-4, 0, 6` → OUVERTURE | seuil critique de 10, dépassé : `-4 0 6` → RÉVEIL | énoncé, confirmé par les lutins |
-| **Température élevée** ≥ 6, **froide** < 6 | **positives** (> 0), **pas positives** (≤ 0) | énoncé |
+| **Température élevée** ≥ 6, **froide** < 6 | **positives** (> 0), **négatives** (≤ 0) | énoncé |
 | **Montée** strictement croissante | **Croissance**, toujours stricte : `1 1 5` et `1 5 5` → STABLE | énoncé, Gherkin du jour 08 |
 | **Chute brutale** : variation descendante d’au moins 12 | **chute brutale** : de 6 au moins entre la première et la dernière température, depuis une première positive : `6 10 0` → DANGER | énoncé |
 | **Inversion brutale** : chute après une montée ou une valeur élevée constante | remplacée par la chute brutale, sans montée ni palier avant | énoncé |
