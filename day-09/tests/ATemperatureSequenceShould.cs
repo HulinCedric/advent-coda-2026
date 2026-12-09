@@ -7,6 +7,8 @@ public class ATemperatureSequenceShould
     [Theory]
     [InlineData(-12, -12, -12)]
     [InlineData(0, 0, 0)]
+    [InlineData(-5, -5, -5)]
+    [InlineData(-8, -8, -8)]
     public void Be_DORMANT_when_constant_at_or_below_zero(params int[] sequence)
     {
         // When
