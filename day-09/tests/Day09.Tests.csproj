@@ -5,6 +5,10 @@
     </ItemGroup>
 
     <ItemGroup>
+        <PackageReference Include="Reqnroll.xUnit.v3" />
+    </ItemGroup>
+
+    <ItemGroup>
         <ProjectReference Include="..\src\Day09.csproj" />
     </ItemGroup>
 
