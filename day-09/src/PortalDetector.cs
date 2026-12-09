@@ -12,17 +12,14 @@ public static class PortalDetector
         if (AwakeningSequence.TryFrom(sequence) is { } awakening)
             return awakening.State;
 
-        if (IsRising(sequence))
-            return "OUVERTURE";
+        if (OpeningSequence.TryFrom(sequence) is { } opening)
+            return opening.State;
 
         if (IsSharpDrop(sequence))
             return "DANGER";
 
         return "STABLE";
     }
-
-    private static bool IsRising(int[] sequence)
-        => sequence[0] < sequence[1] && sequence[1] < sequence[2];
 
     private static bool IsSharpDrop(int[] sequence)
     {
@@ -66,4 +63,12 @@ public sealed class AwakeningSequence : TemperatureSequence
 
     public static AwakeningSequence? TryFrom(int[] temperatures)
         => IsRising(temperatures) && DeltaOf(temperatures) <= CriticalThreshold ? new AwakeningSequence() : null;
+}
+
+public sealed class OpeningSequence : TemperatureSequence
+{
+    public override string State => "OUVERTURE";
+
+    public static OpeningSequence? TryFrom(int[] temperatures)
+        => IsRising(temperatures) && DeltaOf(temperatures) > CriticalThreshold ? new OpeningSequence() : null;
 }
