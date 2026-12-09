@@ -2,22 +2,8 @@ namespace Day09;
 
 public static class PortalDetector
 {
-    public static string StateOf(int[] sequence)
-    {
-        if (DormantSequence.TryFrom(sequence) is { } dormant)
-            return dormant.State;
-
-        if (AwakeningSequence.TryFrom(sequence) is { } awakening)
-            return awakening.State;
-
-        if (OpeningSequence.TryFrom(sequence) is { } opening)
-            return opening.State;
-
-        if (DangerousSequence.TryFrom(sequence) is { } dangerous)
-            return dangerous.State;
-
-        return "STABLE";
-    }
+    public static string StateOf(int[] temperatures)
+        => TemperatureSequence.From(temperatures).State;
 }
 
 public abstract class TemperatureSequence
@@ -25,6 +11,13 @@ public abstract class TemperatureSequence
     protected const int CriticalThreshold = 10;
 
     public abstract string State { get; }
+
+    public static TemperatureSequence From(int[] temperatures)
+        => DormantSequence.TryFrom(temperatures)
+           ?? AwakeningSequence.TryFrom(temperatures)
+           ?? OpeningSequence.TryFrom(temperatures)
+           ?? DangerousSequence.TryFrom(temperatures)
+           ?? (TemperatureSequence)new StableSequence();
 
     protected static bool IsRising(int[] temperatures)
         => temperatures[0] < temperatures[1] && temperatures[1] < temperatures[2];
@@ -79,4 +72,9 @@ public sealed class DangerousSequence : TemperatureSequence
 
         return first > 0 && last <= first - SharpDropThreshold;
     }
+}
+
+public sealed class StableSequence : TemperatureSequence
+{
+    public override string State => "STABLE";
 }
