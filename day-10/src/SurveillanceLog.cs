@@ -1,9 +1,18 @@
+global using Observation = string;
 using LanguageExt;
 
 namespace Day10;
 
 public static class SurveillanceLog
 {
-    public static Seq<string> PortalOpenings(Seq<string> observations)
-        => observations.Filter(observation => observation.EndsWith(" DANGER", StringComparison.Ordinal));
+    private const string Danger = "DANGER";
+
+    public static Seq<Observation> PortalOpenings(Seq<Observation> observations)
+        => observations.Filter(IsInDanger);
+
+    private static bool IsInDanger(Observation observation)
+        => StateOf(observation) == Danger;
+
+    private static string StateOf(Observation observation)
+        => observation.Split(' ')[^1];
 }
