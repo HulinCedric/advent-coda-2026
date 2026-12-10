@@ -1,4 +1,5 @@
 global using Observation = string;
+using System.Globalization;
 using LanguageExt;
 using static LanguageExt.Prelude;
 
@@ -16,7 +17,7 @@ public static class SurveillanceLog
     public static Magnitude MeasureTheMagnitude(Seq<Observation> observations) => new(OpeningsByZone(observations));
 
     public static Observation FirstPortalAppearance(Seq<Observation> observations)
-        => "2024-12-08T06:42:01Z ZONE-A DANGER";
+        => PortalOpenings(observations).OrderBy(TimeOf).First();
 
     private static Map<string, int> OpeningsByZone(Seq<Observation> observations)
         => PortalOpenings(observations)
@@ -26,6 +27,9 @@ public static class SurveillanceLog
                 (openingsByZone, zone) => openingsByZone.AddOrUpdate(zone, openings => openings + 1, 1));
 
     private static bool IsInDanger(Observation observation) => StateOf(observation) == Danger;
+
+    private static DateTimeOffset TimeOf(Observation observation)
+        => DateTimeOffset.Parse(observation.Split(' ')[0], CultureInfo.InvariantCulture);
 
     private static string ZoneOf(Observation observation) => observation.Split(' ')[1];
 
