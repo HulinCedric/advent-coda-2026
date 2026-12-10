@@ -20,6 +20,21 @@ public class TheSurveillanceLogShould
             "2024-12-08T06:42:03Z ZONE-C DANGER",
             "2024-12-08T06:42:06Z ZONE-B DANGER");
     }
+
+    [Fact]
+    public void Locate_every_zone_impacted_by_a_portal_opening_even_once()
+    {
+        // Given
+        var observations = Example.Observations;
+
+        // When
+        var impactedZones = SurveillanceLog.ImpactedZones(observations);
+
+        // Then
+        impactedZones.AsEnumerable()
+            .Should()
+            .BeEquivalentTo("ZONE-C", "ZONE-B");
+    }
 }
 
 /// <summary>
