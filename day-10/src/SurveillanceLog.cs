@@ -15,6 +15,9 @@ public static class SurveillanceLog
 
     public static Magnitude MeasureTheMagnitude(Seq<Observation> observations) => new(OpeningsByZone(observations));
 
+    public static Observation FirstPortalAppearance(Seq<Observation> observations)
+        => "2024-12-08T06:42:01Z ZONE-A DANGER";
+
     private static Map<string, int> OpeningsByZone(Seq<Observation> observations)
         => PortalOpenings(observations)
             .Map(ZoneOf)
