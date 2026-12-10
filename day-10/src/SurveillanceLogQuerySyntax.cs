@@ -20,24 +20,24 @@ public static class SurveillanceLog
 
         public Zones ImpactedZones()
             => toSeq(from opening in observations.PortalOpenings()
-                     group opening by opening.ZoneOf() into openings
+                     group opening by opening.Zone() into openings
                      select openings.Key);
 
         public int TotalOpenings() => observations.PortalOpenings().Count;
 
         public OpeningsByZone OpeningsByZone()
             => toMap(from opening in observations.PortalOpenings()
-                     group opening by opening.ZoneOf() into openings
+                     group opening by opening.Zone() into openings
                      select (openings.Key, openings.Count()));
 
         public Observation FirstPortalAppearance()
             => (from opening in observations.PortalOpenings()
-                orderby opening.TimeOf()
+                orderby opening.Time()
                 select opening).First();
 
         public Observation LastPortalAppearance()
             => (from opening in observations.PortalOpenings()
-                orderby opening.TimeOf() descending
+                orderby opening.Time() descending
                 select opening).First();
 
         public Zones MostUnstableZones()
@@ -55,12 +55,13 @@ public static class SurveillanceLog
 
     extension(Observation observation)
     {
-        private bool IsInDanger() => observation.StateOf() == Danger;
+        private bool IsInDanger() => observation.State() == Danger;
 
-        private DateTimeOffset TimeOf()
+        private DateTimeOffset Time()
             => DateTimeOffset.Parse(observation.Split(' ')[0], CultureInfo.InvariantCulture);
 
-        private Zone ZoneOf() => observation.Split(' ')[1];
-        private State StateOf() => observation.Split(' ')[^1];
+        private Zone Zone() => observation.Split(' ')[1];
+
+        private State State() => observation.Split(' ')[^1];
     }
 }
