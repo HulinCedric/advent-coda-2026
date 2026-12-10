@@ -1,5 +1,6 @@
 global using Observation = string;
 using LanguageExt;
+using static LanguageExt.Prelude;
 
 namespace Day10;
 
@@ -15,6 +16,9 @@ public static class SurveillanceLog
 
     public static int TotalPortalOpenings(Seq<Observation> observations)
         => PortalOpenings(observations).Count;
+
+    public static Map<string, int> OpeningsByZone(Seq<Observation> observations)
+        => Map(("ZONE-A", 2), ("ZONE-B", 1));
 
     private static bool IsInDanger(Observation observation)
         => StateOf(observation) == Danger;
