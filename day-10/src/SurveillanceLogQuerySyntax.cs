@@ -15,35 +15,36 @@ public static class SurveillanceLog
     {
         public Observations PortalOpenings()
             => from observation in observations
-               where IsInDanger(observation)
+               where observation.IsInDanger()
                select observation;
 
         public Zones ImpactedZones()
             => toSeq(from opening in observations.PortalOpenings()
-                     group opening by ZoneOf(opening) into openings
+                     group opening by opening.ZoneOf() into openings
                      select openings.Key);
 
         public int TotalOpenings() => observations.PortalOpenings().Count;
 
         public OpeningsByZone OpeningsByZone()
             => toMap(from opening in observations.PortalOpenings()
-                     group opening by ZoneOf(opening) into openings
+                     group opening by opening.ZoneOf() into openings
                      select (openings.Key, openings.Count()));
 
         public Observation FirstPortalAppearance()
             => (from opening in observations.PortalOpenings()
-                orderby TimeOf(opening)
+                orderby opening.TimeOf()
                 select opening).First();
 
         public Observation LastPortalAppearance()
             => (from opening in observations.PortalOpenings()
-                orderby TimeOf(opening) descending
+                orderby opening.TimeOf() descending
                 select opening).First();
 
         public Zones MostUnstableZones()
             => from openingsByZone in Seq(observations.OpeningsByZone())
                from zone in openingsByZone.ToSeq()
-               where zone.Value == openingsByZone.MostOpenings()
+               let mostOpenings = openingsByZone.MostOpenings()
+               where zone.Value == mostOpenings
                select zone.Key;
     }
 
@@ -52,12 +53,14 @@ public static class SurveillanceLog
         private int MostOpenings() => openingsByZone.Values.AsEnumerable().Max();
     }
 
-    private static bool IsInDanger(Observation observation) => StateOf(observation) == Danger;
+    extension(Observation observation)
+    {
+        private bool IsInDanger() => observation.StateOf() == Danger;
 
-    private static DateTimeOffset TimeOf(Observation observation)
-        => DateTimeOffset.Parse(observation.Split(' ')[0], CultureInfo.InvariantCulture);
+        private DateTimeOffset TimeOf()
+            => DateTimeOffset.Parse(observation.Split(' ')[0], CultureInfo.InvariantCulture);
 
-    private static Zone ZoneOf(Observation observation) => observation.Split(' ')[1];
-
-    private static State StateOf(Observation observation) => observation.Split(' ')[^1];
+        private Zone ZoneOf() => observation.Split(' ')[1];
+        private State StateOf() => observation.Split(' ')[^1];
+    }
 }
