@@ -109,4 +109,20 @@ public class TheSurveillanceLogShould
         // Then
         firstAppearance.Should().Be("2024-12-08T06:42:01Z ZONE-A DANGER");
     }
+
+    [Fact]
+    public void Identify_the_last_appearance_of_a_portal_despite_the_temporal_distortions()
+    {
+        // Given
+        var observations = Seq(
+            "2024-12-08T06:42:03Z ZONE-C DANGER",
+            "2024-12-08T06:42:04Z ZONE-B STABLE",
+            "2024-12-08T06:42:01Z ZONE-A DANGER");
+
+        // When
+        var lastAppearance = SurveillanceLog.LastPortalAppearance(observations);
+
+        // Then
+        lastAppearance.Should().Be("2024-12-08T06:42:03Z ZONE-C DANGER");
+    }
 }
