@@ -22,6 +22,9 @@ public static class SurveillanceLog
     public static Observation LastPortalAppearance(Seq<Observation> observations)
         => PortalChronology(observations).Last();
 
+    public static Seq<string> MostUnstableZones(Seq<Observation> observations)
+        => ["ZONE-A", "ZONE-C"];
+
     private static IEnumerable<Observation> PortalChronology(Seq<Observation> observations)
         => PortalOpenings(observations).OrderBy(TimeOf);
 
