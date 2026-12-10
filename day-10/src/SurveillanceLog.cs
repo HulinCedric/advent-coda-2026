@@ -17,10 +17,13 @@ public static class SurveillanceLog
     public static Magnitude MeasureTheMagnitude(Seq<Observation> observations) => new(OpeningsByZone(observations));
 
     public static Observation FirstPortalAppearance(Seq<Observation> observations)
-        => PortalOpenings(observations).OrderBy(TimeOf).First();
+        => PortalChronology(observations).First();
 
     public static Observation LastPortalAppearance(Seq<Observation> observations)
-        => PortalOpenings(observations).OrderBy(TimeOf).Last();
+        => PortalChronology(observations).Last();
+
+    private static IEnumerable<Observation> PortalChronology(Seq<Observation> observations)
+        => PortalOpenings(observations).OrderBy(TimeOf);
 
     private static Map<string, int> OpeningsByZone(Seq<Observation> observations)
         => PortalOpenings(observations)
