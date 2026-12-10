@@ -109,4 +109,21 @@ public class TheSurveillanceLogShould
         // Then
         firstAppearance.Should().Be("2024-12-08T06:42:01Z ZONE-A DANGER");
     }
+
+    [Fact]
+    public void Identify_the_first_appearance_of_a_portal_whatever_the_order_of_the_observations()
+    {
+        // Given
+        var observations = Seq(
+            "2024-12-08T06:43:05Z ZONE-D DANGER",
+            "2024-12-08T06:43:02Z ZONE-B DANGER",
+            "2024-12-08T06:43:01Z ZONE-A ACTIF",
+            "2024-12-08T06:43:04Z ZONE-C DANGER");
+
+        // When
+        var firstAppearance = SurveillanceLog.FirstPortalAppearance(observations);
+
+        // Then
+        firstAppearance.Should().Be("2024-12-08T06:43:02Z ZONE-B DANGER");
+    }
 }
