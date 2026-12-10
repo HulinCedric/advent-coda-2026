@@ -23,7 +23,11 @@ public static class SurveillanceLog
         => PortalChronology(observations).Last();
 
     public static Seq<string> MostUnstableZones(Seq<Observation> observations)
-        => ["ZONE-A", "ZONE-C"];
+    {
+        var openingsByZone = OpeningsByZone(observations);
+        var mostOpenings = Enumerable.Max(openingsByZone.Values);
+        return toSeq(openingsByZone.Filter(openings => openings == mostOpenings).Keys);
+    }
 
     private static IEnumerable<Observation> PortalChronology(Seq<Observation> observations)
         => PortalOpenings(observations).OrderBy(TimeOf);
