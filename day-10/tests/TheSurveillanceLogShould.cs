@@ -125,4 +125,24 @@ public class TheSurveillanceLogShould
         // Then
         lastAppearance.Should().Be("2024-12-08T06:42:03Z ZONE-C DANGER");
     }
+
+    [Fact]
+    public void Identify_the_most_unstable_zones_as_those_with_the_most_portal_openings()
+    {
+        // Given
+        var observations = Seq(
+            "2024-12-08T06:42:01Z ZONE-A DANGER",
+            "2024-12-08T06:42:02Z ZONE-B DANGER",
+            "2024-12-08T06:42:03Z ZONE-C DANGER",
+            "2024-12-08T06:42:04Z ZONE-A DANGER",
+            "2024-12-08T06:42:05Z ZONE-C DANGER");
+
+        // When
+        var mostUnstableZones = SurveillanceLog.MostUnstableZones(observations);
+
+        // Then
+        mostUnstableZones.AsEnumerable()
+            .Should()
+            .BeEquivalentTo("ZONE-A", "ZONE-C");
+    }
 }
