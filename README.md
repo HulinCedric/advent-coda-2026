@@ -18,3 +18,4 @@ Les énoncés et le code de départ proviennent de [codadvent.fr](https://codadv
 | 07       | [Une disparition ?](day-07/README.md) | Identifier l’anomalie temporelle qui provoque la disparition de Tiko. | C# |
 | 08       | [Les températures fracturées](day-08/README.md) | Formaliser par Example Mapping les règles qui relient l’évolution des températures à un état. | Markdown |
 | 09       | [Le détecteur de portails](day-09/README.md) | Compter les séquences de températures dans chaque état. | C# |
+| 10       | [La traque](day-10/README.md) | Analyser les journaux de surveillance des portails avec de simples commandes Unix. | Shell |

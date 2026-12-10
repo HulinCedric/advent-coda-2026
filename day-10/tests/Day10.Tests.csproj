@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <Using Include="Xunit" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\src\Day10.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Content Include="..\surveillance.log" Link="surveillance.log" CopyToOutputDirectory="PreserveNewest"/>
+    </ItemGroup>
+
+</Project>

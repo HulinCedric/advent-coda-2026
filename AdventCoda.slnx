@@ -57,4 +57,10 @@
     <Project Path="day-09/src/Day09.csproj" />
     <Project Path="day-09/tests/Day09.Tests.csproj" />
   </Folder>
+  <Folder Name="/Chapitre 10 - La traque/">
+    <File Path="day-10/README.md" />
+    <File Path="day-10/surveillance.log" />
+    <Project Path="day-10/src/Day10.csproj" />
+    <Project Path="day-10/tests/Day10.Tests.csproj" />
+  </Folder>
 </Solution>
