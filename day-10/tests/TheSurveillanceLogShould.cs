@@ -159,7 +159,7 @@ public class TheSurveillanceLogShould
             PortalOpenings = SurveillanceLog.PortalOpenings(observations),
             ImpactedZones = SurveillanceLog.ImpactedZones(observations),
             magnitude.TotalOpenings,
-            OpeningsByZone = magnitude.OpeningsByZone.ToDictionary(opening => opening.Key, opening => opening.Value),
+            magnitude.OpeningsByZone,
             FirstPortalAppearance = SurveillanceLog.FirstPortalAppearance(observations),
             LastPortalAppearance = SurveillanceLog.LastPortalAppearance(observations),
             magnitude.MostUnstableZones,
