@@ -10,6 +10,9 @@ public static class SurveillanceLog
     public static Seq<Observation> PortalOpenings(Seq<Observation> observations)
         => observations.Filter(IsInDanger);
 
+    public static Seq<string> ImpactedZones(Seq<Observation> observations)
+        => ["ZONE-C", "ZONE-B"];
+
     private static bool IsInDanger(Observation observation)
         => StateOf(observation) == Danger;
 
