@@ -15,7 +15,7 @@ public class TheSurveillanceLogShould
             "2024-12-08T06:42:03Z ZONE-C DANGER");
 
         // When
-        var portalOpenings = SurveillanceLog.PortalOpenings(observations);
+        var portalOpenings = observations.PortalOpenings();
 
         // Then
         portalOpenings.AsEnumerable()
@@ -33,7 +33,7 @@ public class TheSurveillanceLogShould
             "2024-12-08T06:42:03Z ZONE-C DANGER");
 
         // When
-        var impactedZones = SurveillanceLog.ImpactedZones(observations);
+        var impactedZones = observations.ImpactedZones();
 
         // Then
         impactedZones.AsEnumerable()
@@ -51,7 +51,7 @@ public class TheSurveillanceLogShould
             "2024-12-08T06:43:03Z ZONE-D DANGER");
 
         // When
-        var impactedZones = SurveillanceLog.ImpactedZones(observations);
+        var impactedZones = observations.ImpactedZones();
 
         // Then
         impactedZones.AsEnumerable()
@@ -69,10 +69,10 @@ public class TheSurveillanceLogShould
             "2024-12-08T06:42:03Z ZONE-A DANGER");
 
         // When
-        var magnitude = SurveillanceLog.MeasureTheMagnitude(observations);
+        var totalOpenings = observations.TotalOpenings();
 
         // Then
-        magnitude.TotalOpenings.Should().Be(2);
+        totalOpenings.Should().Be(2);
     }
 
     [Fact]
@@ -86,10 +86,10 @@ public class TheSurveillanceLogShould
             "2024-12-08T06:42:04Z ZONE-A DANGER");
 
         // When
-        var magnitude = SurveillanceLog.MeasureTheMagnitude(observations);
+        var openingsByZone = observations.OpeningsByZone();
 
         // Then
-        magnitude.OpeningsByZone.AsEnumerable()
+        openingsByZone.AsEnumerable()
             .Should()
             .BeEquivalentTo([("ZONE-A", 2), ("ZONE-B", 1)]);
     }
@@ -104,7 +104,7 @@ public class TheSurveillanceLogShould
             "2024-12-08T06:42:01Z ZONE-A DANGER");
 
         // When
-        var firstAppearance = SurveillanceLog.FirstPortalAppearance(observations);
+        var firstAppearance = observations.FirstPortalAppearance();
 
         // Then
         firstAppearance.Should().Be("2024-12-08T06:42:01Z ZONE-A DANGER");
@@ -120,7 +120,7 @@ public class TheSurveillanceLogShould
             "2024-12-08T06:42:01Z ZONE-A DANGER");
 
         // When
-        var lastAppearance = SurveillanceLog.LastPortalAppearance(observations);
+        var lastAppearance = observations.LastPortalAppearance();
 
         // Then
         lastAppearance.Should().Be("2024-12-08T06:42:03Z ZONE-C DANGER");
@@ -138,7 +138,7 @@ public class TheSurveillanceLogShould
             "2024-12-08T06:42:05Z ZONE-C DANGER");
 
         // When
-        var mostUnstableZones = SurveillanceLog.MostUnstableZones(observations);
+        var mostUnstableZones = observations.MostUnstableZones();
 
         // Then
         mostUnstableZones.AsEnumerable()
@@ -153,16 +153,15 @@ public class TheSurveillanceLogShould
         var observations = toSeq(File.ReadAllLines("surveillance.log"));
 
         // When
-        var magnitude = SurveillanceLog.MeasureTheMagnitude(observations);
         var answers = new
         {
-            PortalOpenings = SurveillanceLog.PortalOpenings(observations),
-            ImpactedZones = SurveillanceLog.ImpactedZones(observations),
-            magnitude.TotalOpenings,
-            OpeningsByZone = magnitude.OpeningsByZone.ToDictionary(opening => opening.Key, opening => opening.Value),
-            FirstPortalAppearance = SurveillanceLog.FirstPortalAppearance(observations),
-            LastPortalAppearance = SurveillanceLog.LastPortalAppearance(observations),
-            magnitude.MostUnstableZones,
+            PortalOpenings = observations.PortalOpenings(),
+            ImpactedZones = observations.ImpactedZones(),
+            TotalOpenings = observations.TotalOpenings(),
+            OpeningsByZone = observations.OpeningsByZone(),
+            FirstPortalAppearance = observations.FirstPortalAppearance(),
+            LastPortalAppearance = observations.LastPortalAppearance(),
+            MostUnstableZones = observations.MostUnstableZones(),
         };
 
         // Then
