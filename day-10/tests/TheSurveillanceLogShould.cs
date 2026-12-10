@@ -18,7 +18,9 @@ public class TheSurveillanceLogShould
         var portalOpenings = SurveillanceLog.PortalOpenings(observations);
 
         // Then
-        portalOpenings.AsEnumerable().Should().Equal("2024-12-08T06:42:03Z ZONE-C DANGER");
+        portalOpenings.AsEnumerable()
+            .Should()
+            .Equal("2024-12-08T06:42:03Z ZONE-C DANGER");
     }
 
     [Fact]
