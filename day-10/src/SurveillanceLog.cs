@@ -40,7 +40,9 @@ public static class SurveillanceLog
         => PortalOpenings(observations).OrderBy(TimeOf);
 
     private static Zones MostOpened(OpeningsByZone openingsByZone)
-        => openingsByZone.Filter(openings => openings == openingsByZone.Values.AsEnumerable().Max()).Keys.ToSeq();
+        => openingsByZone.Filter(openings => openings == MostOpenings(openingsByZone)).Keys.ToSeq();
+
+    private static int MostOpenings(OpeningsByZone openingsByZone) => openingsByZone.Values.AsEnumerable().Max();
 
     private static bool IsInDanger(Observation observation) => StateOf(observation) == Danger;
 
