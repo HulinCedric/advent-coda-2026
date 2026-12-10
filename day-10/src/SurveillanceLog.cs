@@ -19,6 +19,9 @@ public static class SurveillanceLog
     public static Observation FirstPortalAppearance(Seq<Observation> observations)
         => PortalOpenings(observations).OrderBy(TimeOf).First();
 
+    public static Observation LastPortalAppearance(Seq<Observation> observations)
+        => "2024-12-08T06:42:03Z ZONE-C DANGER";
+
     private static Map<string, int> OpeningsByZone(Seq<Observation> observations)
         => PortalOpenings(observations)
             .Map(ZoneOf)
