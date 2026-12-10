@@ -14,10 +14,10 @@ public static class SurveillanceLog
     public static Seq<string> ImpactedZones(Seq<Observation> observations)
         => PortalOpenings(observations).Map(ZoneOf).Distinct();
 
-    public static int TotalPortalOpenings(Seq<Observation> observations)
-        => PortalOpenings(observations).Count;
+    public static Magnitude MeasureTheMagnitude(Seq<Observation> observations)
+        => new(OpeningsByZone(observations));
 
-    public static Map<string, int> OpeningsByZone(Seq<Observation> observations)
+    private static Map<string, int> OpeningsByZone(Seq<Observation> observations)
         => PortalOpenings(observations)
             .Map(ZoneOf)
             .Fold(Map<string, int>(), (openingsByZone, zone) => openingsByZone.AddOrUpdate(zone, openings => openings + 1, 1));
@@ -30,4 +30,12 @@ public static class SurveillanceLog
 
     private static string StateOf(Observation observation)
         => observation.Split(' ')[^1];
+}
+
+/// <summary>
+/// The magnitude of the portal openings: how many openings each zone had, and their total.
+/// </summary>
+public sealed record Magnitude(Map<string, int> OpeningsByZone)
+{
+    public int TotalOpenings => OpeningsByZone.Fold(0, (total, openings) => total + openings);
 }

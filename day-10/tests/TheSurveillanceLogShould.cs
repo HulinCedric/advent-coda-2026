@@ -67,10 +67,10 @@ public class TheSurveillanceLogShould
             "2024-12-08T06:42:03Z ZONE-A DANGER");
 
         // When
-        var totalPortalOpenings = SurveillanceLog.TotalPortalOpenings(observations);
+        var magnitude = SurveillanceLog.MeasureTheMagnitude(observations);
 
         // Then
-        totalPortalOpenings.Should().Be(2);
+        magnitude.TotalOpenings.Should().Be(2);
     }
 
     [Fact]
@@ -84,10 +84,10 @@ public class TheSurveillanceLogShould
             "2024-12-08T06:43:04Z ZONE-B DANGER");
 
         // When
-        var totalPortalOpenings = SurveillanceLog.TotalPortalOpenings(observations);
+        var magnitude = SurveillanceLog.MeasureTheMagnitude(observations);
 
         // Then
-        totalPortalOpenings.Should().Be(3);
+        magnitude.TotalOpenings.Should().Be(3);
     }
 
     [Fact]
@@ -101,10 +101,10 @@ public class TheSurveillanceLogShould
             "2024-12-08T06:42:04Z ZONE-A DANGER");
 
         // When
-        var openingsByZone = SurveillanceLog.OpeningsByZone(observations);
+        var magnitude = SurveillanceLog.MeasureTheMagnitude(observations);
 
         // Then
-        openingsByZone.AsEnumerable()
+        magnitude.OpeningsByZone.AsEnumerable()
             .Should()
             .BeEquivalentTo([("ZONE-A", 2), ("ZONE-B", 1)]);
     }
@@ -121,10 +121,10 @@ public class TheSurveillanceLogShould
             "2024-12-08T06:43:05Z ZONE-B DANGER");
 
         // When
-        var openingsByZone = SurveillanceLog.OpeningsByZone(observations);
+        var magnitude = SurveillanceLog.MeasureTheMagnitude(observations);
 
         // Then
-        openingsByZone.AsEnumerable()
+        magnitude.OpeningsByZone.AsEnumerable()
             .Should()
             .BeEquivalentTo([("ZONE-B", 3), ("ZONE-D", 1)]);
     }
