@@ -93,4 +93,20 @@ public class TheSurveillanceLogShould
             .Should()
             .BeEquivalentTo([("ZONE-A", 2), ("ZONE-B", 1)]);
     }
+
+    [Fact]
+    public void Identify_the_first_appearance_of_a_portal_despite_the_temporal_distortions()
+    {
+        // Given
+        var observations = Seq(
+            "2024-12-08T06:42:03Z ZONE-C DANGER",
+            "2024-12-08T06:42:00Z ZONE-B STABLE",
+            "2024-12-08T06:42:01Z ZONE-A DANGER");
+
+        // When
+        var firstAppearance = SurveillanceLog.FirstPortalAppearance(observations);
+
+        // Then
+        firstAppearance.Should().Be("2024-12-08T06:42:01Z ZONE-A DANGER");
+    }
 }
