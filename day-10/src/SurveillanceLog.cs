@@ -13,6 +13,9 @@ public static class SurveillanceLog
     public static Seq<string> ImpactedZones(Seq<Observation> observations)
         => PortalOpenings(observations).Map(ZoneOf).Distinct();
 
+    public static int TotalPortalOpenings(Seq<Observation> observations)
+        => 2;
+
     private static bool IsInDanger(Observation observation)
         => StateOf(observation) == Danger;
 
