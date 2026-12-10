@@ -11,7 +11,7 @@ public static class SurveillanceLog
         => observations.Filter(IsInDanger);
 
     public static Seq<string> ImpactedZones(Seq<Observation> observations)
-        => ["ZONE-C", "ZONE-B"];
+        => PortalOpenings(observations).Map(observation => observation.Split(' ')[1]).Distinct();
 
     private static bool IsInDanger(Observation observation)
         => StateOf(observation) == Danger;
