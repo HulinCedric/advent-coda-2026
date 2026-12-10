@@ -18,7 +18,9 @@ public static class SurveillanceLog
         => PortalOpenings(observations).Count;
 
     public static Map<string, int> OpeningsByZone(Seq<Observation> observations)
-        => Map(("ZONE-A", 2), ("ZONE-B", 1));
+        => PortalOpenings(observations)
+            .Map(ZoneOf)
+            .Fold(Map<string, int>(), (openingsByZone, zone) => openingsByZone.AddOrUpdate(zone, openings => openings + 1, 1));
 
     private static bool IsInDanger(Observation observation)
         => StateOf(observation) == Danger;
