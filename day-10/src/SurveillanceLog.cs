@@ -14,7 +14,7 @@ public static class SurveillanceLog
         => PortalOpenings(observations).Map(ZoneOf).Distinct();
 
     public static int TotalPortalOpenings(Seq<Observation> observations)
-        => 2;
+        => PortalOpenings(observations).Count;
 
     private static bool IsInDanger(Observation observation)
         => StateOf(observation) == Danger;
