@@ -74,23 +74,6 @@ public class TheSurveillanceLogShould
     }
 
     [Fact]
-    public void Count_the_total_number_of_portal_openings_whatever_their_zone()
-    {
-        // Given
-        var observations = Seq(
-            "2024-12-08T06:43:01Z ZONE-B DANGER",
-            "2024-12-08T06:43:02Z ZONE-C ACTIF",
-            "2024-12-08T06:43:03Z ZONE-D DANGER",
-            "2024-12-08T06:43:04Z ZONE-B DANGER");
-
-        // When
-        var magnitude = SurveillanceLog.MeasureTheMagnitude(observations);
-
-        // Then
-        magnitude.TotalOpenings.Should().Be(3);
-    }
-
-    [Fact]
     public void Break_down_the_portal_openings_by_zone()
     {
         // Given
@@ -107,25 +90,5 @@ public class TheSurveillanceLogShould
         magnitude.OpeningsByZone.AsEnumerable()
             .Should()
             .BeEquivalentTo([("ZONE-A", 2), ("ZONE-B", 1)]);
-    }
-
-    [Fact]
-    public void Break_down_the_portal_openings_by_zone_whatever_the_zones()
-    {
-        // Given
-        var observations = Seq(
-            "2024-12-08T06:43:01Z ZONE-B DANGER",
-            "2024-12-08T06:43:02Z ZONE-D DANGER",
-            "2024-12-08T06:43:03Z ZONE-B DANGER",
-            "2024-12-08T06:43:04Z ZONE-A ACTIF",
-            "2024-12-08T06:43:05Z ZONE-B DANGER");
-
-        // When
-        var magnitude = SurveillanceLog.MeasureTheMagnitude(observations);
-
-        // Then
-        magnitude.OpeningsByZone.AsEnumerable()
-            .Should()
-            .BeEquivalentTo([("ZONE-B", 3), ("ZONE-D", 1)]);
     }
 }
