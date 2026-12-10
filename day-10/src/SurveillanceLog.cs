@@ -1,15 +1,13 @@
 global using Observation = string;
 global using Zone = string;
 global using State = string;
+using System.Globalization;
+using LanguageExt;
 using OpeningsByZone = LanguageExt.Map<string, int>;
 using Zones = LanguageExt.Seq<string>;
 using Observations = LanguageExt.Seq<string>;
-using System.Globalization;
-using LanguageExt;
-using static LanguageExt.Prelude;
 
 namespace Day10;
-
 
 public static class SurveillanceLog
 {
@@ -18,15 +16,16 @@ public static class SurveillanceLog
     public static Observations PortalOpenings(Observations observations) => observations.Filter(IsInDanger);
 
     public static Zones ImpactedZones(Observations observations)
-        => PortalOpenings(observations).Map(ZoneOf).Distinct();
+        => PortalOpenings(observations)
+            .Map(ZoneOf)
+            .Distinct();
 
     public static Magnitude MeasureTheMagnitude(Observations observations) => new(OpeningsByZone(observations));
 
     public static Observation FirstPortalAppearance(Observations observations)
         => PortalChronology(observations).First();
 
-    public static Observation LastPortalAppearance(Observations observations)
-        => PortalChronology(observations).Last();
+    public static Observation LastPortalAppearance(Observations observations) => PortalChronology(observations).Last();
 
     public static Zones MostUnstableZones(Observations observations)
         => MeasureTheMagnitude(observations).MostUnstableZones;
@@ -36,10 +35,9 @@ public static class SurveillanceLog
 
     private static OpeningsByZone OpeningsByZone(Observations observations)
         => PortalOpenings(observations)
-            .Map(ZoneOf)
-            .Fold(
-                Map<Zone, int>(),
-                (openingsByZone, zone) => openingsByZone.AddOrUpdate(zone, openings => openings + 1, 1));
+            .GroupBy(ZoneOf)
+            .Select(openings => (openings.Key, openings.Count()))
+            .ToMap();
 
     private static bool IsInDanger(Observation observation) => StateOf(observation) == Danger;
 
