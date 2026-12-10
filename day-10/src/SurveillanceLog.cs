@@ -11,10 +11,13 @@ public static class SurveillanceLog
         => observations.Filter(IsInDanger);
 
     public static Seq<string> ImpactedZones(Seq<Observation> observations)
-        => PortalOpenings(observations).Map(observation => observation.Split(' ')[1]).Distinct();
+        => PortalOpenings(observations).Map(ZoneOf).Distinct();
 
     private static bool IsInDanger(Observation observation)
         => StateOf(observation) == Danger;
+
+    private static string ZoneOf(Observation observation)
+        => observation.Split(' ')[1];
 
     private static string StateOf(Observation observation)
         => observation.Split(' ')[^1];
