@@ -145,4 +145,27 @@ public class TheSurveillanceLogShould
             .Should()
             .BeEquivalentTo("ZONE-A", "ZONE-C");
     }
+
+    [Fact]
+    public Task Answer_every_mission_on_the_surveillance_log()
+    {
+        // Given
+        var observations = toSeq(File.ReadAllLines("surveillance.log"));
+
+        // When
+        var magnitude = SurveillanceLog.MeasureTheMagnitude(observations);
+        var answers = new
+        {
+            PortalOpenings = SurveillanceLog.PortalOpenings(observations),
+            ImpactedZones = SurveillanceLog.ImpactedZones(observations),
+            magnitude.TotalOpenings,
+            OpeningsByZone = magnitude.OpeningsByZone.ToDictionary(opening => opening.Key, opening => opening.Value),
+            FirstPortalAppearance = SurveillanceLog.FirstPortalAppearance(observations),
+            LastPortalAppearance = SurveillanceLog.LastPortalAppearance(observations),
+            magnitude.MostUnstableZones,
+        };
+
+        // Then
+        return Verify(answers);
+    }
 }
