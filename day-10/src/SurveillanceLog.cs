@@ -23,11 +23,7 @@ public static class SurveillanceLog
         => PortalChronology(observations).Last();
 
     public static Seq<string> MostUnstableZones(Seq<Observation> observations)
-    {
-        var openingsByZone = OpeningsByZone(observations);
-        var mostOpenings = Enumerable.Max(openingsByZone.Values);
-        return toSeq(openingsByZone.Filter(openings => openings == mostOpenings).Keys);
-    }
+        => MeasureTheMagnitude(observations).MostUnstableZones;
 
     private static IEnumerable<Observation> PortalChronology(Seq<Observation> observations)
         => PortalOpenings(observations).OrderBy(TimeOf);
@@ -55,4 +51,8 @@ public static class SurveillanceLog
 public sealed record Magnitude(Map<string, int> OpeningsByZone)
 {
     public int TotalOpenings => Enumerable.Sum(OpeningsByZone.Values);
+
+    public Seq<string> MostUnstableZones => toSeq(OpeningsByZone.Filter(openings => openings == MostOpenings).Keys);
+
+    private int MostOpenings => Enumerable.Max(OpeningsByZone.Values);
 }
