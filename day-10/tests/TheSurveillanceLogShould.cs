@@ -35,6 +35,25 @@ public class TheSurveillanceLogShould
             .Should()
             .BeEquivalentTo("ZONE-C", "ZONE-B");
     }
+
+    [Fact]
+    public void Locate_each_impacted_zone_once_however_many_portal_openings_it_had()
+    {
+        // Given
+        var observations = Seq(
+            "2024-12-08T06:43:01Z ZONE-D DANGER",
+            "2024-12-08T06:43:02Z ZONE-A STABLE",
+            "2024-12-08T06:43:03Z ZONE-D DANGER",
+            "2024-12-08T06:43:04Z ZONE-A DANGER");
+
+        // When
+        var impactedZones = SurveillanceLog.ImpactedZones(observations);
+
+        // Then
+        impactedZones.AsEnumerable()
+            .Should()
+            .BeEquivalentTo("ZONE-D", "ZONE-A");
+    }
 }
 
 /// <summary>
