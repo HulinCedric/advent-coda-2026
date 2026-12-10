@@ -30,17 +30,11 @@ public static class SurveillanceLog
                 .Select(openings => (openings.Key, openings.Count()))
                 .ToMap();
 
-        public Observation FirstPortalAppearance() => observations.PortalChronology().First();
+        public Observation FirstPortalAppearance() => observations.PortalOpenings().MinBy(TimeOf)!;
 
-        public Observation LastPortalAppearance() => observations.PortalChronology().Last();
+        public Observation LastPortalAppearance() => observations.PortalOpenings().MaxBy(TimeOf)!;
 
         public Zones MostUnstableZones() => observations.OpeningsByZone().MostOpened();
-
-        private Observations PortalChronology()
-            => observations.PortalOpenings()
-                .OrderBy(TimeOf)
-                .AsIterable()
-                .ToSeq();
     }
 
     extension(OpeningsByZone openingsByZone)
