@@ -145,4 +145,25 @@ public class TheSurveillanceLogShould
             .Should()
             .BeEquivalentTo("ZONE-A", "ZONE-C");
     }
+
+    [Fact]
+    public void Identify_the_most_unstable_zones_whatever_the_zones()
+    {
+        // Given
+        var observations = Seq(
+            "2024-12-08T06:43:01Z ZONE-D DANGER",
+            "2024-12-08T06:43:02Z ZONE-A DANGER",
+            "2024-12-08T06:43:03Z ZONE-D DANGER",
+            "2024-12-08T06:43:04Z ZONE-B DANGER",
+            "2024-12-08T06:43:05Z ZONE-D DANGER",
+            "2024-12-08T06:43:06Z ZONE-A DANGER");
+
+        // When
+        var mostUnstableZones = SurveillanceLog.MostUnstableZones(observations);
+
+        // Then
+        mostUnstableZones.AsEnumerable()
+            .Should()
+            .Equal("ZONE-D");
+    }
 }
