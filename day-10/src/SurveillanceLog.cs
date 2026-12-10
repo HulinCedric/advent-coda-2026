@@ -20,7 +20,13 @@ public static class SurveillanceLog
             .Map(ZoneOf)
             .Distinct();
 
-    public static Magnitude MeasureTheMagnitude(Observations observations) => new(OpeningsByZone(observations));
+    public static int TotalOpenings(Observations observations) => PortalOpenings(observations).Count;
+
+    public static OpeningsByZone OpeningsByZone(Observations observations)
+        => PortalOpenings(observations)
+            .GroupBy(ZoneOf)
+            .Select(openings => (openings.Key, openings.Count()))
+            .ToMap();
 
     public static Observation FirstPortalAppearance(Observations observations)
         => PortalChronology(observations).First();
@@ -28,16 +34,13 @@ public static class SurveillanceLog
     public static Observation LastPortalAppearance(Observations observations) => PortalChronology(observations).Last();
 
     public static Zones MostUnstableZones(Observations observations)
-        => MeasureTheMagnitude(observations).MostUnstableZones;
+        => MostOpened(OpeningsByZone(observations));
 
     private static IEnumerable<Observation> PortalChronology(Observations observations)
         => PortalOpenings(observations).OrderBy(TimeOf);
 
-    private static OpeningsByZone OpeningsByZone(Observations observations)
-        => PortalOpenings(observations)
-            .GroupBy(ZoneOf)
-            .Select(openings => (openings.Key, openings.Count()))
-            .ToMap();
+    private static Zones MostOpened(OpeningsByZone openingsByZone)
+        => openingsByZone.Filter(openings => openings == openingsByZone.Values.AsEnumerable().Max()).Keys.ToSeq();
 
     private static bool IsInDanger(Observation observation) => StateOf(observation) == Danger;
 
@@ -47,16 +50,4 @@ public static class SurveillanceLog
     private static Zone ZoneOf(Observation observation) => observation.Split(' ')[1];
 
     private static State StateOf(Observation observation) => observation.Split(' ')[^1];
-}
-
-/// <summary>
-///     The magnitude of the portal openings: how many openings each zone had, and their total.
-/// </summary>
-public sealed record Magnitude(OpeningsByZone OpeningsByZone)
-{
-    public int TotalOpenings => OpeningsByZone.Values.AsEnumerable().Sum();
-
-    public Zones MostUnstableZones => OpeningsByZone.Filter(openings => openings == MostOpenings).Keys.ToSeq();
-
-    private int MostOpenings => OpeningsByZone.Values.AsEnumerable().Max();
 }
