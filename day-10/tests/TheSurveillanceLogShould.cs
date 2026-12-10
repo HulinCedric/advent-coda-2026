@@ -72,4 +72,21 @@ public class TheSurveillanceLogShould
         // Then
         totalPortalOpenings.Should().Be(2);
     }
+
+    [Fact]
+    public void Count_the_total_number_of_portal_openings_whatever_their_zone()
+    {
+        // Given
+        var observations = Seq(
+            "2024-12-08T06:43:01Z ZONE-B DANGER",
+            "2024-12-08T06:43:02Z ZONE-C ACTIF",
+            "2024-12-08T06:43:03Z ZONE-D DANGER",
+            "2024-12-08T06:43:04Z ZONE-B DANGER");
+
+        // When
+        var totalPortalOpenings = SurveillanceLog.TotalPortalOpenings(observations);
+
+        // Then
+        totalPortalOpenings.Should().Be(3);
+    }
 }
