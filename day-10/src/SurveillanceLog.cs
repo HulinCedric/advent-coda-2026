@@ -34,5 +34,5 @@ public static class SurveillanceLog
 /// </summary>
 public sealed record Magnitude(Map<string, int> OpeningsByZone)
 {
-    public int TotalOpenings => OpeningsByZone.Fold(0, (total, openings) => total + openings);
+    public int TotalOpenings => Enumerable.Sum(OpeningsByZone.Values);
 }
