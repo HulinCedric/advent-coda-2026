@@ -13,36 +13,43 @@ public static class SurveillanceLog
 {
     private const State Danger = "DANGER";
 
-    public static Observations PortalOpenings(Observations observations) => observations.Filter(IsInDanger);
+    extension(Observations observations)
+    {
+        public Observations PortalOpenings() => observations.Filter(IsInDanger);
 
-    public static Zones ImpactedZones(Observations observations)
-        => PortalOpenings(observations)
-            .Map(ZoneOf)
-            .Distinct();
+        public Zones ImpactedZones()
+            => observations.PortalOpenings()
+                .Map(ZoneOf)
+                .Distinct();
 
-    public static int TotalOpenings(Observations observations) => PortalOpenings(observations).Count;
+        public int TotalOpenings() => observations.PortalOpenings().Count;
 
-    public static OpeningsByZone OpeningsByZone(Observations observations)
-        => PortalOpenings(observations)
-            .GroupBy(ZoneOf)
-            .Select(openings => (openings.Key, openings.Count()))
-            .ToMap();
+        public OpeningsByZone OpeningsByZone()
+            => observations.PortalOpenings()
+                .GroupBy(ZoneOf)
+                .Select(openings => (openings.Key, openings.Count()))
+                .ToMap();
 
-    public static Observation FirstPortalAppearance(Observations observations)
-        => PortalChronology(observations).First();
+        public Observation FirstPortalAppearance() => observations.PortalChronology().First();
 
-    public static Observation LastPortalAppearance(Observations observations) => PortalChronology(observations).Last();
+        public Observation LastPortalAppearance() => observations.PortalChronology().Last();
 
-    public static Zones MostUnstableZones(Observations observations)
-        => MostOpened(OpeningsByZone(observations));
+        public Zones MostUnstableZones() => observations.OpeningsByZone().MostOpened();
 
-    private static IEnumerable<Observation> PortalChronology(Observations observations)
-        => PortalOpenings(observations).OrderBy(TimeOf);
+        private Observations PortalChronology()
+            => observations.PortalOpenings()
+                .OrderBy(TimeOf)
+                .AsIterable()
+                .ToSeq();
+    }
 
-    private static Zones MostOpened(OpeningsByZone openingsByZone)
-        => openingsByZone.Filter(openings => openings == MostOpenings(openingsByZone)).Keys.ToSeq();
+    extension(OpeningsByZone openingsByZone)
+    {
+        private Zones MostOpened()
+            => openingsByZone.Filter(openings => openings == openingsByZone.MostOpenings()).Keys.ToSeq();
 
-    private static int MostOpenings(OpeningsByZone openingsByZone) => openingsByZone.Values.AsEnumerable().Max();
+        private int MostOpenings() => openingsByZone.Values.AsEnumerable().Max();
+    }
 
     private static bool IsInDanger(Observation observation) => StateOf(observation) == Danger;
 

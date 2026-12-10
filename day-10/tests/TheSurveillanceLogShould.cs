@@ -15,7 +15,7 @@ public class TheSurveillanceLogShould
             "2024-12-08T06:42:03Z ZONE-C DANGER");
 
         // When
-        var portalOpenings = SurveillanceLog.PortalOpenings(observations);
+        var portalOpenings = observations.PortalOpenings();
 
         // Then
         portalOpenings.AsEnumerable()
@@ -33,7 +33,7 @@ public class TheSurveillanceLogShould
             "2024-12-08T06:42:03Z ZONE-C DANGER");
 
         // When
-        var impactedZones = SurveillanceLog.ImpactedZones(observations);
+        var impactedZones = observations.ImpactedZones();
 
         // Then
         impactedZones.AsEnumerable()
@@ -51,7 +51,7 @@ public class TheSurveillanceLogShould
             "2024-12-08T06:43:03Z ZONE-D DANGER");
 
         // When
-        var impactedZones = SurveillanceLog.ImpactedZones(observations);
+        var impactedZones = observations.ImpactedZones();
 
         // Then
         impactedZones.AsEnumerable()
@@ -69,7 +69,7 @@ public class TheSurveillanceLogShould
             "2024-12-08T06:42:03Z ZONE-A DANGER");
 
         // When
-        var totalOpenings = SurveillanceLog.TotalOpenings(observations);
+        var totalOpenings = observations.TotalOpenings();
 
         // Then
         totalOpenings.Should().Be(2);
@@ -86,7 +86,7 @@ public class TheSurveillanceLogShould
             "2024-12-08T06:42:04Z ZONE-A DANGER");
 
         // When
-        var openingsByZone = SurveillanceLog.OpeningsByZone(observations);
+        var openingsByZone = observations.OpeningsByZone();
 
         // Then
         openingsByZone.AsEnumerable()
@@ -104,7 +104,7 @@ public class TheSurveillanceLogShould
             "2024-12-08T06:42:01Z ZONE-A DANGER");
 
         // When
-        var firstAppearance = SurveillanceLog.FirstPortalAppearance(observations);
+        var firstAppearance = observations.FirstPortalAppearance();
 
         // Then
         firstAppearance.Should().Be("2024-12-08T06:42:01Z ZONE-A DANGER");
@@ -120,7 +120,7 @@ public class TheSurveillanceLogShould
             "2024-12-08T06:42:01Z ZONE-A DANGER");
 
         // When
-        var lastAppearance = SurveillanceLog.LastPortalAppearance(observations);
+        var lastAppearance = observations.LastPortalAppearance();
 
         // Then
         lastAppearance.Should().Be("2024-12-08T06:42:03Z ZONE-C DANGER");
@@ -138,7 +138,7 @@ public class TheSurveillanceLogShould
             "2024-12-08T06:42:05Z ZONE-C DANGER");
 
         // When
-        var mostUnstableZones = SurveillanceLog.MostUnstableZones(observations);
+        var mostUnstableZones = observations.MostUnstableZones();
 
         // Then
         mostUnstableZones.AsEnumerable()
@@ -155,13 +155,13 @@ public class TheSurveillanceLogShould
         // When
         var answers = new
         {
-            PortalOpenings = SurveillanceLog.PortalOpenings(observations),
-            ImpactedZones = SurveillanceLog.ImpactedZones(observations),
-            TotalOpenings = SurveillanceLog.TotalOpenings(observations),
-            OpeningsByZone = SurveillanceLog.OpeningsByZone(observations),
-            FirstPortalAppearance = SurveillanceLog.FirstPortalAppearance(observations),
-            LastPortalAppearance = SurveillanceLog.LastPortalAppearance(observations),
-            MostUnstableZones = SurveillanceLog.MostUnstableZones(observations),
+            PortalOpenings = observations.PortalOpenings(),
+            ImpactedZones = observations.ImpactedZones(),
+            TotalOpenings = observations.TotalOpenings(),
+            OpeningsByZone = observations.OpeningsByZone(),
+            FirstPortalAppearance = observations.FirstPortalAppearance(),
+            LastPortalAppearance = observations.LastPortalAppearance(),
+            MostUnstableZones = observations.MostUnstableZones(),
         };
 
         // Then
