@@ -89,4 +89,23 @@ public class TheSurveillanceLogShould
         // Then
         totalPortalOpenings.Should().Be(3);
     }
+
+    [Fact]
+    public void Break_down_the_portal_openings_by_zone()
+    {
+        // Given
+        var observations = Seq(
+            "2024-12-08T06:42:01Z ZONE-A DANGER",
+            "2024-12-08T06:42:02Z ZONE-B DANGER",
+            "2024-12-08T06:42:03Z ZONE-C STABLE",
+            "2024-12-08T06:42:04Z ZONE-A DANGER");
+
+        // When
+        var openingsByZone = SurveillanceLog.OpeningsByZone(observations);
+
+        // Then
+        openingsByZone.AsEnumerable()
+            .Should()
+            .BeEquivalentTo([("ZONE-A", 2), ("ZONE-B", 1)]);
+    }
 }
