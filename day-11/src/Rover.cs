@@ -27,18 +27,16 @@ public record Position(int X, int Y)
 
 public sealed record Rover(string Direction, Position Position)
 {
-    public Rover() : this("N", new Position(0, 0))
-    {
-    }
-
     public static Result Execute(string commands)
     {
-        var rover = commands.Aggregate(new Rover(), Apply);
+        var rover = commands.Aggregate(Start(), Apply);
         return new Result(
             rover.Position,
             rover.Direction,
             commands.Any(IsKnownCommand) ? rover.Scan() : null);
     }
+
+    private static Rover Start() => new("N", new Position(0, 0));
 
     private static Rover Apply(Rover rover, char command)
         => command switch
