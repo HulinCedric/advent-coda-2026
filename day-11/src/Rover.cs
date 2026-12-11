@@ -32,11 +32,11 @@ public class Rover
                     lastResult = Scan(_position);
                     break;
                 case 'M':
-                    _position = MoveForward();
+                    _position = MoveForward(_position);
                     lastResult = Scan(_position);
                     break;
                 case 'B':
-                    _position = MoveBackward();
+                    _position = MoveBackward(_position);
                     lastResult = Scan(_position);
                     break;
                 case 'S':
@@ -64,24 +64,24 @@ public class Rover
         direction = order[(Array.IndexOf(order, direction) + 1) % 4];
     }
 
-    public Position MoveForward()
+    public Position MoveForward(Position position)
         => direction switch
         {
-            "N" => new Position(_position.X, _position.Y + 1),
-            "S" => new Position(_position.X, _position.Y - 1),
-            "E" => new Position(_position.X + 1, _position.Y),
-            "W" => new Position(_position.X - 1, _position.Y),
-            _ => _position
+            "N" => new Position(position.X, position.Y + 1),
+            "S" => new Position(position.X, position.Y - 1),
+            "E" => new Position(position.X + 1, position.Y),
+            "W" => new Position(position.X - 1, position.Y),
+            _ => position
         };
 
-    public Position MoveBackward()
+    public Position MoveBackward(Position position)
         => direction switch
         {
-            "N" => new Position(_position.X, _position.Y - 1),
-            "S" => new Position(_position.X, _position.Y + 1),
-            "E" => new Position(_position.X - 1, _position.Y),
-            "W" => new Position(_position.X + 1, _position.Y),
-            _ => _position
+            "N" => new Position(position.X, position.Y - 1),
+            "S" => new Position(position.X, position.Y + 1),
+            "E" => new Position(position.X - 1, position.Y),
+            "W" => new Position(position.X + 1, position.Y),
+            _ => position
         };
 
     public static string Scan(Position position)
