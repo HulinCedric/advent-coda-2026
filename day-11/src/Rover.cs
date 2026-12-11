@@ -49,15 +49,13 @@ public class Rover
     public string TurnLeft()
     {
         string[] order = { "N", "W", "S", "E" };
-        direction = order[(Array.IndexOf(order, direction) + 1) % 4];
-        return direction;
+        return order[(Array.IndexOf(order, direction) + 1) % 4];
     }
 
     public string TurnRight()
     {
         string[] order = { "N", "E", "S", "W" };
-        direction = order[(Array.IndexOf(order, direction) + 1) % 4];
-        return direction;
+        return order[(Array.IndexOf(order, direction) + 1) % 4];
     }
 
     public Position MoveForward(Position position)
