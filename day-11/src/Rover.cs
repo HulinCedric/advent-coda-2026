@@ -33,25 +33,26 @@ public sealed record Rover(string Direction, Position Position)
 
     public static Result Execute(string commands)
     {
-        var rover = new Rover();
-        if (string.IsNullOrEmpty(commands)) return new Result(rover.Position, rover.Direction);
-
-        foreach (char command in commands)
-        {
-            rover = command switch
-            {
-                'L' => rover.TurnLeft(),
-                'R' => rover.TurnRight(),
-                'M' => rover.MoveForward(),
-                'B' => rover.MoveBackward(),
-                'S' => rover,
-                'T' => rover.Teleport(),
-                _ => rover
-            };
-        }
-
-        return new Result(rover.Position, rover.Direction, rover.Scan());
+        var rover = commands.Aggregate(new Rover(), Apply);
+        return new Result(
+            rover.Position,
+            rover.Direction,
+            commands.Any(IsKnownCommand) ? rover.Scan() : null);
     }
+
+    private static Rover Apply(Rover rover, char command)
+        => command switch
+        {
+            'L' => rover.TurnLeft(),
+            'R' => rover.TurnRight(),
+            'M' => rover.MoveForward(),
+            'B' => rover.MoveBackward(),
+            'S' => rover,
+            'T' => rover.Teleport(),
+            _ => rover
+        };
+
+    private static bool IsKnownCommand(char command) => "LRMBST".Contains(command);
 
     private Rover TurnLeft()
     {
