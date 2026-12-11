@@ -47,17 +47,22 @@ public sealed record West : Direction
     public override Direction TurnRight() => new North();
 }
 
-public sealed record ScanResult
+public closed record ScanResult
 {
-    public static readonly ScanResult Safe = new("SAFE");
-    public static readonly ScanResult Danger = new("DANGER");
-
-    private ScanResult(string code) => Code = code;
-
-    public string Code { get; }
+    public abstract string Code { get; }
 
     public static ScanResult At(Position position)
-        => (position.X + position.Y) % 4 != 0 ? Danger : Safe;
+        => (position.X + position.Y) % 4 != 0 ? new Danger() : new Safe();
+}
+
+public sealed record Safe : ScanResult
+{
+    public override string Code => "SAFE";
+}
+
+public sealed record Danger : ScanResult
+{
+    public override string Code => "DANGER";
 }
 
 public static class Command
