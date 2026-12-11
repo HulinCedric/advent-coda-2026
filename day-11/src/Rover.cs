@@ -6,9 +6,9 @@ public record Position(int X, int Y);
 
 public class Rover
 {
-    public string direction;
-    public int x;
-    public int y;
+    private string direction;
+    private int x;
+    private int y;
 
     public Rover()
     {
