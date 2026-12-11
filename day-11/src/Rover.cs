@@ -2,7 +2,28 @@ namespace Rover;
 
 public record Result(Position Position, string Direction, string? LastScan = null);
 
-public record Position(int X, int Y);
+public record Position(int X, int Y)
+{
+    public Position MoveForward(string direction)
+        => direction switch
+        {
+            "N" => new Position(X, Y + 1),
+            "S" => new Position(X, Y - 1),
+            "E" => new Position(X + 1, Y),
+            "W" => new Position(X - 1, Y),
+            _ => this
+        };
+
+    public Position MoveBackward(string direction)
+        => direction switch
+        {
+            "N" => new Position(X, Y - 1),
+            "S" => new Position(X, Y + 1),
+            "E" => new Position(X - 1, Y),
+            "W" => new Position(X + 1, Y),
+            _ => this
+        };
+}
 
 public sealed record Rover(string Direction, Position Position)
 {
@@ -44,31 +65,9 @@ public sealed record Rover(string Direction, Position Position)
         return this with { Direction = order[(Array.IndexOf(order, Direction) + 1) % 4] };
     }
 
-    private Rover MoveForward()
-        => this with
-        {
-            Position = Direction switch
-            {
-                "N" => new Position(Position.X, Position.Y + 1),
-                "S" => new Position(Position.X, Position.Y - 1),
-                "E" => new Position(Position.X + 1, Position.Y),
-                "W" => new Position(Position.X - 1, Position.Y),
-                _ => Position
-            }
-        };
+    private Rover MoveForward() => this with { Position = Position.MoveForward(Direction) };
 
-    private Rover MoveBackward()
-        => this with
-        {
-            Position = Direction switch
-            {
-                "N" => new Position(Position.X, Position.Y - 1),
-                "S" => new Position(Position.X, Position.Y + 1),
-                "E" => new Position(Position.X - 1, Position.Y),
-                "W" => new Position(Position.X + 1, Position.Y),
-                _ => Position
-            }
-        };
+    private Rover MoveBackward() => this with { Position = Position.MoveBackward(Direction) };
 
     private string Scan()
     {
