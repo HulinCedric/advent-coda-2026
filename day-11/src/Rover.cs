@@ -4,7 +4,7 @@ public record Result(Position Position, string Direction, string? LastScan = nul
 
 public record Position(int X, int Y);
 
-public class Rover
+public record Rover
 {
     private string _direction;
     private Position _position;
@@ -46,7 +46,7 @@ public class Rover
         return new Result(_position, _direction, Scan(_position));
     }
 
-    public static string TurnLeft(string direction)
+    private static string TurnLeft(string direction)
     {
         string[] order = { "N", "W", "S", "E" };
         return order[(Array.IndexOf(order, direction) + 1) % 4];
@@ -58,7 +58,7 @@ public class Rover
         return order[(Array.IndexOf(order, direction) + 1) % 4];
     }
 
-    public Position MoveForward(Position position)
+    private Position MoveForward(Position position)
         => _direction switch
         {
             "N" => new Position(position.X, position.Y + 1),
@@ -68,7 +68,7 @@ public class Rover
             _ => position
         };
 
-    public Position MoveBackward(Position position)
+    private Position MoveBackward(Position position)
         => _direction switch
         {
             "N" => new Position(position.X, position.Y - 1),
@@ -78,7 +78,7 @@ public class Rover
             _ => position
         };
 
-    public static string Scan(Position position)
+    private static string Scan(Position position)
     {
         if ((position.X + position.Y) % 4 != 0)
         {
@@ -90,5 +90,5 @@ public class Rover
         }
     }
 
-    public static Position Teleport() => new(0, 0);
+    private static Position Teleport() => new(0, 0);
 }
