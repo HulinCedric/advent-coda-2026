@@ -17,7 +17,7 @@ public class Rover
 
     public Result Execute(string commands)
     {
-        string? lastResult = null;
+        if (string.IsNullOrEmpty(commands)) return new Result(_position, direction);
 
         foreach (char command in commands)
         {
@@ -25,31 +25,25 @@ public class Rover
             {
                 case 'L':
                     TurnLeft();
-                    lastResult = Scan(_position);
                     break;
                 case 'R':
                     TurnRight();
-                    lastResult = Scan(_position);
                     break;
                 case 'M':
                     _position = MoveForward(_position);
-                    lastResult = Scan(_position);
                     break;
                 case 'B':
                     _position = MoveBackward(_position);
-                    lastResult = Scan(_position);
                     break;
                 case 'S':
-                    lastResult = Scan(_position);
                     break;
                 case 'T':
                     _position = Teleport();
-                    lastResult = Scan(_position);
                     break;
             }
         }
 
-        return new Result(_position, direction, lastResult);
+        return new Result(_position, direction, Scan(_position));
     }
 
     public void TurnLeft()
