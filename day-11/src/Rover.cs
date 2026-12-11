@@ -52,7 +52,10 @@ public closed record Command(char Code)
     private static readonly Command[] All =
         [new TurnLeft(), new TurnRight(), new MoveForward(), new MoveBackward(), new Scan(), new Teleport()];
 
-    public static Command? From(char code) => All.FirstOrDefault(command => command.Code == code);
+    public static IReadOnlyList<Command> From(string codes)
+        => codes.Select(code => All.FirstOrDefault(command => command.Code == code))
+            .OfType<Command>()
+            .ToList();
 
     public abstract Rover Execute(Rover rover);
 }
@@ -114,7 +117,7 @@ public sealed record Rover(Direction Direction, Position Position)
 {
     public static Result Execute(string commands)
     {
-        var knownCommands = commands.Select(Command.From).OfType<Command>().ToList();
+        var knownCommands = Command.From(commands);
         var rover = knownCommands.Aggregate(Start(), (rover, command) => command.Execute(rover));
         return new Result(
             rover.Position,
