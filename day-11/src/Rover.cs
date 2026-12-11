@@ -30,10 +30,10 @@ public record Rover
                     _direction = TurnRight(_direction);
                     break;
                 case 'M':
-                    _position = MoveForward(_position);
+                    _position = MoveForward(_position, _direction);
                     break;
                 case 'B':
-                    _position = MoveBackward(_position);
+                    _position = MoveBackward(_position, _direction);
                     break;
                 case 'S':
                     break;
@@ -58,8 +58,8 @@ public record Rover
         return order[(Array.IndexOf(order, direction) + 1) % 4];
     }
 
-    private Position MoveForward(Position position)
-        => _direction switch
+    private static Position MoveForward(Position position, string direction)
+        => direction switch
         {
             "N" => new Position(position.X, position.Y + 1),
             "S" => new Position(position.X, position.Y - 1),
@@ -68,8 +68,8 @@ public record Rover
             _ => position
         };
 
-    private Position MoveBackward(Position position)
-        => _direction switch
+    private static Position MoveBackward(Position position, string direction)
+        => direction switch
         {
             "N" => new Position(position.X, position.Y - 1),
             "S" => new Position(position.X, position.Y + 1),
