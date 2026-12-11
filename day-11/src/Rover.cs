@@ -65,8 +65,7 @@ public class Rover
     }
 
     public Position MoveForward()
-    {
-        _position = direction switch
+        => direction switch
         {
             "N" => new Position(_position.X, _position.Y + 1),
             "S" => new Position(_position.X, _position.Y - 1),
@@ -75,12 +74,8 @@ public class Rover
             _ => _position
         };
 
-        return _position;
-    }
-
     public Position MoveBackward()
-    {
-        _position = direction switch
+        => direction switch
         {
             "N" => new Position(_position.X, _position.Y - 1),
             "S" => new Position(_position.X, _position.Y + 1),
@@ -88,9 +83,6 @@ public class Rover
             "W" => new Position(_position.X + 1, _position.Y),
             _ => _position
         };
-
-        return _position;
-    }
 
     public static string Scan(Position position)
     {
@@ -104,11 +96,7 @@ public class Rover
         }
     }
 
-    public Position Teleport()
-    {
-        _position = new Position(0, 0);
-        return _position;
-    }
+    public static Position Teleport() => new(0, 0);
 
     public Position GetPosition() => _position;
 }
