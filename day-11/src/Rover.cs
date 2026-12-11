@@ -6,9 +6,16 @@ public record Position(int X, int Y);
 
 public class Rover
 {
-    public int x = 0;
-    public int y = 0;
-    public string direction = "N";
+    public string direction;
+    public int x;
+    public int y;
+
+    public Rover()
+    {
+        direction = "N";
+        y = 0;
+        x = 0;
+    }
 
     public Result Execute(string commands)
     {
@@ -29,14 +36,14 @@ public class Rover
 
     public string TurnLeft()
     {
-        string[] order = {"N", "W", "S", "E"};
+        string[] order = { "N", "W", "S", "E" };
         direction = order[(Array.IndexOf(order, direction) + 1) % 4];
         return Scan();
     }
 
     public string TurnRight()
     {
-        string[] order = {"N", "E", "S", "W"};
+        string[] order = { "N", "E", "S", "W" };
         direction = order[(Array.IndexOf(order, direction) + 1) % 4];
         return Scan();
     }
