@@ -52,21 +52,19 @@ public class Rover
         return new Result(GetPosition(), direction, lastResult);
     }
 
-    public string TurnLeft()
+    public void TurnLeft()
     {
         string[] order = { "N", "W", "S", "E" };
         direction = order[(Array.IndexOf(order, direction) + 1) % 4];
-        return Scan(_position);
     }
 
-    public string TurnRight()
+    public void TurnRight()
     {
         string[] order = { "N", "E", "S", "W" };
         direction = order[(Array.IndexOf(order, direction) + 1) % 4];
-        return Scan(_position);
     }
 
-    public string MoveForward()
+    public Position MoveForward()
     {
         _position = direction switch
         {
@@ -77,10 +75,10 @@ public class Rover
             _ => _position
         };
 
-        return Scan(_position);
+        return _position;
     }
 
-    public string MoveBackward()
+    public Position MoveBackward()
     {
         _position = direction switch
         {
@@ -91,7 +89,7 @@ public class Rover
             _ => _position
         };
 
-        return Scan(_position);
+        return _position;
     }
 
     public static string Scan(Position position)
@@ -106,10 +104,10 @@ public class Rover
         }
     }
 
-    public string Teleport()
+    public Position Teleport()
     {
         _position = new Position(0, 0);
-        return Scan(_position);
+        return _position;
     }
 
     public Position GetPosition() => _position;
