@@ -6,6 +6,7 @@ public record Position(int X, int Y);
 
 public class Rover
 {
+    private Position _position;
     private string direction;
     private int x;
     private int y;
@@ -15,6 +16,7 @@ public class Rover
         direction = "N";
         y = 0;
         x = 0;
+        _position = new Position(x, y);
     }
 
     public Result Execute(string commands)
