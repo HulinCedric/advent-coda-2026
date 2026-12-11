@@ -17,33 +17,35 @@ public record Rover
 
     public Result Execute(string commands)
     {
-        if (string.IsNullOrEmpty(commands)) return new Result(_position, _direction);
+        var position = _position;
+        var direction = _direction;
+        if (string.IsNullOrEmpty(commands)) return new Result(position, direction);
 
         foreach (char command in commands)
         {
             switch (command)
             {
                 case 'L':
-                    _direction = TurnLeft(_direction);
+                    direction = TurnLeft(direction);
                     break;
                 case 'R':
-                    _direction = TurnRight(_direction);
+                    direction = TurnRight(direction);
                     break;
                 case 'M':
-                    _position = MoveForward(_position, _direction);
+                    position = MoveForward(position, direction);
                     break;
                 case 'B':
-                    _position = MoveBackward(_position, _direction);
+                    position = MoveBackward(position, direction);
                     break;
                 case 'S':
                     break;
                 case 'T':
-                    _position = Teleport();
+                    position = Teleport();
                     break;
             }
         }
 
-        return new Result(_position, _direction, Scan(_position));
+        return new Result(position, direction, Scan(position));
     }
 
     private static string TurnLeft(string direction)
