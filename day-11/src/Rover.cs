@@ -32,18 +32,18 @@ public class Rover
                     lastResult = Scan(_position);
                     break;
                 case 'M':
-                    MoveForward();
+                    _position = MoveForward();
                     lastResult = Scan(_position);
                     break;
                 case 'B':
-                    MoveBackward();
+                    _position = MoveBackward();
                     lastResult = Scan(_position);
                     break;
                 case 'S':
                     lastResult = Scan(_position);
                     break;
                 case 'T':
-                    Teleport();
+                    _position = Teleport();
                     lastResult = Scan(_position);
                     break;
             }
