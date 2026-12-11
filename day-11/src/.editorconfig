@@ -1,0 +1,4 @@
+[*.cs]
+# The starter is kept as provided: the Rover's public x, y and direction fields, and x and y set to 0
+dotnet_diagnostic.CA1051.severity = none
+dotnet_diagnostic.CA1805.severity = none
