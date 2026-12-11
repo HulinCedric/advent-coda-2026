@@ -48,42 +48,28 @@ public class Rover
 
     public string MoveForward()
     {
-        switch (direction)
+        _position = direction switch
         {
-            case "N":
-                _position = new Position(_position.X, _position.Y + 1);
-                break;
-            case "S":
-                _position = new Position(_position.X, _position.Y - 1);
-                break;
-            case "E":
-                _position = new Position(_position.X + 1, _position.Y);
-                break;
-            case "W":
-                _position = new Position(_position.X - 1, _position.Y);
-                break;
-        }
+            "N" => new Position(_position.X, _position.Y + 1),
+            "S" => new Position(_position.X, _position.Y - 1),
+            "E" => new Position(_position.X + 1, _position.Y),
+            "W" => new Position(_position.X - 1, _position.Y),
+            _ => _position
+        };
 
         return Scan();
     }
 
     public string MoveBackward()
     {
-        switch (direction)
+        _position = direction switch
         {
-            case "N":
-                _position = new Position(_position.X, _position.Y - 1);
-                break;
-            case "S":
-                _position = new Position(_position.X, _position.Y + 1);
-                break;
-            case "E":
-                _position = new Position(_position.X - 1, _position.Y);
-                break;
-            case "W":
-                _position = new Position(_position.X + 1, _position.Y);
-                break;
-        }
+            "N" => new Position(_position.X, _position.Y - 1),
+            "S" => new Position(_position.X, _position.Y + 1),
+            "E" => new Position(_position.X - 1, _position.Y),
+            "W" => new Position(_position.X + 1, _position.Y),
+            _ => _position
+        };
 
         return Scan();
     }
