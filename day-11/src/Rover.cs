@@ -4,6 +4,8 @@ public record Result(Position Position, string Direction, string? LastScan = nul
 
 public record Position(int X, int Y)
 {
+    public static Position Origin() => new(0, 0);
+
     public Position MoveForward(string direction)
         => direction switch
         {
@@ -36,7 +38,7 @@ public sealed record Rover(string Direction, Position Position)
             commands.Any(IsKnownCommand) ? rover.Scan() : null);
     }
 
-    private static Rover Start() => new("N", new Position(0, 0));
+    private static Rover Start() => new("N", Position.Origin());
 
     private static Rover Execute(Rover rover, char command)
         => command switch
@@ -80,5 +82,5 @@ public sealed record Rover(string Direction, Position Position)
         }
     }
 
-    private Rover Teleport() => this with { Position = new Position(0, 0) };
+    private Rover Teleport() => this with { Position = Position.Origin() };
 }
