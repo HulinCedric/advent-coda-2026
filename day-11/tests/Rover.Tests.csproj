@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <Using Include="Xunit" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\src\Rover.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Content Include="..\commands" Link="commands" CopyToOutputDirectory="PreserveNewest"/>
+    </ItemGroup>
+
+</Project>
