@@ -7,9 +7,7 @@ public class RoverShould
     private void AssertResultForCommands(
         string commands,
         Result expectedResult)
-        => Assert.Equal(
-            expectedResult, _rover.Execute(commands)
-        );
+        => Assert.Equal(expectedResult, _rover.Execute(commands));
 
     [Fact]
     public void Should_start_at_origin_facing_North()
