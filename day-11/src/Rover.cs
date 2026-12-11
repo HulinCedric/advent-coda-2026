@@ -2,24 +2,49 @@ namespace Rover;
 
 public record Result(Position Position, string Direction, string? LastScan = null);
 
-public sealed record Direction
+public closed record Direction
 {
-    public static readonly Direction North = new("N");
-    public static readonly Direction East = new("E");
-    public static readonly Direction South = new("S");
-    public static readonly Direction West = new("W");
+    public abstract string Code { get; }
 
-    private static readonly Direction[] Clockwise = [North, East, South, West];
+    public abstract Direction TurnLeft();
 
-    private Direction(string code) => Code = code;
+    public abstract Direction TurnRight();
+}
 
-    public string Code { get; }
+public sealed record North : Direction
+{
+    public override string Code => "N";
 
-    public Direction TurnLeft()
-        => Clockwise[(Array.IndexOf(Clockwise, this) + Clockwise.Length - 1) % Clockwise.Length];
+    public override Direction TurnLeft() => new West();
 
-    public Direction TurnRight()
-        => Clockwise[(Array.IndexOf(Clockwise, this) + 1) % Clockwise.Length];
+    public override Direction TurnRight() => new East();
+}
+
+public sealed record East : Direction
+{
+    public override string Code => "E";
+
+    public override Direction TurnLeft() => new North();
+
+    public override Direction TurnRight() => new South();
+}
+
+public sealed record South : Direction
+{
+    public override string Code => "S";
+
+    public override Direction TurnLeft() => new East();
+
+    public override Direction TurnRight() => new West();
+}
+
+public sealed record West : Direction
+{
+    public override string Code => "W";
+
+    public override Direction TurnLeft() => new South();
+
+    public override Direction TurnRight() => new North();
 }
 
 public sealed record ScanResult
@@ -52,21 +77,19 @@ public record Position(int X, int Y)
     public Position MoveForward(Direction direction)
         => direction switch
         {
-            _ when direction == Direction.North => this with { Y = Y + 1 },
-            _ when direction == Direction.South => this with { Y = Y - 1 },
-            _ when direction == Direction.East => this with { X = X + 1 },
-            _ when direction == Direction.West => this with { X = X - 1 },
-            _ => this
+            North => this with { Y = Y + 1 },
+            South => this with { Y = Y - 1 },
+            East => this with { X = X + 1 },
+            West => this with { X = X - 1 }
         };
 
     public Position MoveBackward(Direction direction)
         => direction switch
         {
-            _ when direction == Direction.North => this with { Y = Y - 1 },
-            _ when direction == Direction.South => this with { Y = Y + 1 },
-            _ when direction == Direction.East => this with { X = X - 1 },
-            _ when direction == Direction.West => this with { X = X + 1 },
-            _ => this
+            North => this with { Y = Y - 1 },
+            South => this with { Y = Y + 1 },
+            East => this with { X = X - 1 },
+            West => this with { X = X + 1 }
         };
 }
 
@@ -81,7 +104,7 @@ public sealed record Rover(Direction Direction, Position Position)
             commands.Any(IsKnownCommand) ? rover.Scan().Code : null);
     }
 
-    private static Rover Start() => new(Direction.North, Position.Origin());
+    private static Rover Start() => new(new North(), Position.Origin());
 
     private static Rover Execute(Rover rover, char command)
         => command switch
