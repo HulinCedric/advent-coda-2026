@@ -19,60 +19,60 @@ public sealed record Rover(string Direction, Position Position)
         {
             rover = command switch
             {
-                'L' => TurnLeft(rover),
-                'R' => TurnRight(rover),
-                'M' => MoveForward(rover),
-                'B' => MoveBackward(rover),
+                'L' => rover.TurnLeft(),
+                'R' => rover.TurnRight(),
+                'M' => rover.MoveForward(),
+                'B' => rover.MoveBackward(),
                 'S' => rover,
-                'T' => Teleport(rover),
+                'T' => rover.Teleport(),
                 _ => rover
             };
         }
 
-        return new Result(rover.Position, rover.Direction, Scan(rover.Position));
+        return new Result(rover.Position, rover.Direction, rover.Scan());
     }
 
-    private static Rover TurnLeft(Rover rover)
+    private Rover TurnLeft()
     {
         string[] order = { "N", "W", "S", "E" };
-        return rover with { Direction = order[(Array.IndexOf(order, rover.Direction) + 1) % 4] };
+        return this with { Direction = order[(Array.IndexOf(order, Direction) + 1) % 4] };
     }
 
-    private static Rover TurnRight(Rover rover)
+    private Rover TurnRight()
     {
         string[] order = { "N", "E", "S", "W" };
-        return rover with { Direction = order[(Array.IndexOf(order, rover.Direction) + 1) % 4] };
+        return this with { Direction = order[(Array.IndexOf(order, Direction) + 1) % 4] };
     }
 
-    private static Rover MoveForward(Rover rover)
-        => rover with
+    private Rover MoveForward()
+        => this with
         {
-            Position = rover.Direction switch
+            Position = Direction switch
             {
-                "N" => new Position(rover.Position.X, rover.Position.Y + 1),
-                "S" => new Position(rover.Position.X, rover.Position.Y - 1),
-                "E" => new Position(rover.Position.X + 1, rover.Position.Y),
-                "W" => new Position(rover.Position.X - 1, rover.Position.Y),
-                _ => rover.Position
+                "N" => new Position(Position.X, Position.Y + 1),
+                "S" => new Position(Position.X, Position.Y - 1),
+                "E" => new Position(Position.X + 1, Position.Y),
+                "W" => new Position(Position.X - 1, Position.Y),
+                _ => Position
             }
         };
 
-    private static Rover MoveBackward(Rover rover)
-        => rover with
+    private Rover MoveBackward()
+        => this with
         {
-            Position = rover.Direction switch
+            Position = Direction switch
             {
-                "N" => new Position(rover.Position.X, rover.Position.Y - 1),
-                "S" => new Position(rover.Position.X, rover.Position.Y + 1),
-                "E" => new Position(rover.Position.X - 1, rover.Position.Y),
-                "W" => new Position(rover.Position.X + 1, rover.Position.Y),
-                _ => rover.Position
+                "N" => new Position(Position.X, Position.Y - 1),
+                "S" => new Position(Position.X, Position.Y + 1),
+                "E" => new Position(Position.X - 1, Position.Y),
+                "W" => new Position(Position.X + 1, Position.Y),
+                _ => Position
             }
         };
 
-    private static string Scan(Position position)
+    private string Scan()
     {
-        if ((position.X + position.Y) % 4 != 0)
+        if ((Position.X + Position.Y) % 4 != 0)
         {
             return "DANGER";
         }
@@ -82,5 +82,5 @@ public sealed record Rover(string Direction, Position Position)
         }
     }
 
-    private static Rover Teleport(Rover rover) => rover with { Position = new Position(0, 0) };
+    private Rover Teleport() => this with { Position = new Position(0, 0) };
 }
