@@ -24,10 +24,10 @@ public class Rover
             switch (command)
             {
                 case 'L':
-                    direction = TurnLeft();
+                    direction = TurnLeft(direction);
                     break;
                 case 'R':
-                    direction = TurnRight();
+                    direction = TurnRight(direction);
                     break;
                 case 'M':
                     _position = MoveForward(_position);
@@ -46,13 +46,13 @@ public class Rover
         return new Result(_position, direction, Scan(_position));
     }
 
-    public string TurnLeft()
+    public static string TurnLeft(string direction)
     {
         string[] order = { "N", "W", "S", "E" };
         return order[(Array.IndexOf(order, direction) + 1) % 4];
     }
 
-    public string TurnRight()
+    public static string TurnRight(string direction)
     {
         string[] order = { "N", "E", "S", "W" };
         return order[(Array.IndexOf(order, direction) + 1) % 4];
