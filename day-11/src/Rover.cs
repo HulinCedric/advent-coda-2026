@@ -2,68 +2,50 @@ namespace Rover;
 
 public record Result(Position Position, string Direction, string? LastScan = null);
 
-public closed record Direction
+public closed record Direction(string Code)
 {
-    public abstract string Code { get; }
-
     public abstract Direction TurnLeft();
 
     public abstract Direction TurnRight();
 }
 
-public sealed record North : Direction
+public sealed record North() : Direction("N")
 {
-    public override string Code => "N";
-
     public override Direction TurnLeft() => new West();
 
     public override Direction TurnRight() => new East();
 }
 
-public sealed record East : Direction
+public sealed record East() : Direction("E")
 {
-    public override string Code => "E";
-
     public override Direction TurnLeft() => new North();
 
     public override Direction TurnRight() => new South();
 }
 
-public sealed record South : Direction
+public sealed record South() : Direction("S")
 {
-    public override string Code => "S";
-
     public override Direction TurnLeft() => new East();
 
     public override Direction TurnRight() => new West();
 }
 
-public sealed record West : Direction
+public sealed record West() : Direction("W")
 {
-    public override string Code => "W";
-
     public override Direction TurnLeft() => new South();
 
     public override Direction TurnRight() => new North();
 }
 
-public closed record ScanResult
+public closed record ScanResult(string Code)
 {
-    public abstract string Code { get; }
-
     public static ScanResult At(Position position)
         => (position.X + position.Y) % 4 != 0 ? new Danger() : new Safe();
 }
 
-public sealed record Safe : ScanResult
-{
-    public override string Code => "SAFE";
-}
+public sealed record Safe() : ScanResult("SAFE");
 
-public sealed record Danger : ScanResult
-{
-    public override string Code => "DANGER";
-}
+public sealed record Danger() : ScanResult("DANGER");
 
 public static class Command
 {
