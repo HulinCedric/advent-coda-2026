@@ -47,14 +47,44 @@ public sealed record Safe() : ScanResult("SAFE");
 
 public sealed record Danger() : ScanResult("DANGER");
 
-public static class Command
+public closed record Command(char Code)
 {
-    public const char TurnLeft = 'L';
-    public const char TurnRight = 'R';
-    public const char MoveForward = 'M';
-    public const char MoveBackward = 'B';
-    public const char Scan = 'S';
-    public const char Teleport = 'T';
+    private static readonly Command[] All =
+        [new TurnLeft(), new TurnRight(), new MoveForward(), new MoveBackward(), new Scan(), new Teleport()];
+
+    public static Command? From(char code) => All.FirstOrDefault(command => command.Code == code);
+
+    public abstract Rover Execute(Rover rover);
+}
+
+public sealed record TurnLeft() : Command('L')
+{
+    public override Rover Execute(Rover rover) => rover.TurnLeft();
+}
+
+public sealed record TurnRight() : Command('R')
+{
+    public override Rover Execute(Rover rover) => rover.TurnRight();
+}
+
+public sealed record MoveForward() : Command('M')
+{
+    public override Rover Execute(Rover rover) => rover.MoveForward();
+}
+
+public sealed record MoveBackward() : Command('B')
+{
+    public override Rover Execute(Rover rover) => rover.MoveBackward();
+}
+
+public sealed record Scan() : Command('S')
+{
+    public override Rover Execute(Rover rover) => rover;
+}
+
+public sealed record Teleport() : Command('T')
+{
+    public override Rover Execute(Rover rover) => rover.Teleport();
 }
 
 public record Position(int X, int Y)
@@ -84,44 +114,25 @@ public sealed record Rover(Direction Direction, Position Position)
 {
     public static Result Execute(string commands)
     {
-        var rover = commands.Aggregate(Start(), Execute);
+        var knownCommands = commands.Select(Command.From).OfType<Command>().ToList();
+        var rover = knownCommands.Aggregate(Start(), (rover, command) => command.Execute(rover));
         return new Result(
             rover.Position,
             rover.Direction.Code,
-            commands.Any(IsKnownCommand) ? rover.Scan().Code : null);
+            knownCommands.Count != 0 ? rover.Scan().Code : null);
     }
 
     private static Rover Start() => new(new North(), Position.Origin());
 
-    private static Rover Execute(Rover rover, char command)
-        => command switch
-        {
-            Command.TurnLeft => rover.TurnLeft(),
-            Command.TurnRight => rover.TurnRight(),
-            Command.MoveForward => rover.MoveForward(),
-            Command.MoveBackward => rover.MoveBackward(),
-            Command.Scan => rover,
-            Command.Teleport => rover.Teleport(),
-            _ => rover
-        };
+    public Rover TurnLeft() => this with { Direction = Direction.TurnLeft() };
 
-    private static bool IsKnownCommand(char command)
-        => command is Command.TurnLeft
-            or Command.TurnRight
-            or Command.MoveForward
-            or Command.MoveBackward
-            or Command.Scan
-            or Command.Teleport;
+    public Rover TurnRight() => this with { Direction = Direction.TurnRight() };
 
-    private Rover TurnLeft() => this with { Direction = Direction.TurnLeft() };
+    public Rover MoveForward() => this with { Position = Position.MoveForward(Direction) };
 
-    private Rover TurnRight() => this with { Direction = Direction.TurnRight() };
-
-    private Rover MoveForward() => this with { Position = Position.MoveForward(Direction) };
-
-    private Rover MoveBackward() => this with { Position = Position.MoveBackward(Direction) };
+    public Rover MoveBackward() => this with { Position = Position.MoveBackward(Direction) };
 
     private ScanResult Scan() => ScanResult.At(Position);
 
-    private Rover Teleport() => this with { Position = Position.Origin() };
+    public Rover Teleport() => this with { Position = Position.Origin() };
 }
