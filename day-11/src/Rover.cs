@@ -10,6 +10,12 @@ public static class Compass
     public const string West = "W";
 }
 
+public static class ScanResult
+{
+    public const string Safe = "SAFE";
+    public const string Danger = "DANGER";
+}
+
 public record Position(int X, int Y)
 {
     public static Position Origin() => new(0, 0);
@@ -82,11 +88,11 @@ public sealed record Rover(string Direction, Position Position)
     {
         if ((Position.X + Position.Y) % 4 != 0)
         {
-            return "DANGER";
+            return ScanResult.Danger;
         }
         else
         {
-            return "SAFE";
+            return ScanResult.Safe;
         }
     }
 
