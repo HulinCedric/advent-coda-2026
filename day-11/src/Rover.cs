@@ -2,12 +2,24 @@ namespace Rover;
 
 public record Result(Position Position, string Direction, string? LastScan = null);
 
-public static class Compass
+public sealed record Direction
 {
-    public const string North = "N";
-    public const string East = "E";
-    public const string South = "S";
-    public const string West = "W";
+    public static readonly Direction North = new("N");
+    public static readonly Direction East = new("E");
+    public static readonly Direction South = new("S");
+    public static readonly Direction West = new("W");
+
+    private static readonly Direction[] Clockwise = [North, East, South, West];
+
+    private Direction(string code) => Code = code;
+
+    public string Code { get; }
+
+    public Direction TurnLeft()
+        => Clockwise[(Array.IndexOf(Clockwise, this) + Clockwise.Length - 1) % Clockwise.Length];
+
+    public Direction TurnRight()
+        => Clockwise[(Array.IndexOf(Clockwise, this) + 1) % Clockwise.Length];
 }
 
 public static class ScanResult
@@ -30,39 +42,39 @@ public record Position(int X, int Y)
 {
     public static Position Origin() => new(0, 0);
 
-    public Position MoveForward(string direction)
+    public Position MoveForward(Direction direction)
         => direction switch
         {
-            Compass.North => this with { Y = Y + 1 },
-            Compass.South => this with { Y = Y - 1 },
-            Compass.East => this with { X = X + 1 },
-            Compass.West => this with { X = X - 1 },
+            _ when direction == Direction.North => this with { Y = Y + 1 },
+            _ when direction == Direction.South => this with { Y = Y - 1 },
+            _ when direction == Direction.East => this with { X = X + 1 },
+            _ when direction == Direction.West => this with { X = X - 1 },
             _ => this
         };
 
-    public Position MoveBackward(string direction)
+    public Position MoveBackward(Direction direction)
         => direction switch
         {
-            Compass.North => this with { Y = Y - 1 },
-            Compass.South => this with { Y = Y + 1 },
-            Compass.East => this with { X = X - 1 },
-            Compass.West => this with { X = X + 1 },
+            _ when direction == Direction.North => this with { Y = Y - 1 },
+            _ when direction == Direction.South => this with { Y = Y + 1 },
+            _ when direction == Direction.East => this with { X = X - 1 },
+            _ when direction == Direction.West => this with { X = X + 1 },
             _ => this
         };
 }
 
-public sealed record Rover(string Direction, Position Position)
+public sealed record Rover(Direction Direction, Position Position)
 {
     public static Result Execute(string commands)
     {
         var rover = commands.Aggregate(Start(), Execute);
         return new Result(
             rover.Position,
-            rover.Direction,
+            rover.Direction.Code,
             commands.Any(IsKnownCommand) ? rover.Scan() : null);
     }
 
-    private static Rover Start() => new(Compass.North, Position.Origin());
+    private static Rover Start() => new(Direction.North, Position.Origin());
 
     private static Rover Execute(Rover rover, char command)
         => command switch
@@ -84,17 +96,9 @@ public sealed record Rover(string Direction, Position Position)
             or Command.Scan
             or Command.Teleport;
 
-    private Rover TurnLeft()
-    {
-        string[] order = { Compass.North, Compass.West, Compass.South, Compass.East };
-        return this with { Direction = order[(Array.IndexOf(order, Direction) + 1) % 4] };
-    }
+    private Rover TurnLeft() => this with { Direction = Direction.TurnLeft() };
 
-    private Rover TurnRight()
-    {
-        string[] order = { Compass.North, Compass.East, Compass.South, Compass.West };
-        return this with { Direction = order[(Array.IndexOf(order, Direction) + 1) % 4] };
-    }
+    private Rover TurnRight() => this with { Direction = Direction.TurnRight() };
 
     private Rover MoveForward() => this with { Position = Position.MoveForward(Direction) };
 
