@@ -2,8 +2,6 @@ namespace Rover.Tests;
 
 public class RoverShould
 {
-    private readonly Rover _rover = new();
-
     private static void AssertResultForCommands(
         string commands,
         Result expectedResult)
