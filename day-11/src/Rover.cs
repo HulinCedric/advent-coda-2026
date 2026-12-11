@@ -29,7 +29,7 @@ public sealed record Rover(string Direction, Position Position)
 {
     public static Result Execute(string commands)
     {
-        var rover = commands.Aggregate(Start(), Apply);
+        var rover = commands.Aggregate(Start(), Execute);
         return new Result(
             rover.Position,
             rover.Direction,
@@ -38,7 +38,7 @@ public sealed record Rover(string Direction, Position Position)
 
     private static Rover Start() => new("N", new Position(0, 0));
 
-    private static Rover Apply(Rover rover, char command)
+    private static Rover Execute(Rover rover, char command)
         => command switch
         {
             'L' => rover.TurnLeft(),
