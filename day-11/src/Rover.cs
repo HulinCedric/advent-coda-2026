@@ -25,7 +25,7 @@ public class Rover
             if (command == 'R') lastResult = TurnRight();
             if (command == 'M') lastResult = MoveForward();
             if (command == 'B') lastResult = MoveBackward();
-            if (command == 'S') lastResult = Scan();
+            if (command == 'S') lastResult = Scan(_position);
             if (command == 'T') lastResult = Teleport();
         }
 
@@ -36,14 +36,14 @@ public class Rover
     {
         string[] order = { "N", "W", "S", "E" };
         direction = order[(Array.IndexOf(order, direction) + 1) % 4];
-        return Scan();
+        return Scan(_position);
     }
 
     public string TurnRight()
     {
         string[] order = { "N", "E", "S", "W" };
         direction = order[(Array.IndexOf(order, direction) + 1) % 4];
-        return Scan();
+        return Scan(_position);
     }
 
     public string MoveForward()
@@ -57,7 +57,7 @@ public class Rover
             _ => _position
         };
 
-        return Scan();
+        return Scan(_position);
     }
 
     public string MoveBackward()
@@ -71,12 +71,12 @@ public class Rover
             _ => _position
         };
 
-        return Scan();
+        return Scan(_position);
     }
 
-    public string Scan()
+    public static string Scan(Position position)
     {
-        if ((_position.X + _position.Y) % 4 != 0)
+        if ((position.X + position.Y) % 4 != 0)
         {
             return "DANGER";
         }
@@ -89,7 +89,7 @@ public class Rover
     public string Teleport()
     {
         _position = new Position(0, 0);
-        return Scan();
+        return Scan(_position);
     }
 
     public Position GetPosition() => _position;
