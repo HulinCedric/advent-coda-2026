@@ -7,20 +7,20 @@ public record Position(int X, int Y)
     public Position MoveForward(string direction)
         => direction switch
         {
-            "N" => new Position(X, Y + 1),
-            "S" => new Position(X, Y - 1),
-            "E" => new Position(X + 1, Y),
-            "W" => new Position(X - 1, Y),
+            "N" => this with { Y = Y + 1 },
+            "S" => this with { Y = Y - 1 },
+            "E" => this with { X = X + 1 },
+            "W" => this with { X = X - 1 },
             _ => this
         };
 
     public Position MoveBackward(string direction)
         => direction switch
         {
-            "N" => new Position(X, Y - 1),
-            "S" => new Position(X, Y + 1),
-            "E" => new Position(X - 1, Y),
-            "W" => new Position(X + 1, Y),
+            "N" => this with { Y = Y - 1 },
+            "S" => this with { Y = Y + 1 },
+            "E" => this with { X = X - 1 },
+            "W" => this with { X = X + 1 },
             _ => this
         };
 }
