@@ -16,6 +16,16 @@ public static class ScanResult
     public const string Danger = "DANGER";
 }
 
+public static class Command
+{
+    public const char TurnLeft = 'L';
+    public const char TurnRight = 'R';
+    public const char MoveForward = 'M';
+    public const char MoveBackward = 'B';
+    public const char Scan = 'S';
+    public const char Teleport = 'T';
+}
+
 public record Position(int X, int Y)
 {
     public static Position Origin() => new(0, 0);
@@ -57,16 +67,22 @@ public sealed record Rover(string Direction, Position Position)
     private static Rover Execute(Rover rover, char command)
         => command switch
         {
-            'L' => rover.TurnLeft(),
-            'R' => rover.TurnRight(),
-            'M' => rover.MoveForward(),
-            'B' => rover.MoveBackward(),
-            'S' => rover,
-            'T' => rover.Teleport(),
+            Command.TurnLeft => rover.TurnLeft(),
+            Command.TurnRight => rover.TurnRight(),
+            Command.MoveForward => rover.MoveForward(),
+            Command.MoveBackward => rover.MoveBackward(),
+            Command.Scan => rover,
+            Command.Teleport => rover.Teleport(),
             _ => rover
         };
 
-    private static bool IsKnownCommand(char command) => "LRMBST".Contains(command);
+    private static bool IsKnownCommand(char command)
+        => command is Command.TurnLeft
+            or Command.TurnRight
+            or Command.MoveForward
+            or Command.MoveBackward
+            or Command.Scan
+            or Command.Teleport;
 
     private Rover TurnLeft()
     {
