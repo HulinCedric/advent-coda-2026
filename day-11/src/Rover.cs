@@ -2,6 +2,14 @@ namespace Rover;
 
 public record Result(Position Position, string Direction, string? LastScan = null);
 
+public static class Compass
+{
+    public const string North = "N";
+    public const string East = "E";
+    public const string South = "S";
+    public const string West = "W";
+}
+
 public record Position(int X, int Y)
 {
     public static Position Origin() => new(0, 0);
@@ -9,20 +17,20 @@ public record Position(int X, int Y)
     public Position MoveForward(string direction)
         => direction switch
         {
-            "N" => this with { Y = Y + 1 },
-            "S" => this with { Y = Y - 1 },
-            "E" => this with { X = X + 1 },
-            "W" => this with { X = X - 1 },
+            Compass.North => this with { Y = Y + 1 },
+            Compass.South => this with { Y = Y - 1 },
+            Compass.East => this with { X = X + 1 },
+            Compass.West => this with { X = X - 1 },
             _ => this
         };
 
     public Position MoveBackward(string direction)
         => direction switch
         {
-            "N" => this with { Y = Y - 1 },
-            "S" => this with { Y = Y + 1 },
-            "E" => this with { X = X - 1 },
-            "W" => this with { X = X + 1 },
+            Compass.North => this with { Y = Y - 1 },
+            Compass.South => this with { Y = Y + 1 },
+            Compass.East => this with { X = X - 1 },
+            Compass.West => this with { X = X + 1 },
             _ => this
         };
 }
@@ -38,7 +46,7 @@ public sealed record Rover(string Direction, Position Position)
             commands.Any(IsKnownCommand) ? rover.Scan() : null);
     }
 
-    private static Rover Start() => new("N", Position.Origin());
+    private static Rover Start() => new(Compass.North, Position.Origin());
 
     private static Rover Execute(Rover rover, char command)
         => command switch
@@ -56,13 +64,13 @@ public sealed record Rover(string Direction, Position Position)
 
     private Rover TurnLeft()
     {
-        string[] order = { "N", "W", "S", "E" };
+        string[] order = { Compass.North, Compass.West, Compass.South, Compass.East };
         return this with { Direction = order[(Array.IndexOf(order, Direction) + 1) % 4] };
     }
 
     private Rover TurnRight()
     {
-        string[] order = { "N", "E", "S", "W" };
+        string[] order = { Compass.North, Compass.East, Compass.South, Compass.West };
         return this with { Direction = order[(Array.IndexOf(order, Direction) + 1) % 4] };
     }
 
