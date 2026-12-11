@@ -13,67 +13,61 @@ public sealed record Rover(string Direction, Position Position)
     public static Result Execute(string commands)
     {
         var rover = new Rover();
-        var position = rover.Position;
-        var direction = rover.Direction;
-        if (string.IsNullOrEmpty(commands)) return new Result(position, direction);
+        if (string.IsNullOrEmpty(commands)) return new Result(rover.Position, rover.Direction);
 
         foreach (char command in commands)
         {
-            switch (command)
+            rover = command switch
             {
-                case 'L':
-                    direction = TurnLeft(direction);
-                    break;
-                case 'R':
-                    direction = TurnRight(direction);
-                    break;
-                case 'M':
-                    position = MoveForward(position, direction);
-                    break;
-                case 'B':
-                    position = MoveBackward(position, direction);
-                    break;
-                case 'S':
-                    break;
-                case 'T':
-                    position = Teleport();
-                    break;
-            }
+                'L' => TurnLeft(rover),
+                'R' => TurnRight(rover),
+                'M' => MoveForward(rover),
+                'B' => MoveBackward(rover),
+                'S' => rover,
+                'T' => Teleport(rover),
+                _ => rover
+            };
         }
 
-        return new Result(position, direction, Scan(position));
+        return new Result(rover.Position, rover.Direction, Scan(rover.Position));
     }
 
-    private static string TurnLeft(string direction)
+    private static Rover TurnLeft(Rover rover)
     {
         string[] order = { "N", "W", "S", "E" };
-        return order[(Array.IndexOf(order, direction) + 1) % 4];
+        return rover with { Direction = order[(Array.IndexOf(order, rover.Direction) + 1) % 4] };
     }
 
-    public static string TurnRight(string direction)
+    private static Rover TurnRight(Rover rover)
     {
         string[] order = { "N", "E", "S", "W" };
-        return order[(Array.IndexOf(order, direction) + 1) % 4];
+        return rover with { Direction = order[(Array.IndexOf(order, rover.Direction) + 1) % 4] };
     }
 
-    private static Position MoveForward(Position position, string direction)
-        => direction switch
+    private static Rover MoveForward(Rover rover)
+        => rover with
         {
-            "N" => new Position(position.X, position.Y + 1),
-            "S" => new Position(position.X, position.Y - 1),
-            "E" => new Position(position.X + 1, position.Y),
-            "W" => new Position(position.X - 1, position.Y),
-            _ => position
+            Position = rover.Direction switch
+            {
+                "N" => new Position(rover.Position.X, rover.Position.Y + 1),
+                "S" => new Position(rover.Position.X, rover.Position.Y - 1),
+                "E" => new Position(rover.Position.X + 1, rover.Position.Y),
+                "W" => new Position(rover.Position.X - 1, rover.Position.Y),
+                _ => rover.Position
+            }
         };
 
-    private static Position MoveBackward(Position position, string direction)
-        => direction switch
+    private static Rover MoveBackward(Rover rover)
+        => rover with
         {
-            "N" => new Position(position.X, position.Y - 1),
-            "S" => new Position(position.X, position.Y + 1),
-            "E" => new Position(position.X - 1, position.Y),
-            "W" => new Position(position.X + 1, position.Y),
-            _ => position
+            Position = rover.Direction switch
+            {
+                "N" => new Position(rover.Position.X, rover.Position.Y - 1),
+                "S" => new Position(rover.Position.X, rover.Position.Y + 1),
+                "E" => new Position(rover.Position.X - 1, rover.Position.Y),
+                "W" => new Position(rover.Position.X + 1, rover.Position.Y),
+                _ => rover.Position
+            }
         };
 
     private static string Scan(Position position)
@@ -88,5 +82,5 @@ public sealed record Rover(string Direction, Position Position)
         }
     }
 
-    private static Position Teleport() => new(0, 0);
+    private static Rover Teleport(Rover rover) => rover with { Position = new Position(0, 0) };
 }
