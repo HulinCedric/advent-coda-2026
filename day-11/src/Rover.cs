@@ -6,28 +6,28 @@ public record Position(int X, int Y);
 
 public class Rover
 {
+    private string _direction;
     private Position _position;
-    private string direction;
 
     public Rover()
     {
-        direction = "N";
+        _direction = "N";
         _position = new Position(0, 0);
     }
 
     public Result Execute(string commands)
     {
-        if (string.IsNullOrEmpty(commands)) return new Result(_position, direction);
+        if (string.IsNullOrEmpty(commands)) return new Result(_position, _direction);
 
         foreach (char command in commands)
         {
             switch (command)
             {
                 case 'L':
-                    direction = TurnLeft(direction);
+                    _direction = TurnLeft(_direction);
                     break;
                 case 'R':
-                    direction = TurnRight(direction);
+                    _direction = TurnRight(_direction);
                     break;
                 case 'M':
                     _position = MoveForward(_position);
@@ -43,7 +43,7 @@ public class Rover
             }
         }
 
-        return new Result(_position, direction, Scan(_position));
+        return new Result(_position, _direction, Scan(_position));
     }
 
     public static string TurnLeft(string direction)
@@ -59,7 +59,7 @@ public class Rover
     }
 
     public Position MoveForward(Position position)
-        => direction switch
+        => _direction switch
         {
             "N" => new Position(position.X, position.Y + 1),
             "S" => new Position(position.X, position.Y - 1),
@@ -69,7 +69,7 @@ public class Rover
         };
 
     public Position MoveBackward(Position position)
-        => direction switch
+        => _direction switch
         {
             "N" => new Position(position.X, position.Y - 1),
             "S" => new Position(position.X, position.Y + 1),
