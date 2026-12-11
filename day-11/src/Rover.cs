@@ -49,7 +49,7 @@ public class Rover
             }
         }
 
-        return new Result(GetPosition(), direction, lastResult);
+        return new Result(_position, direction, lastResult);
     }
 
     public void TurnLeft()
@@ -97,6 +97,4 @@ public class Rover
     }
 
     public static Position Teleport() => new(0, 0);
-
-    public Position GetPosition() => _position;
 }
