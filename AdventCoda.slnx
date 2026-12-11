@@ -63,4 +63,10 @@
     <Project Path="day-10/src/Day10.csproj" />
     <Project Path="day-10/tests/Day10.Tests.csproj" />
   </Folder>
+  <Folder Name="/Chapitre 11 - Wall-U/">
+    <File Path="day-11/README.md" />
+    <File Path="day-11/commands" />
+    <Project Path="day-11/src/Rover.csproj" />
+    <Project Path="day-11/tests/Rover.Tests.csproj" />
+  </Folder>
 </Solution>
