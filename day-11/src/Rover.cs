@@ -9,16 +9,20 @@ public record Rover
     private string _direction;
     private Position _position;
 
-    public Rover()
+    public Rover() : this("N", new Position(0, 0))
     {
-        _direction = "N";
-        _position = new Position(0, 0);
     }
 
-    public Result Execute(string commands)
+    public Rover(string direction, Position position)
     {
-        var position = _position;
-        var direction = _direction;
+        _direction = direction;
+        _position = position;
+    }
+
+    public static Result Execute(string commands)
+    {
+        var position = new Position(0, 0);
+        var direction = "N";
         if (string.IsNullOrEmpty(commands)) return new Result(position, direction);
 
         foreach (char command in commands)

@@ -4,10 +4,10 @@ public class RoverShould
 {
     private readonly Rover _rover = new();
 
-    private void AssertResultForCommands(
+    private static void AssertResultForCommands(
         string commands,
         Result expectedResult)
-        => Assert.Equal(expectedResult, _rover.Execute(commands));
+        => Assert.Equal(expectedResult, Rover.Execute(commands));
 
     [Fact]
     public void Should_start_at_origin_facing_North()
