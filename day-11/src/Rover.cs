@@ -8,15 +8,11 @@ public class Rover
 {
     private Position _position;
     private string direction;
-    private int x;
-    private int y;
 
     public Rover()
     {
         direction = "N";
-        y = 0;
-        x = 0;
-        _position = new Position(x, y);
+        _position = new Position(0, 0);
     }
 
     public Result Execute(string commands)
@@ -52,25 +48,49 @@ public class Rover
 
     public string MoveForward()
     {
-        if (direction == "N") y++;
-        if (direction == "S") y--;
-        if (direction == "E") x++;
-        if (direction == "W") x--;
+        switch (direction)
+        {
+            case "N":
+                _position = new Position(_position.X, _position.Y + 1);
+                break;
+            case "S":
+                _position = new Position(_position.X, _position.Y - 1);
+                break;
+            case "E":
+                _position = new Position(_position.X + 1, _position.Y);
+                break;
+            case "W":
+                _position = new Position(_position.X - 1, _position.Y);
+                break;
+        }
+
         return Scan();
     }
 
     public string MoveBackward()
     {
-        if (direction == "N") y--;
-        if (direction == "S") y++;
-        if (direction == "E") x--;
-        if (direction == "W") x++;
+        switch (direction)
+        {
+            case "N":
+                _position = new Position(_position.X, _position.Y - 1);
+                break;
+            case "S":
+                _position = new Position(_position.X, _position.Y + 1);
+                break;
+            case "E":
+                _position = new Position(_position.X - 1, _position.Y);
+                break;
+            case "W":
+                _position = new Position(_position.X + 1, _position.Y);
+                break;
+        }
+
         return Scan();
     }
 
     public string Scan()
     {
-        if ((x + y) % 4 != 0)
+        if ((_position.X + _position.Y) % 4 != 0)
         {
             return "DANGER";
         }
@@ -82,13 +102,9 @@ public class Rover
 
     public string Teleport()
     {
-        x = 0;
-        y = 0;
+        _position = new Position(0, 0);
         return Scan();
     }
 
-    public Position GetPosition()
-    {
-        return new Position(X: x, Y: y);
-    }
+    public Position GetPosition() => _position;
 }
