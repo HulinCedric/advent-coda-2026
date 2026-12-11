@@ -21,12 +21,32 @@ public class Rover
 
         foreach (char command in commands)
         {
-            if (command == 'L') lastResult = TurnLeft();
-            if (command == 'R') lastResult = TurnRight();
-            if (command == 'M') lastResult = MoveForward();
-            if (command == 'B') lastResult = MoveBackward();
-            if (command == 'S') lastResult = Scan(_position);
-            if (command == 'T') lastResult = Teleport();
+            switch (command)
+            {
+                case 'L':
+                    TurnLeft();
+                    lastResult = Scan(_position);
+                    break;
+                case 'R':
+                    TurnRight();
+                    lastResult = Scan(_position);
+                    break;
+                case 'M':
+                    MoveForward();
+                    lastResult = Scan(_position);
+                    break;
+                case 'B':
+                    MoveBackward();
+                    lastResult = Scan(_position);
+                    break;
+                case 'S':
+                    lastResult = Scan(_position);
+                    break;
+                case 'T':
+                    Teleport();
+                    lastResult = Scan(_position);
+                    break;
+            }
         }
 
         return new Result(GetPosition(), direction, lastResult);
