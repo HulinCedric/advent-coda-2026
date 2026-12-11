@@ -4,26 +4,17 @@ public record Result(Position Position, string Direction, string? LastScan = nul
 
 public record Position(int X, int Y);
 
-public sealed record Rover
+public sealed record Rover(string Direction, Position Position)
 {
-    private string _direction;
-    private Position _position;
-
     public Rover() : this("N", new Position(0, 0))
     {
-    }
-
-    public Rover(string direction, Position position)
-    {
-        _direction = direction;
-        _position = position;
     }
 
     public static Result Execute(string commands)
     {
         var rover = new Rover();
-        var position = rover._position;
-        var direction = rover._direction;
+        var position = rover.Position;
+        var direction = rover.Direction;
         if (string.IsNullOrEmpty(commands)) return new Result(position, direction);
 
         foreach (char command in commands)
