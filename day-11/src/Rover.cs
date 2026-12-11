@@ -22,10 +22,17 @@ public sealed record Direction
         => Clockwise[(Array.IndexOf(Clockwise, this) + 1) % Clockwise.Length];
 }
 
-public static class ScanResult
+public sealed record ScanResult
 {
-    public const string Safe = "SAFE";
-    public const string Danger = "DANGER";
+    public static readonly ScanResult Safe = new("SAFE");
+    public static readonly ScanResult Danger = new("DANGER");
+
+    private ScanResult(string code) => Code = code;
+
+    public string Code { get; }
+
+    public static ScanResult At(Position position)
+        => (position.X + position.Y) % 4 != 0 ? Danger : Safe;
 }
 
 public static class Command
@@ -71,7 +78,7 @@ public sealed record Rover(Direction Direction, Position Position)
         return new Result(
             rover.Position,
             rover.Direction.Code,
-            commands.Any(IsKnownCommand) ? rover.Scan() : null);
+            commands.Any(IsKnownCommand) ? rover.Scan().Code : null);
     }
 
     private static Rover Start() => new(Direction.North, Position.Origin());
@@ -104,17 +111,7 @@ public sealed record Rover(Direction Direction, Position Position)
 
     private Rover MoveBackward() => this with { Position = Position.MoveBackward(Direction) };
 
-    private string Scan()
-    {
-        if ((Position.X + Position.Y) % 4 != 0)
-        {
-            return ScanResult.Danger;
-        }
-        else
-        {
-            return ScanResult.Safe;
-        }
-    }
+    private ScanResult Scan() => ScanResult.At(Position);
 
     private Rover Teleport() => this with { Position = Position.Origin() };
 }
