@@ -39,8 +39,10 @@ public sealed record West() : Direction("W")
 
 public closed record ScanResult(string Code)
 {
+    private const int SafeDiagonalStep = 4;
+
     public static ScanResult At(Position position)
-        => (position.X + position.Y) % 4 != 0 ? new Danger() : new Safe();
+        => (position.X + position.Y) % SafeDiagonalStep != 0 ? new Danger() : new Safe();
 }
 
 public sealed record Safe() : ScanResult("SAFE");
