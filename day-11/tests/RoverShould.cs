@@ -40,4 +40,8 @@ public class RoverShould
     [Fact]
     public void Scanning_should_not_change_the_position()
         => AssertResultForCommands("MMS", new Result(new Position(0, 2), "N", "DANGER"));
+
+    [Fact]
+    public void Reading_the_position_should_not_move_the_rover()
+        => AssertResultForCommands("MMRMM", new Result(new Position(2, 2), "E", "SAFE"));
 }
