@@ -1,0 +1,54 @@
+name: Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - day-12/404.html
+      - day-12/lost-rover.js
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+
+    # GitHub Pages serves 404.html at any missing path, so the rover's script needs an absolute path
+    - name: Prepare the rover 404 page
+      run: |
+        mkdir site
+        cp day-12/lost-rover.js site/lost-rover.js
+        sed "s|src=\"lost-rover.js\"|src=\"/$REPOSITORY/lost-rover.js\"|" day-12/404.html > site/404.html
+        grep -q "src=\"/$REPOSITORY/lost-rover.js\"" site/404.html
+      env:
+        REPOSITORY: ${{ github.event.repository.name }}
+
+    - name: Configure Pages
+      uses: actions/configure-pages@v6
+
+    - name: Upload the site
+      uses: actions/upload-pages-artifact@v5
+      with:
+        path: site
+
+    - name: Deploy to GitHub Pages
+      id: deployment
+      uses: actions/deploy-pages@v5
