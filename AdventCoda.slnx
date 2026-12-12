@@ -69,4 +69,9 @@
     <Project Path="day-11/src/Rover.csproj" />
     <Project Path="day-11/tests/Rover.Tests.csproj" />
   </Folder>
+  <Folder Name="/Chapitre 12 - 404 Mind Flayer not found/">
+    <File Path="day-12/README.md" />
+    <File Path="day-12/404.html" />
+    <File Path="day-12/lost-rover.js" />
+  </Folder>
 </Solution>
