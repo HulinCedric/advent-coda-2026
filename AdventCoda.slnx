@@ -71,5 +71,6 @@
   </Folder>
   <Folder Name="/Chapitre 12 - 404 Mind Flayer not found/">
     <File Path="day-12/README.md" />
+    <File Path="day-12/404.html" />
   </Folder>
 </Solution>
