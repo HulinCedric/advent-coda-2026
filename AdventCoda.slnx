@@ -72,5 +72,6 @@
   <Folder Name="/Chapitre 12 - 404 Mind Flayer not found/">
     <File Path="day-12/README.md" />
     <File Path="day-12/404.html" />
+    <File Path="day-12/lost-rover.js" />
   </Folder>
 </Solution>
