@@ -409,7 +409,8 @@
       }
     }`;
 
-  const TEMPLATE = `
+  const TEMPLATE = document.createElement("template");
+  TEMPLATE.innerHTML = `
     <style>${STYLE}</style>
     <div class="card">
       <div class="stage" tabindex="0" role="application" aria-label="Un petit rover jouet. Flèches gauche et droite pour rouler, Espace pour sauter.">
@@ -562,7 +563,7 @@
 
     constructor() {
       super();
-      this.#root.innerHTML = TEMPLATE;
+      this.#root.append(TEMPLATE.content.cloneNode(true));
       const find = selector => this.#root.querySelector(selector);
       this.#parts = {
         card: find(".card"),
