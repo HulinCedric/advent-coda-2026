@@ -76,6 +76,8 @@
   </Folder>
   <Folder Name="/Chapitre 13 - The Upside Rover/">
     <File Path="day-13/README.md" />
+    <File Path="day-13/Dockerfile" />
+    <File Path="day-13/.dockerignore" />
     <File Path="day-13/package.json" />
     <File Path="day-13/tsconfig.json" />
     <File Path="day-13/jest.config.cjs" />
