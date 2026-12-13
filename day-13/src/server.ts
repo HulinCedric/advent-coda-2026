@@ -41,3 +41,10 @@ app.use((_error: unknown, _request: Request, response: Response, _next: NextFunc
     sendPage404(response));
 
 export const server = app.listen(PORT, () => console.log(`Rover listening on port ${PORT}`));
+
+// In a container node runs as PID 1 and ignores stop signals by default:
+// close the server so docker stop returns at once instead of after its timeout
+const shutdown = () => server.close(() => process.exit(0));
+
+process.on("SIGTERM", shutdown);
+process.on("SIGINT", shutdown);
