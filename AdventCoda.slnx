@@ -74,4 +74,17 @@
     <File Path="day-12/404.html" />
     <File Path="day-12/lost-rover.js" />
   </Folder>
+  <Folder Name="/Chapitre 13 - The Upside Rover/">
+    <File Path="day-13/README.md" />
+    <File Path="day-13/package.json" />
+    <File Path="day-13/tsconfig.json" />
+    <File Path="day-13/jest.config.cjs" />
+    <File Path="day-13/rover.http" />
+    <File Path="day-13/src/server.ts" />
+    <File Path="day-13/src/rover.ts" />
+    <File Path="day-13/src/public/404.html" />
+    <File Path="day-13/tests/rover.spec.ts" />
+    <File Path="day-13/tests/rover.truth.spec.ts" />
+    <File Path="day-13/tests/server.spec.ts" />
+  </Folder>
 </Solution>
