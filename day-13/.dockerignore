@@ -1,0 +1,8 @@
+# Send only what the image needs to the build
+*
+!package.json
+!package-lock.json
+!tsconfig.json
+!jest.config.cjs
+!src
+!tests

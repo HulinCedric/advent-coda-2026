@@ -21,3 +21,4 @@ Les énoncés et le code de départ proviennent de [codadvent.fr](https://codadv
 | 10       | [La traque](day-10/README.md) | Analyser les journaux de surveillance des portails avec de simples commandes Unix. | Shell |
 | 11       | [Wall-U](day-11/README.md) | Rendre le comportement du rover prévisible et reproductible. | C# |
 | 12       | [404 : Mind Flayer not found](day-12/README.md) | Créer la page 404 du rover, un leurre ludique autour d’un Web Component encapsulé. | HTML |
+| 13       | [The Upside Rover](day-13/README.md) | Embarquer le système du rover et sa page 404 dans l’image Docker la plus légère possible. | Docker |

@@ -74,4 +74,36 @@
     <File Path="day-12/404.html" />
     <File Path="day-12/lost-rover.js" />
   </Folder>
+  <Folder Name="/Chapitre 13 - The Upside Rover/">
+    <File Path="day-13/README.md" />
+    <File Path="day-13/Dockerfile" />
+    <File Path="day-13/.dockerignore" />
+    <File Path="day-13/jest.config.cjs" />
+    <File Path="day-13/package-lock.json" />
+    <File Path="day-13/package.json" />
+    <File Path="day-13/rover.http" />
+    <File Path="day-13/tsconfig.json" />
+  </Folder>
+  <Folder Name="/Chapitre 13 - The Upside Rover/src/">
+    <File Path="day-13/src/rover.ts" />
+    <File Path="day-13/src/server.ts" />
+  </Folder>
+  <Folder Name="/Chapitre 13 - The Upside Rover/src/public/">
+    <File Path="day-13/src/public/404.html" />
+    <File Path="day-13/src/public/lights-wall-404.css" />
+    <File Path="day-13/src/public/lights-wall-404.js" />
+    <File Path="day-13/src/public/styles.css" />
+  </Folder>
+  <Folder Name="/Chapitre 13 - The Upside Rover/src/public/fonts/">
+    <File Path="day-13/src/public/fonts/anton.woff2" />
+    <File Path="day-13/src/public/fonts/fonts.css" />
+    <File Path="day-13/src/public/fonts/montserrat.woff2" />
+    <File Path="day-13/src/public/fonts/permanent-marker.woff2" />
+  </Folder>
+  <Folder Name="/Chapitre 13 - The Upside Rover/tests/">
+    <File Path="day-13/tests/commands" />
+    <File Path="day-13/tests/rover.spec.ts" />
+    <File Path="day-13/tests/rover.truth.spec.ts" />
+    <File Path="day-13/tests/server.spec.ts" />
+  </Folder>
 </Solution>
