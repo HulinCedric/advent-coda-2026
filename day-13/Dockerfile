@@ -1,19 +1,23 @@
-# syntax=docker/dockerfile:1
-
-# Build: compile the TypeScript, then keep only the production dependencies (express)
-FROM node:24-trixie-slim AS build
+# Stage 1 : Build
+FROM node:24 AS build
 WORKDIR /app
+
 COPY package.json package-lock.json ./
-RUN npm ci --no-audit --no-fund
-COPY tsconfig.json ./
-COPY src ./src
-RUN npm run build && npm prune --omit=dev
+RUN npm ci
 
-# Runtime: Google's distroless Node 24, only node and its libraries, no shell, no npm, non-root user
+COPY . .
+
+# Vérification des types puis bundle esbuild :
+# un seul dist/server.js qui embarque express → plus besoin de node_modules
+RUN npm run bundle
+
+# Stage 2 : Runtime distroless (Node 24, sans shell, sans npm, utilisateur non root)
 FROM gcr.io/distroless/nodejs24-debian13:nonroot
+
 WORKDIR /app
-COPY --from=build /app/node_modules ./node_modules
-COPY --from=build /app/dist ./dist
+
+COPY --from=build /app/dist /app/dist
+
 ENV NODE_ENV=production
 EXPOSE 3000
 CMD ["dist/server.js"]
