@@ -2,3 +2,6 @@
 # The starter is kept as provided: culture-sensitive StartsWith and Contains(string) on a single character
 dotnet_diagnostic.CA1310.severity = none
 dotnet_diagnostic.CA1847.severity = none
+# Sprouted replacement classes are suffixed with _New until they replace the original
+dotnet_diagnostic.CA1707.severity = none
+dotnet_diagnostic.CA1711.severity = none
