@@ -14,7 +14,7 @@ namespace Authentication
                 if (input == null || string.IsNullOrWhiteSpace(input))
                     return false;
 
-                if (!input.StartsWith("ELF-"))
+                if (!input.StartsWith("ELF-", StringComparison.Ordinal))
                     return false;
 
                 string[] parts = input.Split('-');
