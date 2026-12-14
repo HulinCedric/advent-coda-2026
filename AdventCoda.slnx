@@ -111,5 +111,6 @@
     <File Path="day-14/codes" />
     <Project Path="day-14/src/Authentication.csproj" />
     <Project Path="day-14/tests/Authentication.Tests.csproj" />
+    <Project Path="day-14/benchmarks/Authentication.Benchmarks.csproj" />
   </Folder>
 </Solution>
