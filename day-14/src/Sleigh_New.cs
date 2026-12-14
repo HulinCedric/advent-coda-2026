@@ -6,7 +6,8 @@ public static partial class Sleigh_New
 {
     public static bool IsValidCode(string input)
     {
-        if (input is null)
+        // Like the original, the culture-sensitive comparison ignores invisible characters in the prefix
+        if (input is null || !input.StartsWith("ELF-", StringComparison.CurrentCulture))
             return false;
 
         var match = Code().Match(input);
@@ -21,6 +22,6 @@ public static partial class Sleigh_New
         return match.Groups["control"].Value[0] == expectedControlLetter;
     }
 
-    [GeneratedRegex(@"^ELF-(?:\p{Lu}{2}(?<digits>\d{2})-){2}\p{Lu}{2}(?<digits>\d{2})(?<control>[XZ])\z")]
+    [GeneratedRegex(@"^[^-]*-(?:\p{Lu}{2}(?<digits>\d{2})-){2}\p{Lu}{2}(?<digits>\d{2})(?<control>[XZ])\z")]
     private static partial Regex Code();
 }
