@@ -1,6 +1,6 @@
 namespace Authentication;
 
-public static class Sleigh_Newer
+public static class Sleigh_ReadOnlySpan
 {
     private const string Prefix = "ELF-";
     private const int CodeLength = 19;
@@ -17,14 +17,14 @@ public static class Sleigh_Newer
 
         var code = input.AsSpan();
         return HasLayout(code)
-            && HasValidBlocks(code)
-            && code[^1] == ControlLetterFor(DigitSum(code));
+               && HasValidBlocks(code)
+               && code[^1] == ControlLetterFor(DigitSum(code));
     }
 
-    private static bool HasLayout(ReadOnlySpan<char> code) =>
-        code.Length == CodeLength
-        && code.StartsWith(Prefix, StringComparison.Ordinal)
-        && HasSeparators(code);
+    private static bool HasLayout(ReadOnlySpan<char> code)
+        => code.Length == CodeLength
+           && code.StartsWith(Prefix, StringComparison.Ordinal)
+           && HasSeparators(code);
 
     private static bool HasSeparators(ReadOnlySpan<char> code)
     {
@@ -48,11 +48,11 @@ public static class Sleigh_Newer
         return true;
     }
 
-    private static bool IsBlock(ReadOnlySpan<char> block) =>
-        char.IsAsciiLetterUpper(block[0])
-        && char.IsAsciiLetterUpper(block[1])
-        && char.IsAsciiDigit(block[2])
-        && char.IsAsciiDigit(block[3]);
+    private static bool IsBlock(ReadOnlySpan<char> block)
+        => char.IsAsciiLetterUpper(block[0])
+           && char.IsAsciiLetterUpper(block[1])
+           && char.IsAsciiDigit(block[2])
+           && char.IsAsciiDigit(block[3]);
 
     private static int DigitSum(ReadOnlySpan<char> code)
     {
@@ -63,6 +63,5 @@ public static class Sleigh_Newer
         return sum;
     }
 
-    private static char ControlLetterFor(int digitSum) =>
-        digitSum % 2 == 0 ? 'X' : 'Z';
+    private static char ControlLetterFor(int digitSum) => digitSum % 2 == 0 ? 'X' : 'Z';
 }

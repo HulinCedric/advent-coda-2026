@@ -13,8 +13,7 @@ namespace Authentication.Benchmarks
         private string[] codes = [];
 
         [GlobalSetup]
-        public void LoadCodes() =>
-            codes = File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, "codes"));
+        public void LoadCodes() => codes = File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, "codes"));
 
         [Benchmark(Baseline = true)]
         public int Current()
@@ -35,7 +34,7 @@ namespace Authentication.Benchmarks
             var valid = 0;
             foreach (var code in codes)
             {
-                if (Sleigh_New.IsValidCode(code))
+                if (Sleigh_Regex.IsValidCode(code))
                     valid++;
             }
 
@@ -48,7 +47,7 @@ namespace Authentication.Benchmarks
             var valid = 0;
             foreach (var code in codes)
             {
-                if (Sleigh_Newer.IsValidCode(code))
+                if (Sleigh_ReadOnlySpan.IsValidCode(code))
                     valid++;
             }
 

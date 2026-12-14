@@ -2,7 +2,7 @@ using System.Text.RegularExpressions;
 
 namespace Authentication;
 
-public static partial class Sleigh_New
+public static partial class Sleigh_Regex
 {
     public static bool IsValidCode(string input)
     {
@@ -13,7 +13,8 @@ public static partial class Sleigh_New
         if (!match.Success)
             return false;
 
-        var digitSum = match.Groups["digits"].Captures
+        var digitSum = match.Groups["digits"]
+            .Captures
             .SelectMany(block => block.Value)
             .Sum(digit => digit - '0');
         var expectedControlLetter = digitSum % 2 == 0 ? 'X' : 'Z';
