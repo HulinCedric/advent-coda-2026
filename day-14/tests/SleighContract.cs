@@ -22,6 +22,11 @@ public abstract class SleighContract
     [InlineData("ELF-ΑΒ12-CD34-EF56Z", "Greek capitals count as uppercase letters, and 1+2+3+4+5+6 = 21 is odd")]
     [InlineData("ELF-AB١٢-CD34-EF56Z", "Arabic-Indic digits count as 1585 and 1586, and 1585+1586+3+4+5+6 = 3189 is odd")]
     [InlineData("ELF-AB１２-CD34-EF56Z", "full-width digits count as 65249 and 65250, and 65249+65250+3+4+5+6 = 130517 is odd")]
+    // Current behavior kept: the ELF- prefix is compared with the current culture,
+    // which ignores invisible characters such as control characters and zero-width spaces
+    [InlineData("\u00ADELF-AB12-CD34-EF56Z", "a soft hyphen before ELF- is ignored")]
+    [InlineData("E\u200BLF-AB12-CD34-EF56Z", "a zero-width space inside ELF- is ignored")]
+    [InlineData("ELF\u0000-AB12-CD34-EF56Z", "a null character inside ELF- is ignored")]
     public void Accept_a_code_that_follows_every_rule(string code, string reason) =>
         IsValidCode(code).Should().BeTrue(reason);
 
