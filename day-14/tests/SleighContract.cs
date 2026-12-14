@@ -2,8 +2,11 @@ using FluentAssertions;
 
 namespace Authentication.Tests;
 
-public class SleighShould
+/// <summary>Rules every implementation of the sleigh code validation must follow.</summary>
+public abstract class SleighContract
 {
+    protected abstract bool IsValidCode(string code);
+
     [Theory]
     // Statement examples
     [InlineData("ELF-AB12-CD34-EF56Z", "its digits 1+2+3+4+5+6 = 21 are odd, so the control letter is Z")]
@@ -14,7 +17,7 @@ public class SleighShould
     [InlineData("ELF-AA01-AA00-AA00Z", "a digit sum of 1 is odd, so the control letter is Z")]
     [InlineData("ELF-ZZ99-ZZ99-ZZ99X", "the largest digit sum, 54, is even, so the control letter is X")]
     public void Accept_a_code_that_follows_every_rule(string code, string reason) =>
-        Sleigh.IsValidCode(code).Should().BeTrue(reason);
+        IsValidCode(code).Should().BeTrue(reason);
 
     [Theory]
     // Statement examples
@@ -66,5 +69,5 @@ public class SleighShould
     [InlineData("ELF-eE2UYEavID", "it has a single block of random characters")]
     [InlineData("ELF-zerp-efqt-fvng", "its blocks are lowercase letters without digits or control letter")]
     public void Reject_a_code_that_breaks_a_rule(string? code, string reason) =>
-        Sleigh.IsValidCode(code!).Should().BeFalse(reason);
+        IsValidCode(code!).Should().BeFalse(reason);
 }
