@@ -16,17 +16,6 @@ public abstract class SleighContract
     [InlineData("ELF-AA00-AA00-AA00X", "the smallest digit sum, 0, is even, so the control letter is X")]
     [InlineData("ELF-AA01-AA00-AA00Z", "a digit sum of 1 is odd, so the control letter is Z")]
     [InlineData("ELF-ZZ99-ZZ99-ZZ99X", "the largest digit sum, 54, is even, so the control letter is X")]
-    // Current behavior kept: any Unicode uppercase letter or decimal digit is accepted,
-    // and a non-ASCII digit counts as its character code minus '0'
-    [InlineData("ELF-ÉÀ12-CD34-EF56Z", "accented capitals count as uppercase letters, and 1+2+3+4+5+6 = 21 is odd")]
-    [InlineData("ELF-ΑΒ12-CD34-EF56Z", "Greek capitals count as uppercase letters, and 1+2+3+4+5+6 = 21 is odd")]
-    [InlineData("ELF-AB١٢-CD34-EF56Z", "Arabic-Indic digits count as 1585 and 1586, and 1585+1586+3+4+5+6 = 3189 is odd")]
-    [InlineData("ELF-AB１２-CD34-EF56Z", "full-width digits count as 65249 and 65250, and 65249+65250+3+4+5+6 = 130517 is odd")]
-    // Current behavior kept: the ELF- prefix is compared with the current culture,
-    // which ignores invisible characters such as control characters and zero-width spaces
-    [InlineData("\u00ADELF-AB12-CD34-EF56Z", "a soft hyphen before ELF- is ignored")]
-    [InlineData("E\u200BLF-AB12-CD34-EF56Z", "a zero-width space inside ELF- is ignored")]
-    [InlineData("ELF\u0000-AB12-CD34-EF56Z", "a null character inside ELF- is ignored")]
     public void Accept_a_code_that_follows_every_rule(string code, string reason) =>
         IsValidCode(code).Should().BeTrue(reason);
 
@@ -52,6 +41,9 @@ public abstract class SleighContract
     [InlineData("elf-AB12-CD34-EF56Z", "its prefix must be ELF- in uppercase")]
     [InlineData("ELV-AB12-CD34-EF56Z", "its prefix must be exactly ELF-")]
     [InlineData(" ELF-AB12-CD34-EF56Z", "nothing may come before ELF-")]
+    [InlineData("\u00ADELF-AB12-CD34-EF56Z", "nothing may come before ELF-, not even an invisible soft hyphen")]
+    [InlineData("E\u200BLF-AB12-CD34-EF56Z", "its prefix must be exactly ELF-, without a zero-width space")]
+    [InlineData("ELF\u0000-AB12-CD34-EF56Z", "its prefix must be exactly ELF-, without a null character")]
     // Exactly 3 blocks separated by -
     [InlineData("ELF-AB12-CD34-EF56-GH78Z", "it has 4 blocks instead of 3")]
     [InlineData("ELF-AB12CD34-EF56Z", "its first two blocks are not separated by -")]
@@ -71,6 +63,11 @@ public abstract class SleighContract
     [InlineData("ELF-AB12-CD34-EF5Z", "its last block has a single digit")]
     [InlineData("ELF-A!12-CD34-EF56Z", "a block holds only letters and digits")]
     [InlineData("ELF-AB 2-CD34-EF56Z", "a block may not contain a space")]
+    // Only ASCII: A to Z and 0 to 9
+    [InlineData("ELF-ÉÀ12-CD34-EF56Z", "its letters must be A to Z, without accents")]
+    [InlineData("ELF-ΑΒ12-CD34-EF56Z", "its letters must be Latin A to Z, not Greek capitals")]
+    [InlineData("ELF-AB١٢-CD34-EF56Z", "its digits must be 0 to 9, not Arabic-Indic digits")]
+    [InlineData("ELF-AB１２-CD34-EF56Z", "its digits must be 0 to 9, not full-width digits")]
     // Codes found in the elves' sample
     [InlineData("ELF-eE2UYEavID", "it has a single block of random characters")]
     [InlineData("ELF-zerp-efqt-fvng", "its blocks are lowercase letters without digits or control letter")]
