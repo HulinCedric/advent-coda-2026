@@ -1,0 +1,4 @@
+[*.cs]
+# The starter is kept as provided: culture-sensitive StartsWith and Contains(string) on a single character
+dotnet_diagnostic.CA1310.severity = none
+dotnet_diagnostic.CA1847.severity = none
