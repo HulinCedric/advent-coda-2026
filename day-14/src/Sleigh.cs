@@ -47,13 +47,13 @@ namespace Authentication
                         // Lettres majuscules
                         if (j < 2)
                         {
-                            if (!char.IsAsciiLetterUpper(c))
+                            if (!char.IsUpper(c))
                                 return false;
                         }
                         // Chiffres
                         else if (j < 4)
                         {
-                            if (!char.IsAsciiDigit(c))
+                            if (!char.IsDigit(c))
                                 return false;
 
                             digitSum += c - '0';
