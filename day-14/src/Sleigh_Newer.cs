@@ -12,7 +12,10 @@ public static class Sleigh_Newer
 
     public static bool IsValidCode(string input)
     {
-        if (input is null || input.Length != CodeLength)
+        if (input is null)
+            return false;
+        
+        if (input.Length != CodeLength)
             return false;
 
         var code = input.AsSpan();
@@ -29,8 +32,16 @@ public static class Sleigh_Newer
         foreach (var start in BlockStarts)
         {
             var block = code.Slice(start, BlockLength);
-            if (!char.IsAsciiLetterUpper(block[0]) || !char.IsAsciiLetterUpper(block[1])
-                || !char.IsAsciiDigit(block[2]) || !char.IsAsciiDigit(block[3]))
+            if (!char.IsAsciiLetterUpper(block[0]))
+                return false;
+            
+            if (!char.IsAsciiLetterUpper(block[1]))
+                return false;
+            
+            if (!char.IsAsciiDigit(block[2]))
+                return false;
+            
+            if (!char.IsAsciiDigit(block[3]))
                 return false;
 
             digitSum += block[2] - '0' + (block[3] - '0');
