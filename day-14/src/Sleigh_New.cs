@@ -21,7 +21,6 @@ public static partial class Sleigh_New
         return match.Groups["control"].Value[0] == expectedControlLetter;
     }
 
-    // ELF-AA00-AA00-AA00X: 3 blocks of 2 capitals and 2 digits, then the control letter
-    [GeneratedRegex(@"^ELF-(?:[A-Z]{2}(?<digits>[0-9]{2})-){2}[A-Z]{2}(?<digits>[0-9]{2})(?<control>[XZ])\z")]
+    [GeneratedRegex(@"^ELF-(?:\p{Lu}{2}(?<digits>\d{2})-){2}\p{Lu}{2}(?<digits>\d{2})(?<control>[XZ])\z")]
     private static partial Regex Code();
 }
