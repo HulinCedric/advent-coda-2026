@@ -14,40 +14,55 @@ public static class Sleigh_Newer
     {
         if (input is null)
             return false;
-        
-        if (input.Length != CodeLength)
-            return false;
 
         var code = input.AsSpan();
-        if (!code.StartsWith(Prefix, StringComparison.Ordinal))
-            return false;
+        return HasLayout(code)
+            && HasValidBlocks(code)
+            && code[^1] == ControlLetterFor(DigitSum(code));
+    }
 
+    private static bool HasLayout(ReadOnlySpan<char> code) =>
+        code.Length == CodeLength
+        && code.StartsWith(Prefix, StringComparison.Ordinal)
+        && HasSeparators(code);
+
+    private static bool HasSeparators(ReadOnlySpan<char> code)
+    {
         foreach (var position in SeparatorPositions)
         {
             if (code[position] != Separator)
                 return false;
         }
 
-        var digitSum = 0;
+        return true;
+    }
+
+    private static bool HasValidBlocks(ReadOnlySpan<char> code)
+    {
         foreach (var start in BlockStarts)
         {
-            var block = code.Slice(start, BlockLength);
-            if (!char.IsAsciiLetterUpper(block[0]))
+            if (!IsBlock(code.Slice(start, BlockLength)))
                 return false;
-            
-            if (!char.IsAsciiLetterUpper(block[1]))
-                return false;
-            
-            if (!char.IsAsciiDigit(block[2]))
-                return false;
-            
-            if (!char.IsAsciiDigit(block[3]))
-                return false;
-
-            digitSum += block[2] - '0' + (block[3] - '0');
         }
 
-        var expectedControlLetter = digitSum % 2 == 0 ? 'X' : 'Z';
-        return code[^1] == expectedControlLetter;
+        return true;
     }
+
+    private static bool IsBlock(ReadOnlySpan<char> block) =>
+        char.IsAsciiLetterUpper(block[0])
+        && char.IsAsciiLetterUpper(block[1])
+        && char.IsAsciiDigit(block[2])
+        && char.IsAsciiDigit(block[3]);
+
+    private static int DigitSum(ReadOnlySpan<char> code)
+    {
+        var sum = 0;
+        foreach (var start in BlockStarts)
+            sum += code[start + 2] - '0' + (code[start + 3] - '0');
+
+        return sum;
+    }
+
+    private static char ControlLetterFor(int digitSum) =>
+        digitSum % 2 == 0 ? 'X' : 'Z';
 }
