@@ -57,6 +57,11 @@ public class SleighShould
     [InlineData("ELF-AB12-CD34-EF5Z", "its last block has a single digit")]
     [InlineData("ELF-A!12-CD34-EF56Z", "a block holds only letters and digits")]
     [InlineData("ELF-AB 2-CD34-EF56Z", "a block may not contain a space")]
+    // Only ASCII: A to Z and 0 to 9
+    [InlineData("ELF-ÉÀ12-CD34-EF56Z", "its letters must be A to Z, without accents")]
+    [InlineData("ELF-ΑΒ12-CD34-EF56Z", "its letters must be Latin A to Z, not Greek capitals")]
+    [InlineData("ELF-AB١٢-CD34-EF56Z", "its digits must be 0 to 9, not Arabic-Indic digits")]
+    [InlineData("ELF-AB１２-CD34-EF56Z", "its digits must be 0 to 9, not full-width digits")]
     // Codes found in the elves' sample
     [InlineData("ELF-eE2UYEavID", "it has a single block of random characters")]
     [InlineData("ELF-zerp-efqt-fvng", "its blocks are lowercase letters without digits or control letter")]
