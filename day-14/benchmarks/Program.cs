@@ -41,5 +41,18 @@ namespace Authentication.Benchmarks
 
             return valid;
         }
+
+        [Benchmark]
+        public int Newer()
+        {
+            var valid = 0;
+            foreach (var code in codes)
+            {
+                if (Sleigh_Newer.IsValidCode(code))
+                    valid++;
+            }
+
+            return valid;
+        }
     }
 }
