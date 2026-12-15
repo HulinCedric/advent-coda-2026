@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <title>ElfCloud</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+    <h1>ElfCloud RoutePlanner</h1>
+    <p>La sagesse des lutins au service des itinéraires</p>
+</header>
+
+<main>
+    <div class="card">
+        <h2>Calculer un itinéraire</h2>
+
+        <label for="from">Lieu de départ</label>
+        <select id="from"></select>
+
+        <label for="to">Destination</label>
+        <select id="to"></select>
+
+        <button id="compute">Tracer la route</button>
+    </div>
+
+    <div class="card result">
+        <h2>Résultat</h2>
+        <pre id="output">—</pre>
+    </div>
+</main>
+
+<footer>
+    <small>ElfCloud™ — Pour une magie gratuite !!!</small>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
