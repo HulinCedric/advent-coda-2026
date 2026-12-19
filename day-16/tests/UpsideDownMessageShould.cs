@@ -41,7 +41,7 @@ public static class UpsideDownMessage
         ("~*~~", "Y"),
         ("~~**", "Z"));
 
-    public static string DecodedMessage(string encodedMessage)
+    public static string Decode(string encodedMessage)
         => encodedMessage
             .Lines()
             .Select(DecodedLine)
@@ -85,7 +85,7 @@ public class UpsideDownMessageShould
 
     [Fact]
     public void Decode_the_intercepted_message()
-        => UpsideDownMessage.DecodedMessage(InterceptedMessage)
+        => UpsideDownMessage.Decode(InterceptedMessage)
             .Should()
             .Be(
                 """
