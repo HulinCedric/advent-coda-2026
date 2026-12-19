@@ -125,6 +125,7 @@
   <Folder Name="/Chapitre 15 - Un service trop généreux…/server/">
     <File Path="day-15/server/package-lock.json" />
     <File Path="day-15/server/package.json" />
+    <File Path="day-15/server/premium.js" />
     <File Path="day-15/server/server.js" />
   </Folder>
   <Folder Name="/Chapitre 15 - Un service trop généreux…/web/">
