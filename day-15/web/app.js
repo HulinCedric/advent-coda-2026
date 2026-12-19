@@ -3,6 +3,7 @@ const API = "http://localhost:3000/api";
 const from = document.getElementById("from");
 const to = document.getElementById("to");
 const out = document.getElementById("output");
+const ads = document.getElementById("ads");
 
 fetch(`${API}/locations`)
   .then(r => r.json())
@@ -20,5 +21,16 @@ document.getElementById("compute").onclick = async () => {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ from: from.value, to: to.value })
   });
-  out.textContent = JSON.stringify(await res.json(), null, 2);
+  const route = await res.json();
+  showAds(route.ads ?? []);
+  out.textContent = JSON.stringify(route, null, 2);
 };
+
+function showAds(messages) {
+  ads.replaceChildren(...messages.map(message => {
+    const ad = document.createElement("p");
+    ad.textContent = message;
+    return ad;
+  }));
+  ads.hidden = messages.length === 0;
+}
