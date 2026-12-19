@@ -76,7 +76,7 @@ public static class UpsideDownMessage
 
 public class UpsideDownMessageShould
 {
-    private const string EncodedMessage = """
+    private const string InterceptedMessage = """
                                           *~/~/~/*~/~~*~/**~/*/~~**//*~**//*~/~/*/*~**/**/*/*~*//~**/*/***//*~**/**~/~/**/~*/***
                                           ~**/*/~/*~*/**~/**/***/*/~~**//*~**/*/***
                                           ~*/*//*~**/*~/**/***/***/*/~~**//*~~*/*/*~*/***/~~~/~*/~*/*//**~*/**~/**/*~*
@@ -85,7 +85,7 @@ public class UpsideDownMessageShould
 
     [Fact]
     public void Decode_message()
-        => UpsideDownMessage.DecodedMessage(EncodedMessage)
+        => UpsideDownMessage.DecodedMessage(InterceptedMessage)
             .Should()
             .Be(
                 """
