@@ -84,7 +84,7 @@ public class UpsideDownMessageShould
                                           """;
 
     [Fact]
-    public void Decode_message()
+    public void Decode_the_intercepted_message()
         => UpsideDownMessage.DecodedMessage(InterceptedMessage)
             .Should()
             .Be(
