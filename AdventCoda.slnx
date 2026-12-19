@@ -135,4 +135,10 @@
     <File Path="day-15/web/index.html" />
     <File Path="day-15/web/style.css" />
   </Folder>
+  <Folder Name="/Chapitre 16 - Les signaux de l’Upside Down/">
+    <File Path="day-16/README.md" />
+    <File Path="day-16/message" />
+    <Project Path="day-16/src/Day16.csproj" />
+    <Project Path="day-16/tests/Day16.Tests.csproj" />
+  </Folder>
 </Solution>
