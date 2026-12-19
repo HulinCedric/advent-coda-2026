@@ -29,10 +29,12 @@ public class UpsideDownMessageShould
     {
         var lines = Lines();
 
-        var words = lines.First().Split("//");
+        var words = Words(lines).First();
 
         words
             .Should()
             .HaveCount(5);
     }
+
+    private static List<string[]> Words(string[] lines) => [.. lines.Select(line => line.Split("//"))];
 }
