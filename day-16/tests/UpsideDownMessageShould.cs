@@ -59,11 +59,11 @@ public static class UpsideDownMessage
             .Select(DecodedLetter)
             .JoinWith(DecodedLetterSeparator);
 
-    extension(string encodedMessage)
+    extension(string encoded)
     {
-        private string[] Lines() => encodedMessage.Split(EncodedLineSeparator);
-        private string[] Words() => encodedMessage.Split(EncodedWordSeparator);
-        private string[] Letters() => encodedMessage.Split(EncodedLetterSeparator);
+        private string[] Lines() => encoded.Split(EncodedLineSeparator);
+        private string[] Words() => encoded.Split(EncodedWordSeparator);
+        private string[] Letters() => encoded.Split(EncodedLetterSeparator);
     }
 
     private static string JoinWith(this IEnumerable<string> parts, string separator) => string.Join(separator, parts);
