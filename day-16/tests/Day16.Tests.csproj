@@ -5,10 +5,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="LanguageExt.Core" />
-    </ItemGroup>
-
-    <ItemGroup>
         <ProjectReference Include="..\src\Day16.csproj" />
     </ItemGroup>
 
