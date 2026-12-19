@@ -89,20 +89,23 @@ public class UpsideDownMessageShould
 
     [Fact]
     public void decode_message()
-    {
-        var decoded = Words(Lines(EncodedMessage))
-            .Select(words => words.Select(word => DecodedWord(Letters(word))));
-
-        var decodedMessage = string.Join('\n', decoded.Select(line => string.Join(' ', line)));
-
-        decodedMessage
+        => DecodedMessage(EncodedMessage)
             .Should()
-            .Be("""
+            .Be(
+                """
                 ATTAQUEZ L ATELIER DES LUTINS
                 DETRUISEZ LES
                 NE LAISSEZ PERSONNE FUIR
                 VECNA
                 """);
+
+    private static string DecodedMessage(string encodedMessage)
+    {
+        var decoded = Words(Lines(encodedMessage))
+            .Select(words => words.Select(word => DecodedWord(Letters(word))));
+
+        var decodedMessage = string.Join('\n', decoded.Select(line => string.Join(' ', line)));
+        return decodedMessage;
     }
 
     private static string DecodedWord(string[] letters) => string.Join("", letters.Select(DecodeLetter));
