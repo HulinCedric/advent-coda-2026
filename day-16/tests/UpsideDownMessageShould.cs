@@ -78,18 +78,34 @@ public class UpsideDownMessageShould
 
         var word = words.First();
 
-        var letters = word.Split("/");
+        var letters = Letters(word);
 
-        var decodedWord = string.Join("", letters.Select(DecodeLetter));
+        var decodedWord = DecodedWord(letters);
 
         decodedWord
             .Should()
             .Be("ATTAQUEZ");
     }
 
-    private static string[] Lines(string encodedMessage) => encodedMessage.Split(Environment.NewLine);
+    [Fact]
+    public void decode_message()
+    {
+        var decoded = Words(Lines(EncodedMessage))
+            .Select(words => words.Select(word => DecodedWord(Letters(word))));
+
+        var decodedMessage = string.Join(" ", decoded.SelectMany(line => line));
+
+        decodedMessage
+            .Should()
+            .Be("ATTAQUEZ L ATELIER DES LUTINS DETRUISEZ LES NE LAISSEZ PERSONNE FUIR VECNA");
+    }
+
+    private static string DecodedWord(string[] letters) => string.Join("", letters.Select(DecodeLetter));
+
+    private static string[] Lines(string encodedMessage) => encodedMessage.Split('\n');
 
     private static List<string[]> Words(string[] lines) => [.. lines.Select(line => line.Split("//"))];
+    private static string[] Letters(string word) => word.Split("/");
 
     private static string DecodeLetter(string encodedLetter)
         => encodedLetter switch
