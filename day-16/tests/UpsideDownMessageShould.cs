@@ -1,4 +1,6 @@
 using FluentAssertions;
+using LanguageExt;
+using static LanguageExt.Prelude;
 
 namespace Day16.Tests;
 
@@ -38,37 +40,38 @@ public static class UpsideDownMessage
 
     private static string JoinWith(this IEnumerable<string> parts, string separator) => string.Join(separator, parts);
 
+    private static readonly Map<string, string> Alphabet = Map(
+        ("*~", "A"),
+        ("~***", "B"),
+        ("~*~*", "C"),
+        ("~**", "D"),
+        ("*", "E"),
+        ("**~*", "F"),
+        ("~~*", "G"),
+        ("****", "H"),
+        ("**", "I"),
+        ("*~~~", "J"),
+        ("~*~", "K"),
+        ("*~**", "L"),
+        ("~~", "M"),
+        ("~*", "N"),
+        ("~~~", "O"),
+        ("*~~*", "P"),
+        ("~~*~", "Q"),
+        ("*~*", "R"),
+        ("***", "S"),
+        ("~", "T"),
+        ("**~", "U"),
+        ("***~", "V"),
+        ("*~~", "W"),
+        ("~**~", "X"),
+        ("~*~~", "Y"),
+        ("~~**", "Z"));
+
     private static string DecodeLetter(string encodedLetter)
-        => encodedLetter switch
-        {
-            "*~" => "A",
-            "~***" => "B",
-            "~*~*" => "C",
-            "~**" => "D",
-            "*" => "E",
-            "**~*" => "F",
-            "~~*" => "G",
-            "****" => "H",
-            "**" => "I",
-            "*~~~" => "J",
-            "~*~" => "K",
-            "*~**" => "L",
-            "~~" => "M",
-            "~*" => "N",
-            "~~~" => "O",
-            "*~~*" => "P",
-            "~~*~" => "Q",
-            "*~*" => "R",
-            "***" => "S",
-            "~" => "T",
-            "**~" => "U",
-            "***~" => "V",
-            "*~~" => "W",
-            "~**~" => "X",
-            "~*~~" => "Y",
-            "~~**" => "Z",
-            _ => encodedLetter
-        };
+        => Alphabet
+            .Find(encodedLetter)
+            .IfNone(encodedLetter);
 }
 
 public class UpsideDownMessageShould
