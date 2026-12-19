@@ -56,7 +56,7 @@ public static class UpsideDownMessage
     private static string DecodedWord(string word)
         => word
             .Letters()
-            .Select(DecodeLetter)
+            .Select(DecodedLetter)
             .JoinWith(DecodedLetterSeparator);
 
     extension(string encodedMessage)
@@ -68,7 +68,7 @@ public static class UpsideDownMessage
 
     private static string JoinWith(this IEnumerable<string> parts, string separator) => string.Join(separator, parts);
 
-    private static string DecodeLetter(string encodedLetter)
+    private static string DecodedLetter(string encodedLetter)
         => Alphabet
             .Find(encodedLetter)
             .IfNone(encodedLetter);
