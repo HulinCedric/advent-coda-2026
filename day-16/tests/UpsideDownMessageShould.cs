@@ -13,33 +13,6 @@ public static class UpsideDownMessage
     private static readonly string EncodedLineSeparator = Environment.NewLine;
     private static readonly string DecodedLineSeparator = Environment.NewLine;
 
-    public static string DecodedMessage(string encodedMessage)
-        => encodedMessage
-            .Lines()
-            .Select(DecodedLine)
-            .JoinWith(DecodedLineSeparator);
-
-    private static string DecodedLine(string line)
-        => line
-            .Words()
-            .Select(DecodedWord)
-            .JoinWith(DecodedWordSeparator);
-
-    private static string DecodedWord(string word)
-        => word
-            .Letters()
-            .Select(DecodeLetter)
-            .JoinWith(DecodedLetterSeparator);
-
-    extension(string encodedMessage)
-    {
-        private string[] Lines() => encodedMessage.Split(EncodedLineSeparator);
-        private string[] Words() => encodedMessage.Split(EncodedWordSeparator);
-        private string[] Letters() => encodedMessage.Split(EncodedLetterSeparator);
-    }
-
-    private static string JoinWith(this IEnumerable<string> parts, string separator) => string.Join(separator, parts);
-
     private static readonly Map<string, string> Alphabet = Map(
         ("*~", "A"),
         ("~***", "B"),
@@ -67,6 +40,33 @@ public static class UpsideDownMessage
         ("~**~", "X"),
         ("~*~~", "Y"),
         ("~~**", "Z"));
+
+    public static string DecodedMessage(string encodedMessage)
+        => encodedMessage
+            .Lines()
+            .Select(DecodedLine)
+            .JoinWith(DecodedLineSeparator);
+
+    private static string DecodedLine(string line)
+        => line
+            .Words()
+            .Select(DecodedWord)
+            .JoinWith(DecodedWordSeparator);
+
+    private static string DecodedWord(string word)
+        => word
+            .Letters()
+            .Select(DecodeLetter)
+            .JoinWith(DecodedLetterSeparator);
+
+    extension(string encodedMessage)
+    {
+        private string[] Lines() => encodedMessage.Split(EncodedLineSeparator);
+        private string[] Words() => encodedMessage.Split(EncodedWordSeparator);
+        private string[] Letters() => encodedMessage.Split(EncodedLetterSeparator);
+    }
+
+    private static string JoinWith(this IEnumerable<string> parts, string separator) => string.Join(separator, parts);
 
     private static string DecodeLetter(string encodedLetter)
         => Alphabet
