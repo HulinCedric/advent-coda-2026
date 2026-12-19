@@ -69,6 +69,28 @@ public class UpsideDownMessageShould
             .Be(expectedLetter);
     }
 
+    [Fact]
+    public void decode_word()
+    {
+        var lines = Lines(EncodedMessage);
+
+        var words = Words(lines).First();
+
+        var word = words.First();
+
+        var letters = word.Split("/");
+
+        var decodedWord = string.Join("", letters.Select(DecodeLetter));
+
+        decodedWord
+            .Should()
+            .Be("ATTAQUEZ");
+    }
+
+    private static string[] Lines(string encodedMessage) => encodedMessage.Split(Environment.NewLine);
+
+    private static List<string[]> Words(string[] lines) => [.. lines.Select(line => line.Split("//"))];
+
     private static string DecodeLetter(string encodedLetter)
         => encodedLetter switch
         {
@@ -100,8 +122,4 @@ public class UpsideDownMessageShould
             "~~**" => "Z",
             _ => encodedLetter
         };
-
-    private static string[] Lines(string encodedMessage) => encodedMessage.Split(Environment.NewLine);
-
-    private static List<string[]> Words(string[] lines) => [.. lines.Select(line => line.Split("//"))];
 }
