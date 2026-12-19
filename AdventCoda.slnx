@@ -115,6 +115,7 @@
   </Folder>
   <Folder Name="/Chapitre 15 - Un service trop généreux…/">
     <File Path="day-15/README.md" />
+    <File Path="day-15/compte-rendu.md" />
   </Folder>
   <Folder Name="/Chapitre 15 - Un service trop généreux…/.reveal/">
     <File Path="day-15/.reveal/README.md" />
