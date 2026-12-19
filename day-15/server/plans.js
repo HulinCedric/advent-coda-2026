@@ -29,7 +29,8 @@ export function freeRoute({ from, to, km, minutes }) {
     distance: `~${Math.round(km)} km`,
     duration: `${minutes + SPONSORED_DETOUR_MINUTES} minutes`,
     path: [from, SPONSORED_STOP, to],
-    ads: pickAds(2)
+    ads: pickAds(2),
+    upsell: `Avec ElfCloud Premium ✨, ce trajet aurait pris ${SPONSORED_DETOUR_MINUTES} minutes de moins.`
   };
 }
 
