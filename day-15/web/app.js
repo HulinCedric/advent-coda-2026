@@ -41,6 +41,11 @@ document.getElementById("confirm-premium").onclick = () => {
   compute.click();
 };
 
+document.getElementById("decline-premium").onclick = event => {
+  event.preventDefault();
+  checkout.close();
+};
+
 function premiumHeader() {
   return localStorage.getItem("premium") === "true" ? { "x-elf-premium": "true" } : {};
 }

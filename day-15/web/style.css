@@ -182,6 +182,13 @@ button:hover {
     color: var(--christmas-gold);
 }
 
+.checkout .decline {
+    display: block;
+    margin-top: 1rem;
+    font-size: 0.65rem;
+    color: #555;
+}
+
 footer {
     text-align: center;
     padding: 1.5rem;
