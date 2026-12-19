@@ -93,11 +93,16 @@ public class UpsideDownMessageShould
         var decoded = Words(Lines(EncodedMessage))
             .Select(words => words.Select(word => DecodedWord(Letters(word))));
 
-        var decodedMessage = string.Join(" ", decoded.SelectMany(line => line));
+        var decodedMessage = string.Join('\n', decoded.Select(line => string.Join(' ', line)));
 
         decodedMessage
             .Should()
-            .Be("ATTAQUEZ L ATELIER DES LUTINS DETRUISEZ LES NE LAISSEZ PERSONNE FUIR VECNA");
+            .Be("""
+                ATTAQUEZ L ATELIER DES LUTINS
+                DETRUISEZ LES
+                NE LAISSEZ PERSONNE FUIR
+                VECNA
+                """);
     }
 
     private static string DecodedWord(string[] letters) => string.Join("", letters.Select(DecodeLetter));
