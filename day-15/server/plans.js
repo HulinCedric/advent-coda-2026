@@ -1,5 +1,6 @@
 // The free plan still works... with a few "partner" adjustments
 const SPONSORED_STOP = "Boutique ElfExpress™ (arrêt sponsorisé)";
+const SPONSORED_DETOUR_MINUTES = 7;
 
 export function premiumRoute({ from, to, km, minutes }) {
   return {
@@ -18,7 +19,7 @@ export function freeRoute({ from, to, km, minutes }) {
     from,
     to,
     distance: `~${Math.round(km)} km`,
-    duration: `${minutes} minutes`,
+    duration: `${minutes + SPONSORED_DETOUR_MINUTES} minutes`,
     path: [from, SPONSORED_STOP, to]
   };
 }
