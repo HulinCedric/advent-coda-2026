@@ -182,6 +182,15 @@ button:hover {
     color: var(--christmas-gold);
 }
 
+.checkout .consent {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    color: var(--text-gray);
+}
+
 .checkout .decline {
     display: block;
     margin-top: 1rem;
