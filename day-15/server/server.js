@@ -17,6 +17,12 @@ const locations = {
   "Port des Traîneaux": { x: -2, y: -4 }
 };
 
+const FREE_PLAN_WAIT_MS = 3000;
+
+function wait(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
 function distance(a, b) {
   return Math.sqrt((a.x-b.x)**2 + (a.y-b.y)**2);
 }
@@ -25,14 +31,17 @@ app.get("/api/locations", (req, res) => {
   res.json(Object.keys(locations));
 });
 
-app.post("/api/route", (req, res) => {
+app.post("/api/route", async (req, res) => {
+  const premium = isPremium(req);
+  if (!premium) await wait(FREE_PLAN_WAIT_MS);
+
   const { from, to } = req.body;
   if (!locations[from] || !locations[to]) {
     return res.status(400).json({ error: "Lieu inconnu" });
   }
   const km = distance(locations[from], locations[to]);
   const route = { from, to, km, minutes: Math.ceil(km.toFixed(2) * 2) };
-  res.json(isPremium(req) ? premiumRoute(route) : freeRoute(route));
+  res.json(premium ? premiumRoute(route) : freeRoute(route));
 });
 
 app.listen(PORT, () => {
