@@ -24,6 +24,7 @@ export function premiumRoute({ from, to, km, minutes }) {
 export function freeRoute({ from, to, km, minutes }) {
   return {
     plan: "free",
+    queue: `File d’attente gratuite : ${elvesAhead()} lutins devant vous… Premium = calcul prioritaire ⚡`,
     from,
     to,
     distance: `~${Math.round(km)} km`,
@@ -32,6 +33,10 @@ export function freeRoute({ from, to, km, minutes }) {
     ads: pickAds(2),
     upsell: `Avec ElfCloud Premium ✨, ce trajet aurait pris ${SPONSORED_DETOUR_MINUTES} minutes de moins.`
   };
+}
+
+function elvesAhead() {
+  return 2 + Math.floor(Math.random() * 5);
 }
 
 function pickAds(count) {
