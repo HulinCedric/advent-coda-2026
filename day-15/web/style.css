@@ -143,6 +143,19 @@ button:hover {
     margin: 0.4rem 0;
 }
 
+.upsell {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.upsell button {
+    background: linear-gradient(90deg, var(--christmas-gold), #ffe27a, var(--christmas-gold));
+    color: var(--text-dark);
+    font-weight: bold;
+    font-size: 1.2rem;
+    box-shadow: 0 0 25px var(--lotr-green-glow);
+}
+
 footer {
     text-align: center;
     padding: 1.5rem;

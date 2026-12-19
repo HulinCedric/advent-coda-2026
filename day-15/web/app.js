@@ -4,6 +4,8 @@ const from = document.getElementById("from");
 const to = document.getElementById("to");
 const out = document.getElementById("output");
 const ads = document.getElementById("ads");
+const upsell = document.getElementById("upsell");
+const upsellMessage = document.getElementById("upsell-message");
 
 fetch(`${API}/locations`)
   .then(r => r.json())
@@ -23,6 +25,7 @@ document.getElementById("compute").onclick = async () => {
   });
   const route = await res.json();
   showAds(route.ads ?? []);
+  showUpsell(route.upsell);
   out.textContent = JSON.stringify(route, null, 2);
 };
 
@@ -33,4 +36,9 @@ function showAds(messages) {
     return ad;
   }));
   ads.hidden = messages.length === 0;
+}
+
+function showUpsell(message) {
+  upsellMessage.textContent = message ?? "";
+  upsell.hidden = !message;
 }
