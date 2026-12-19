@@ -156,6 +156,32 @@ button:hover {
     box-shadow: 0 0 25px var(--lotr-green-glow);
 }
 
+.checkout {
+    max-width: 380px;
+    background: var(--lotr-black);
+    color: var(--white);
+    border: 2px solid var(--christmas-gold);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 0 40px var(--lotr-green-glow);
+}
+
+.checkout::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.checkout h2 {
+    margin-top: 0;
+    color: var(--christmas-gold);
+}
+
+.checkout .price {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--christmas-gold);
+}
+
 footer {
     text-align: center;
     padding: 1.5rem;

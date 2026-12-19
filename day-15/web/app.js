@@ -31,7 +31,12 @@ compute.onclick = async () => {
 };
 
 // The page and the API live on different origins, so the choice travels in the x-elf-premium header, not in a cookie
-document.getElementById("go-premium").onclick = () => {
+const checkout = document.getElementById("checkout");
+
+document.getElementById("go-premium").onclick = () => checkout.showModal();
+
+document.getElementById("confirm-premium").onclick = () => {
+  checkout.close();
   localStorage.setItem("premium", "true");
   compute.click();
 };
