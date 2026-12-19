@@ -1,6 +1,8 @@
 
 import express from "express";
 import cors from "cors";
+import { isPremium } from "./premium.js";
+import { freeRoute, premiumRoute } from "./plans.js";
 
 const app = express();
 app.use(cors());
@@ -28,14 +30,9 @@ app.post("/api/route", (req, res) => {
   if (!locations[from] || !locations[to]) {
     return res.status(400).json({ error: "Lieu inconnu" });
   }
-  const dist = distance(locations[from], locations[to]).toFixed(2);
-  res.json({
-    from,
-    to,
-    distance: `${dist} km`,
-    duration: `${Math.ceil(dist * 2)} minutes`,
-    path: [from, to]
-  });
+  const km = distance(locations[from], locations[to]);
+  const route = { from, to, km, minutes: Math.ceil(km.toFixed(2) * 2) };
+  res.json(isPremium(req) ? premiumRoute(route) : freeRoute(route));
 });
 
 app.listen(PORT, () => {
