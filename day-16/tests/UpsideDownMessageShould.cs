@@ -2,25 +2,34 @@ using FluentAssertions;
 
 namespace Day16.Tests;
 
-public class UpsideDownMessage
+public static class UpsideDownMessage
 {
     private const string WordSeparator = "//";
     private const string LetterSeparator = "/";
     private static readonly string LineSeparator = Environment.NewLine;
 
     public static string DecodedMessage(string encodedMessage)
-    {
-        var decoded = Words(Lines(encodedMessage))
-            .Select<string[], IEnumerable<string>>(words
-                => words.Select<string, string>(word => DecodedWord(Letters(word))));
+        => encodedMessage
+            .Lines()
+            .Select(DecodedLine)
+            .JoinWith("\n");
 
-        return string.Join('\n', decoded.Select(line => string.Join(' ', line)));
-    }
+    private static string DecodedLine(string line)
+        => line
+            .Words()
+            .Select(DecodedWord)
+            .JoinWith(" ");
 
-    private static string DecodedWord(string[] letters) => string.Join("", letters.Select(DecodeLetter));
-    private static string[] Lines(string encodedMessage) => encodedMessage.Split(LineSeparator);
-    private static List<string[]> Words(string[] lines) => [.. lines.Select(line => line.Split(WordSeparator))];
-    private static string[] Letters(string word) => word.Split(LetterSeparator);
+    private static string DecodedWord(string word)
+        => word
+            .Letters()
+            .Select(DecodeLetter)
+            .JoinWith("");
+
+    private static string[] Lines(this string encodedMessage) => encodedMessage.Split(LineSeparator);
+    private static string[] Words(this string line) => line.Split(WordSeparator);
+    private static string[] Letters(this string word) => word.Split(LetterSeparator);
+    private static string JoinWith(this IEnumerable<string> parts, string separator) => string.Join(separator, parts);
 
     private static string DecodeLetter(string encodedLetter)
         => encodedLetter switch
