@@ -14,20 +14,17 @@ public class UpsideDownMessageShould
     [Fact]
     public void split_lines()
     {
-        var lines = Lines();
+        var lines = Lines(EncodedMessage);
 
         lines
             .Should()
             .HaveCount(4);
     }
 
-    private static string[] Lines() => EncodedMessage.Split(Environment.NewLine);
-
-
     [Fact]
     public void split_words()
     {
-        var lines = Lines();
+        var lines = Lines(EncodedMessage);
 
         var words = Words(lines).First();
 
@@ -35,6 +32,8 @@ public class UpsideDownMessageShould
             .Should()
             .HaveCount(5);
     }
+
+    private static string[] Lines(string encodedMessage) => encodedMessage.Split(Environment.NewLine);
 
     private static List<string[]> Words(string[] lines) => [.. lines.Select(line => line.Split("//"))];
 }
