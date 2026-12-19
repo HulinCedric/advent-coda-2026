@@ -28,6 +28,7 @@ compute.onclick = async () => {
   showAds(route.ads ?? []);
   showUpsell(route.upsell);
   out.textContent = JSON.stringify(route, null, 2);
+  if (route.plan === "free") checkout.showModal();
 };
 
 // The page and the API live on different origins, so the choice travels in the x-elf-premium header, not in a cookie
