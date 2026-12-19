@@ -36,6 +36,30 @@ public class UpsideDownMessageShould
     [Theory]
     [InlineData("*~", "A")]
     [InlineData("~***", "B")]
+    [InlineData("~*~*", "C")]
+    [InlineData("~**", "D")]
+    [InlineData("*", "E")]
+    [InlineData("**~*", "F")]
+    [InlineData("~~*", "G")]
+    [InlineData("****", "H")]
+    [InlineData("**", "I")]
+    [InlineData("*~~~", "J")]
+    [InlineData("~*~", "K")]
+    [InlineData("*~**", "L")]
+    [InlineData("~~", "M")]
+    [InlineData("~*", "N")]
+    [InlineData("~~~", "O")]
+    [InlineData("*~~*", "P")]
+    [InlineData("~~*~", "Q")]
+    [InlineData("*~*", "R")]
+    [InlineData("***", "S")]
+    [InlineData("~", "T")]
+    [InlineData("**~", "U")]
+    [InlineData("***~", "V")]
+    [InlineData("*~~", "W")]
+    [InlineData("~**~", "X")]
+    [InlineData("~*~~", "Y")]
+    [InlineData("~~**", "Z")]
     public void decode_letter(string encodedLetter, string expectedLetter)
     {
         var decodedLetter = DecodeLetter(encodedLetter);
@@ -50,7 +74,30 @@ public class UpsideDownMessageShould
         {
             "*~" => "A",
             "~***" => "B",
-
+            "~*~*" => "C",
+            "~**" => "D",
+            "*" => "E",
+            "**~*" => "F",
+            "~~*" => "G",
+            "****" => "H",
+            "**" => "I",
+            "*~~~" => "J",
+            "~*~" => "K",
+            "*~**" => "L",
+            "~~" => "M",
+            "~*" => "N",
+            "~~~" => "O",
+            "*~~*" => "P",
+            "~~*~" => "Q",
+            "*~*" => "R",
+            "***" => "S",
+            "~" => "T",
+            "**~" => "U",
+            "***~" => "V",
+            "*~~" => "W",
+            "~**~" => "X",
+            "~*~~" => "Y",
+            "~~**" => "Z",
             _ => encodedLetter
         };
 
