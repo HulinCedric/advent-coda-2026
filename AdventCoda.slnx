@@ -113,4 +113,26 @@
     <Project Path="day-14/tests/Authentication.Tests.csproj" />
     <Project Path="day-14/benchmarks/Authentication.Benchmarks.csproj" />
   </Folder>
+  <Folder Name="/Chapitre 15 - Un service trop généreux…/">
+    <File Path="day-15/README.md" />
+    <File Path="day-15/compte-rendu.md" />
+  </Folder>
+  <Folder Name="/Chapitre 15 - Un service trop généreux…/.reveal/">
+    <File Path="day-15/.reveal/README.md" />
+  </Folder>
+  <Folder Name="/Chapitre 15 - Un service trop généreux…/.reveal/img/">
+    <File Path="day-15/.reveal/img/enshittification.webp" />
+  </Folder>
+  <Folder Name="/Chapitre 15 - Un service trop généreux…/server/">
+    <File Path="day-15/server/package-lock.json" />
+    <File Path="day-15/server/package.json" />
+    <File Path="day-15/server/plans.js" />
+    <File Path="day-15/server/premium.js" />
+    <File Path="day-15/server/server.js" />
+  </Folder>
+  <Folder Name="/Chapitre 15 - Un service trop généreux…/web/">
+    <File Path="day-15/web/app.js" />
+    <File Path="day-15/web/index.html" />
+    <File Path="day-15/web/style.css" />
+  </Folder>
 </Solution>
