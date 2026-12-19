@@ -63,3 +63,14 @@ function showUpsell(message) {
   upsellMessage.textContent = message ?? "";
   upsell.hidden = !message;
 }
+
+// The "limited" Christmas offer starts over from 2 hours every time the page opens
+const offerEndsAt = Date.now() + 2 * 60 * 60 * 1000;
+const countdown = document.getElementById("countdown");
+
+setInterval(() => {
+  const seconds = Math.max(0, Math.floor((offerEndsAt - Date.now()) / 1000));
+  countdown.textContent = [seconds / 3600, (seconds % 3600) / 60, seconds % 60]
+    .map(part => String(Math.floor(part)).padStart(2, "0"))
+    .join(":");
+}, 1000);

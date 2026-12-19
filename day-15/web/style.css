@@ -176,6 +176,12 @@ button:hover {
     color: var(--christmas-gold);
 }
 
+.checkout .urgency {
+    margin: 0;
+    color: #ff4d4d;
+    font-weight: bold;
+}
+
 .checkout .price {
     font-size: 1.6rem;
     font-weight: bold;
