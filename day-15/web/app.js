@@ -6,6 +6,7 @@ const out = document.getElementById("output");
 const ads = document.getElementById("ads");
 const upsell = document.getElementById("upsell");
 const upsellMessage = document.getElementById("upsell-message");
+const compute = document.getElementById("compute");
 
 fetch(`${API}/locations`)
   .then(r => r.json())
@@ -16,11 +17,11 @@ fetch(`${API}/locations`)
     });
   });
 
-document.getElementById("compute").onclick = async () => {
+compute.onclick = async () => {
   out.textContent = "Calcul en cours…";
   const res = await fetch(`${API}/route`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...premiumHeader() },
     body: JSON.stringify({ from: from.value, to: to.value })
   });
   const route = await res.json();
@@ -28,6 +29,16 @@ document.getElementById("compute").onclick = async () => {
   showUpsell(route.upsell);
   out.textContent = JSON.stringify(route, null, 2);
 };
+
+// The page and the API live on different origins, so the choice travels in the x-elf-premium header, not in a cookie
+document.getElementById("go-premium").onclick = () => {
+  localStorage.setItem("premium", "true");
+  compute.click();
+};
+
+function premiumHeader() {
+  return localStorage.getItem("premium") === "true" ? { "x-elf-premium": "true" } : {};
+}
 
 function showAds(messages) {
   ads.replaceChildren(...messages.map(message => {
