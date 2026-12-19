@@ -16,7 +16,7 @@ export function freeRoute({ from, to, km, minutes }) {
     plan: "free",
     from,
     to,
-    distance: `${km.toFixed(2)} km`,
+    distance: `~${Math.round(km)} km`,
     duration: `${minutes} minutes`,
     path: [from, to]
   };
