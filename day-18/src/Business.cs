@@ -5,7 +5,7 @@ namespace Sleigh;
 
 public class Business(Factory factory, Inventory inventory, WishList wishList)
 {
-    public Either<Error, Sleigh> LoadGiftsInSleighSafe(params Child[] children)
+    public Either<Error, Sleigh> LoadGiftsInSleigh(params Child[] children)
     {
         var list = new Sleigh();
 

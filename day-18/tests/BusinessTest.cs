@@ -24,7 +24,7 @@ public class BusinessTest
         _factory.Add(_toy, _manufacturedGift);
         _inventory.Add(BarCode, _toy);
 
-        var result = _sut.LoadGiftsInSleighSafe(_john);
+        var result = _sut.LoadGiftsInSleigh(_john);
 
         result.Should()
             .BeRight(sleigh => sleigh[_john]
@@ -34,7 +34,7 @@ public class BusinessTest
 
     [Fact]
     public void Gift_ShouldNotBeLoaded_GivenChildIsNotOnWishList()
-        => _sut.LoadGiftsInSleighSafe(_john)
+        => _sut.LoadGiftsInSleigh(_john)
             .Should()
             .Be(Error.New("Missing gift: Child wasn't nice this year!"));
 
@@ -43,7 +43,7 @@ public class BusinessTest
     {
         _wishList.Add(_john, _toy);
 
-        _sut.LoadGiftsInSleighSafe(_john)
+        _sut.LoadGiftsInSleigh(_john)
             .Should()
             .Be(Error.New("Missing gift: Gift wasn't manufactured!"));
     }
@@ -54,7 +54,7 @@ public class BusinessTest
         _wishList.Add(_john, _toy);
         _factory.Add(_toy, _manufacturedGift);
 
-        _sut.LoadGiftsInSleighSafe(_john)
+        _sut.LoadGiftsInSleigh(_john)
             .Should()
             .Be(Error.New("Missing gift: The gift has probably been misplaced by the elves!"));
     }
