@@ -3,6 +3,10 @@
 
 
 [changelog]
+# The changelog title, as in the statement's example.
+header = """
+# Systèmes de Noël\n
+"""
 # Used by `--prepend` to remove the previous header.
 header_marker = "<!-- git-cliff: end of header -->"
 # A Tera template to be rendered for each release in the changelog.
