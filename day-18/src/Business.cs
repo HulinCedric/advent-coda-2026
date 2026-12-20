@@ -10,11 +10,11 @@ public class Business(Factory factory, Inventory inventory, WishList wishList)
         => toSeq(children)
             .Traverse(LoadGift)
             .As()
-            .Map(loads => new Sleigh(loads));
+            .Map(Sleigh.WithLoads);
 
-    private Either<Error, KeyValuePair<Child, string>> LoadGift(Child child)
+    private Either<Error, (Child child, string gift)> LoadGift(Child child)
         => from gift in wishList.IdentifyGift(child)
             from manufactured in factory.FindManufacturedGift(gift)
             from finalGift in inventory.PickUpGift(manufactured.BarCode)
-            select KeyValuePair.Create(child, $"Gift: {finalGift.Name} has been loaded!");
+            select (child, $"Gift: {finalGift.Name} has been loaded!");
 }
