@@ -36,7 +36,7 @@ public class MindFlayerDetector
                 hasAlpha = true;
                 energy += (c - 'A' + 1);
             }
-            else if (char.IsDigit(c))
+            else if (char.IsAsciiDigit(c))
             {
                 hasDigit = true;
                 energy += (c - '0');
