@@ -1,24 +1,26 @@
 using LanguageExt;
 using LanguageExt.Common;
+using static LanguageExt.Prelude;
 
 namespace Sleigh;
 
 public class Business(Factory factory, Inventory inventory, WishList wishList)
 {
     public Either<Error, Sleigh> LoadGiftsInSleigh(params Child[] children)
+        => toSeq(children)
+            .Traverse(child => LoadGift(child).Map(loaded => (child, loaded)))
+            .As()
+            .Map(ToSleigh);
+
+    private static Sleigh ToSleigh(Seq<(Child Child, string Loaded)> loads)
     {
-        var list = new Sleigh();
-
-        foreach (var child in children)
+        var sleigh = new Sleigh();
+        foreach (var (child, loaded) in loads)
         {
-            var loaded = LoadGift(child);
-            if (loaded.IsLeft)
-                return loaded.Map(_ => list);
-
-            list.Add(child, loaded.IfLeft(() => null));
+            sleigh.Add(child, loaded);
         }
 
-        return list;
+        return sleigh;
     }
 
     private Either<Error, string> LoadGift(Child child)
