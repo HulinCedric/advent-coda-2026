@@ -23,32 +23,16 @@ public class MindFlayerDetector
         bool hasAlpha = false;
         bool hasDigit = false;
 
-        for (int i = 0; i < payload.Length; i++)
+        foreach (var pulse in payload.Select(Pulse.Of))
         {
-            char c = payload[i];
-
-            if (char.IsAsciiLetterUpper(c))
-            {
-                hasAlpha = true;
-                energy += (c - 'A' + 1);
-            }
-            else if (char.IsAsciiDigit(c))
-            {
-                hasDigit = true;
-                energy += (c - '0');
-            }
-            else if (c == '#')
-            {
-                energy += 10;
-            }
-            else if (c == '!')
-            {
-                energy -= 5;
-            }
-            else
+            if (pulse.Kind == PulseKind.Noise)
             {
                 return false;
             }
+
+            energy += pulse.Energy;
+            hasAlpha |= pulse.Kind == PulseKind.Letter;
+            hasDigit |= pulse.Kind == PulseKind.Digit;
 
             if (energy > 100)
             {
@@ -73,4 +57,29 @@ public class MindFlayerDetector
 
         return false;
     }
+}
+
+internal enum PulseKind
+{
+    Letter,
+    Digit,
+    Boost,
+    Drain,
+    Noise
+}
+
+internal readonly record struct Pulse(PulseKind Kind, int Energy)
+{
+    private const int BoostEnergy = 10;
+    private const int DrainEnergy = -5;
+
+    public static Pulse Of(char symbol)
+        => symbol switch
+        {
+            >= 'A' and <= 'Z' => new Pulse(PulseKind.Letter, symbol - 'A' + 1),
+            >= '0' and <= '9' => new Pulse(PulseKind.Digit, symbol - '0'),
+            '#' => new Pulse(PulseKind.Boost, BoostEnergy),
+            '!' => new Pulse(PulseKind.Drain, DrainEnergy),
+            _ => new Pulse(PulseKind.Noise, 0)
+        };
 }
