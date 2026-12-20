@@ -33,6 +33,30 @@ public class BusinessTest
     }
 
     [Fact]
+    public void Gifts_ShouldBeLoadedIntoSleigh_ForManyChildren()
+    {
+        var jane = new Child("Jane");
+        var book = new Gift("Book");
+        const string bookBarCode = "456";
+
+        _wishList.Add(_john, _toy);
+        _wishList.Add(jane, book);
+        _factory.Add(_toy, _manufacturedGift);
+        _factory.Add(book, new ManufacturedGift(bookBarCode));
+        _inventory.Add(BarCode, _toy);
+        _inventory.Add(bookBarCode, book);
+
+        var result = _sut.LoadGiftsInSleigh(_john, jane);
+
+        result.Should()
+            .BeRight(sleigh =>
+            {
+                sleigh[_john].Should().Be("Gift: Toy has been loaded!");
+                sleigh[jane].Should().Be("Gift: Book has been loaded!");
+            });
+    }
+
+    [Fact]
     public void Gift_ShouldNotBeLoaded_GivenChildIsNotOnWishList()
         => _sut.LoadGiftsInSleigh(_john)
             .Should()
