@@ -151,4 +151,11 @@
     <Project Path="day-18/src/Sleigh.csproj" />
     <Project Path="day-18/tests/Sleigh.Tests.csproj" />
   </Folder>
+  <Folder Name="/Chapitre 19 - Une ligne du temps corrompue.../">
+    <File Path="day-19/README.md" />
+    <File Path="day-19/christmas-systems.zip" />
+    <File Path="day-19/cliff.toml" />
+    <File Path="day-19/CHANGELOG.md" />
+    <File Path="day-19/compte-rendu.md" />
+  </Folder>
 </Solution>
