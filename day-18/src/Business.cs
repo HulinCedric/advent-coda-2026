@@ -11,9 +11,11 @@ public class Business(Factory factory, Inventory inventory, WishList wishList)
 
         foreach (var child in children)
         {
-            var gift = wishList.IdentifyGift(child);
-            if (gift is null)
-                return Error.New("Missing gift: Child wasn't nice this year!");
+            var identified = wishList.IdentifyGift(child);
+            if (identified.IsLeft)
+                return identified.Map(_ => list);
+
+            var gift = identified.IfLeft(() => null);
 
             var manufactured = factory.FindManufacturedGift(gift);
             if (manufactured is null)

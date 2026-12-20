@@ -1,3 +1,6 @@
+using LanguageExt;
+using LanguageExt.Common;
+
 namespace Sleigh;
 
 public class Factory : Dictionary<Gift, ManufacturedGift>
@@ -18,8 +21,5 @@ public class Inventory : Dictionary<string, Gift>
 
 public class WishList : Dictionary<Child, Gift>
 {
-    public Gift IdentifyGift(Child child)
-    {
-        return ContainsKey(child) ? this[child] : null;
-    }
+    public Either<Error, Gift> IdentifyGift(Child child) => ContainsKey(child) ? this[child] : Error.New("Missing gift: Child wasn't nice this year!");
 }
