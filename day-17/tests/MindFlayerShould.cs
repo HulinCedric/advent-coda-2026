@@ -16,6 +16,10 @@ public class MindFlayerDetectorTests
     public void Should_reject_without_prefix() => _detector.IsMindFlayerSignal("XX-ABC123").Should().BeFalse();
 
     [Fact]
+    public void Should_reject_payload_shorter_than_six_characters()
+        => _detector.IsMindFlayerSignal("UD-ZZZZZ").Should().BeFalse();
+
+    [Fact]
     public void Should_detect_strong_signal() => _detector.IsMindFlayerSignal("UD-ZZZZZZ").Should().BeTrue();
 
     [Theory]
