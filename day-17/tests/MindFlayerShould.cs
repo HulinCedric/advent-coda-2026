@@ -60,6 +60,7 @@ public class MindFlayerDetectorTests
     [Theory]
     [InlineData("UD-999999")]
     [InlineData("UD-994000")]
+    [InlineData("UD-11#999")]
     public void Should_accept_high_digit_energy(string signal) => _detector.IsMindFlayerSignal(signal).Should().BeTrue();
 
     [Fact]
