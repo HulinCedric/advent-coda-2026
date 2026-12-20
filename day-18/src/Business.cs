@@ -17,9 +17,11 @@ public class Business(Factory factory, Inventory inventory, WishList wishList)
 
             var gift = identified.IfLeft(() => null);
 
-            var manufactured = factory.FindManufacturedGift(gift);
-            if (manufactured is null)
-                return Error.New("Missing gift: Gift wasn't manufactured!");
+            var found = factory.FindManufacturedGift(gift);
+            if (found.IsLeft)
+                return found.Map(_ => list);
+
+            var manufactured = found.IfLeft(() => null);
 
             var finalGift = inventory.PickUpGift(manufactured.BarCode);
             if (finalGift is null)

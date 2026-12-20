@@ -5,9 +5,9 @@ namespace Sleigh;
 
 public class Factory : Dictionary<Gift, ManufacturedGift>
 {
-    public ManufacturedGift FindManufacturedGift(Gift gift)
+    public Either<Error, ManufacturedGift> FindManufacturedGift(Gift gift)
     {
-        return ContainsKey(gift) ? this[gift] : null;
+        return ContainsKey(gift) ? this[gift] : Error.New("Missing gift: Gift wasn't manufactured!");
     }
 }
 
