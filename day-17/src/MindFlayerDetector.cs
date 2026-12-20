@@ -52,10 +52,10 @@ internal readonly record struct Pulse(PulseKind Kind, int Energy)
 
 internal abstract record Reading
 {
-    public static Reading Silence { get; } = new Listening(Energy: 0, HeardLetter: false, HeardDigit: false);
-    public static Reading Overloaded { get; } = new Settled(Verdict: true);
-    public static Reading Drained { get; } = new Settled(Verdict: false);
-    public static Reading Corrupted { get; } = new Settled(Verdict: false);
+    public static Reading Silence => new Listening(Energy: 0, HeardLetter: false, HeardDigit: false);
+    public static Reading Overloaded => new Settled(Verdict: true);
+    public static Reading Drained => new Settled(Verdict: false);
+    public static Reading Corrupted => new Settled(Verdict: false);
 
     public abstract bool RevealsMindFlayer { get; }
 
