@@ -38,6 +38,19 @@ public sealed class OptionAssertions<T>(Option<T> subject, AssertionChain chain)
 
 public sealed class EitherAssertions<TLeft, TRight>(Either<TLeft, TRight> subject, AssertionChain chain)
 {
+    public AndConstraint<EitherAssertions<TLeft, TRight>> Be(
+        Either<TLeft, TRight> expected,
+        string because = "",
+        params object[] becauseArgs)
+    {
+        chain
+            .BecauseOf(because, becauseArgs)
+            .ForCondition(subject.Equals(expected))
+            .FailWith("Expected {context:either} to be {0}{reason}, but found {1}.", expected, subject);
+
+        return new AndConstraint<EitherAssertions<TLeft, TRight>>(this);
+    }
+
     public AndWhichConstraint<EitherAssertions<TLeft, TRight>, TRight> BeRight(
         string because = "",
         params object[] becauseArgs)
