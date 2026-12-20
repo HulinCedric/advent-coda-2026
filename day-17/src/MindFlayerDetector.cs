@@ -4,14 +4,7 @@ public class MindFlayerDetector
 {
     public bool IsMindFlayerSignal(string? signal)
     {
-        if (signal is null)
-        {
-            return false;
-        }
-
-        if (string.IsNullOrWhiteSpace(signal)) return false;
-
-        if (!signal.StartsWith("UD-"))
+        if (signal is null || !signal.StartsWith("UD-", StringComparison.Ordinal))
         {
             return false;
         }
