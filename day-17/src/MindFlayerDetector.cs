@@ -23,17 +23,33 @@ public class MindFlayerDetector
         => payload.Aggregate(Reading.Silence, (reading, symbol) => reading.Receive(symbol));
 }
 
-internal sealed record Reading(int Energy, bool HeardLetter, bool HeardDigit, bool? Verdict = null)
+internal enum ReadingStatus
+{
+    Listening,
+    Overloaded,
+    Drained,
+    Corrupted
+}
+
+internal sealed record Reading(int Energy, bool HeardLetter, bool HeardDigit, ReadingStatus Status)
 {
     private const int BoostEnergy = 10;
     private const int DrainEnergy = -5;
     private const int OverloadThreshold = 100;
     private const int DigitOnlyThreshold = 21;
 
-    public static Reading Silence => new(Energy: 0, HeardLetter: false, HeardDigit: false);
+    public static Reading Silence => new(Energy: 0, HeardLetter: false, HeardDigit: false, ReadingStatus.Listening);
 
     public bool RevealsMindFlayer
-        => Verdict ?? (HeardLetter, HeardDigit) switch
+        => Status switch
+        {
+            ReadingStatus.Listening => HeardEnoughToReveal,
+            ReadingStatus.Overloaded => true,
+            _ => false
+        };
+
+    private bool HeardEnoughToReveal
+        => (HeardLetter, HeardDigit) switch
         {
             (true, true) => int.IsEvenInteger(Energy),
             (false, true) => Energy > DigitOnlyThreshold,
@@ -41,7 +57,7 @@ internal sealed record Reading(int Energy, bool HeardLetter, bool HeardDigit, bo
         };
 
     public Reading Receive(char symbol)
-        => Verdict is not null
+        => Status is not ReadingStatus.Listening
             ? this
             : symbol switch
             {
@@ -49,7 +65,7 @@ internal sealed record Reading(int Energy, bool HeardLetter, bool HeardDigit, bo
                 >= '0' and <= '9' => Absorb(symbol - '0', digit: true),
                 '#' => Absorb(BoostEnergy),
                 '!' => Absorb(DrainEnergy),
-                _ => Decided(false)
+                _ => this with { Status = ReadingStatus.Corrupted }
             };
 
     private Reading Absorb(int energy, bool letter = false, bool digit = false)
@@ -63,10 +79,8 @@ internal sealed record Reading(int Energy, bool HeardLetter, bool HeardDigit, bo
     private static Reading Settle(Reading reading)
         => reading.Energy switch
         {
-            > OverloadThreshold => reading.Decided(true),
-            < 0 => reading.Decided(false),
+            > OverloadThreshold => reading with { Status = ReadingStatus.Overloaded },
+            < 0 => reading with { Status = ReadingStatus.Drained },
             _ => reading
         };
-
-    private Reading Decided(bool verdict) => this with { Verdict = verdict };
 }
