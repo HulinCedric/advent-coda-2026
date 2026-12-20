@@ -18,11 +18,10 @@ public class MindFlayerDetectorTests
     [Fact]
     public void Should_detect_strong_signal() => _detector.IsMindFlayerSignal("UD-ZZZZZZ").Should().BeTrue();
 
-    [Fact]
-    public void Should_detect_strong_signal2() => _detector.IsMindFlayerSignal("UD-ZZZZZZ").Should().BeTrue();
-
-    [Fact]
-    public void Should_reject_weak_signal() => _detector.IsMindFlayerSignal("UD-A1").Should().BeFalse();
+    [Theory]
+    [InlineData("UD-A1")]
+    [InlineData("UD-555411")]
+    public void Should_reject_weak_signal(string signal) => _detector.IsMindFlayerSignal(signal).Should().BeFalse();
 
     [Fact]
     public void Should_accept_mixed_signal_with_even_energy()
