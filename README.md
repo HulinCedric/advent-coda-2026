@@ -25,3 +25,4 @@ Les énoncés et le code de départ proviennent de [codadvent.fr](https://codadv
 | 14       | [Une histoire de performance…](day-14/README.md) | Refactorer la validation des codes d’authentification du traîneau pour la rendre claire et rapide, sans changer son comportement. | C# |
 | 15       | [Un service trop généreux…](day-15/README.md) | Rendre le service d’itinéraires ElfCloud rentable avec une offre Premium et de la publicité, tout en le gardant robuste face aux perturbations. | JavaScript |
 | 16       | [Les signaux de l’Upside Down](day-16/README.md) | Décoder un message intercepté, écrit dans une variante du code Morse. | C# |
+| 17       | [Le signal sous la tempête](day-17/README.md) | Mesurer la qualité réelle des tests du détecteur de signaux, au-delà de leur couverture à 100 %. | C# |
