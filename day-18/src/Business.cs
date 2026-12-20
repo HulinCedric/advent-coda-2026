@@ -1,3 +1,6 @@
+using LanguageExt;
+using LanguageExt.Common;
+
 namespace Sleigh;
 
 public class Business(Factory factory, Inventory inventory, WishList wishList)
@@ -30,5 +33,17 @@ public class Business(Factory factory, Inventory inventory, WishList wishList)
         }
 
         return list;
+    }
+
+    public Either<Error, Sleigh> LoadGiftsInSleighSafe(params Child[] children)
+    {
+        try
+        {
+            return LoadGiftsInSleigh(children);
+        }
+        catch (Exception ex)
+        {
+            return Error.New(ex.Message);
+        }
     }
 }

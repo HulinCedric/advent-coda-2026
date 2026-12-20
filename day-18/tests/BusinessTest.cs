@@ -1,3 +1,5 @@
+using LanguageExt.Common;
+
 namespace Sleigh.Test;
 
 public class BusinessTest
@@ -6,12 +8,12 @@ public class BusinessTest
 
     private readonly Factory _factory = new();
     private readonly Inventory _inventory = new();
-    private readonly WishList _wishList = new();
 
     private readonly Child _john = new("John");
-    private readonly Gift _toy = new("Toy");
     private readonly ManufacturedGift _manufacturedGift = new(BarCode);
     private readonly Business _sut;
+    private readonly Gift _toy = new("Toy");
+    private readonly WishList _wishList = new();
 
     public BusinessTest() => _sut = new Business(_factory, _inventory, _wishList);
 
@@ -31,12 +33,9 @@ public class BusinessTest
 
     [Fact]
     public void Gift_ShouldNotBeLoaded_GivenChildIsNotOnWishList()
-    {
-        var act = () => _sut.LoadGiftsInSleigh(_john);
-        act.Should()
-            .Throw<InvalidOperationException>()
-            .WithMessage("Missing gift: Child wasn't nice this year!");
-    }
+        => _sut.LoadGiftsInSleighSafe(_john)
+            .Should()
+            .Be(Error.New("Missing gift: Child wasn't nice this year!"));
 
     [Fact]
     public void Gift_ShouldNotBeLoaded_GivenToyWasNotManufactured()
