@@ -11,27 +11,19 @@ public class Business(Factory factory, Inventory inventory, WishList wishList)
 
         foreach (var child in children)
         {
-            var identified = wishList.IdentifyGift(child);
-            if (identified.IsLeft)
-                return identified.Map(_ => list);
+            var loaded = LoadGift(child);
+            if (loaded.IsLeft)
+                return loaded.Map(_ => list);
 
-            var gift = identified.IfLeft(() => null);
-
-            var found = factory.FindManufacturedGift(gift);
-            if (found.IsLeft)
-                return found.Map(_ => list);
-
-            var manufactured = found.IfLeft(() => null);
-
-            var pickedUp = inventory.PickUpGift(manufactured.BarCode);
-            if (pickedUp.IsLeft)
-                return pickedUp.Map(_ => list);
-
-            var finalGift = pickedUp.IfLeft(() => null);
-
-            list.Add(child, $"Gift: {finalGift.Name} has been loaded!");
+            list.Add(child, loaded.IfLeft(() => null));
         }
 
         return list;
     }
+
+    private Either<Error, string> LoadGift(Child child)
+        => from gift in wishList.IdentifyGift(child)
+            from manufactured in factory.FindManufacturedGift(gift)
+            from finalGift in inventory.PickUpGift(manufactured.BarCode)
+            select $"Gift: {finalGift.Name} has been loaded!";
 }
