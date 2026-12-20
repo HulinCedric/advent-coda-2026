@@ -1,6 +1,6 @@
 using Detector.Symbols;
 
-namespace Detector;
+namespace Detector.Readings;
 
 internal sealed record Reading(int Energy, bool HeardLetter, bool HeardDigit, ReadingStatus Status)
 {

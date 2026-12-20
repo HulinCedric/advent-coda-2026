@@ -1,4 +1,4 @@
-namespace Detector;
+namespace Detector.Readings;
 
 internal enum ReadingStatus
 {
