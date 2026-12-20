@@ -1,4 +1,4 @@
-namespace Detector;
+namespace Detector.Symbols;
 
 internal sealed record Letter(char Character) : Symbol
 {

@@ -1,3 +1,5 @@
+using Detector.Symbols;
+
 namespace Detector;
 
 internal sealed record Reading(int Energy, bool HeardLetter, bool HeardDigit, ReadingStatus Status)

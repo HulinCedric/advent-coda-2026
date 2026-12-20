@@ -1,4 +1,4 @@
-namespace Detector;
+namespace Detector.Symbols;
 
 internal sealed record Digit(char Character) : Symbol
 {

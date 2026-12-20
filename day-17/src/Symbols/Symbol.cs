@@ -1,4 +1,4 @@
-namespace Detector;
+namespace Detector.Symbols;
 
 internal closed record Symbol
 {

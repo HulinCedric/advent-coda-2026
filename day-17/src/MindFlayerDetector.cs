@@ -1,3 +1,4 @@
+using Detector.Symbols;
 using LanguageExt;
 using static LanguageExt.Prelude;
 
