@@ -1,23 +1,24 @@
+using LanguageExt;
+using static LanguageExt.Prelude;
+
 namespace Detector;
 
 public class MindFlayerDetector
 {
+    private const string UpsideDownPrefix = "UD-";
+    private const int MinimumPayloadLength = 6;
+
     public bool IsMindFlayerSignal(string? signal)
+        => Payload(signal).Exists(IsMindFlayerPayload);
+
+    private static Option<string> Payload(string? signal)
+        => Optional(signal)
+            .Filter(candidate => candidate.StartsWith(UpsideDownPrefix, StringComparison.Ordinal))
+            .Map(candidate => candidate[UpsideDownPrefix.Length..])
+            .Filter(payload => payload.Length >= MinimumPayloadLength);
+
+    private static bool IsMindFlayerPayload(string payload)
     {
-        if (signal is null)
-        {
-            return false;
-        }
-
-        if (!signal.StartsWith("UD-", StringComparison.Ordinal)) return false;
-
-        string payload = signal.Substring(3);
-
-        if (payload.Length < 6)
-        {
-            return false;
-        }
-
         int energy = 0;
         bool hasAlpha = false;
         bool hasDigit = false;
