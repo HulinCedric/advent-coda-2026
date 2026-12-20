@@ -3,14 +3,12 @@
 ## [unreleased]
 
 ### Features
-
 - feat: optimisation du moteur de chargement #181
 - feat: réduction du chaos systémique #185
 - feat: gestion des cadeaux manquants #188
 - feat: refonte de la composition du pipeline #193
 
 ### Fixes
-
 - fix: isolation des effets de bord #183
 - fix: ajout d'une protection contre Vecna #184
 - fix: amélioration de la traçabilité système #195
@@ -20,20 +18,17 @@
 - fix: isolation des effets de bord #209
 
 ### Refactor
-
 - refactor: correction d'une dérive temporelle #190
 - refactor: ajout des métriques de surveillance #199
 - refactor: optimisation du moteur de chargement #200
 
 ### Tests
-
 - test: optimisation du moteur de chargement #192
 - test: alignement avec les invariants métier #194
 - test: correction des états invalides #196
 - test: ajout d'une protection contre Vecna #205
 
 ### Documentation
-
 - docs: nettoyage du code legacy #182
 - docs: alignement avec les invariants métier #189
 - docs: isolation des effets de bord #191
@@ -41,7 +36,6 @@
 - docs: renforcement de la validation #207
 
 ### Chores
-
 - chore: stabilisation de la cohérence temporelle #186
 - chore: ajout des scénarios d'échec #187
 - chore: ajout du chargement des cadeaux #201
@@ -53,13 +47,11 @@
 ## [0.2.0] - 2026-12-19
 
 ### Features
-
 - feat: réduction du chaos systémique #142
 - feat: nettoyage du code legacy #147
 - feat: ajout du chargement des cadeaux #157
 
 ### Fixes
-
 - fix: ajout de logs structurés #145
 - fix: suppression du flux basé sur exceptions #152
 - fix: stabilisation de la cohérence temporelle #155
@@ -70,7 +62,6 @@
 - fix: prévention de la propagation de null #177
 
 ### Refactor
-
 - refactor: ajout d'une protection contre Vecna #141
 - refactor: réduction du chaos systémique #143
 - refactor: documentation des mutations du système #156
@@ -80,7 +71,6 @@
 - refactor: introduction d'un modèle d'erreur explicite #180
 
 ### Tests
-
 - test: correction des états invalides #144
 - test: correction des états invalides #149
 - test: correction d'une dérive temporelle #150
@@ -93,7 +83,6 @@
 - test: amélioration de la lisibilité du flux #178
 
 ### Documentation
-
 - docs: ajout des métriques de surveillance #148
 - docs: ajout de logs structurés #158
 - docs: ajout d'une protection contre Vecna #163
@@ -102,7 +91,6 @@
 - docs: refonte de la composition du pipeline #169
 
 ### Chores
-
 - chore: optimisation du moteur de chargement #146
 - chore: simplification de l'orchestration #151
 - chore: optimisation du moteur de chargement #160
@@ -112,7 +100,6 @@
 ## [0.1.0] - 2026-12-10
 
 ### Features
-
 - feat: ajout du chargement des cadeaux #111
 - feat: isolation des effets de bord #112
 - feat: documentation des mutations du système #114
@@ -120,7 +107,6 @@
 - feat: isolation des effets de bord #139
 
 ### Fixes
-
 - fix: nettoyage du code legacy #117
 - fix: amélioration de la lisibilité du flux #129
 - fix: ajout d'une protection contre Vecna #130
@@ -128,7 +114,6 @@
 - fix: amélioration de la traçabilité système #137
 
 ### Refactor
-
 - refactor: renforcement de la validation #104
 - refactor: ajout du chargement des cadeaux #105
 - refactor: ajout du chargement des cadeaux #109
@@ -139,7 +124,6 @@
 - refactor: correction d'une dérive temporelle #125
 
 ### Tests
-
 - test: nettoyage du code legacy #102
 - test: ajout d'une protection contre Vecna #107
 - test: amélioration de la lisibilité du flux #120
@@ -151,7 +135,6 @@
 - test: sécurisation de la timeline #138
 
 ### Documentation
-
 - docs: ajout des scénarios d'échec #101
 - docs: nettoyage du code legacy #103
 - docs: introduction d'un modèle d'erreur explicite #121
@@ -161,7 +144,6 @@
 - docs: optimisation du moteur de chargement #140
 
 ### Chores
-
 - chore: création du christmas-system #000
 - chore: ajout des métriques de surveillance #106
 - chore: documentation des mutations du système #108
