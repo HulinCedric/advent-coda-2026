@@ -24,11 +24,12 @@ public class BusinessTest
         _factory.Add(_toy, _manufacturedGift);
         _inventory.Add(BarCode, _toy);
 
-        var sleigh = _sut.LoadGiftsInSleigh(_john);
+        var result = _sut.LoadGiftsInSleighSafe(_john);
 
-        sleigh[_john]
-            .Should()
-            .Be("Gift: Toy has been loaded!");
+        result.Should()
+            .BeRight(sleigh => sleigh[_john]
+                .Should()
+                .Be("Gift: Toy has been loaded!"));
     }
 
     [Fact]
