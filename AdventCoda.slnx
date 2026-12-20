@@ -1,54 +1,54 @@
 <Solution>
-  <Folder Name="/Chapitre 0 - Avant que tout commence/">
+  <Folder Name="/Chapitre 00 - Avant que tout commence/">
     <File Path="day-00/README.md" />
     <Project Path="day-00/src/SockMatch.csproj" />
     <Project Path="day-00/tests/SockMatch.Tests.csproj" />
   </Folder>
-  <Folder Name="/Chapitre 1 - Le message sous la surface/">
+  <Folder Name="/Chapitre 01 - Le message sous la surface/">
     <File Path="day-01/README.md" />
     <Project Path="day-01/src/Day01.csproj" />
     <Project Path="day-01/tests/Day01.Tests.csproj" />
   </Folder>
-  <Folder Name="/Chapitre 2 - Le registre corrompu/">
+  <Folder Name="/Chapitre 02 - Le registre corrompu/">
     <File Path="day-02/README.md" />
     <Project Path="day-02/src/Enfants.csproj" />
     <Project Path="day-02/tests/Enfants.Tests.csproj" />
   </Folder>
-  <Folder Name="/Chapitre 3 - Une histoire de sauvegarde/">
+  <Folder Name="/Chapitre 03 - Une histoire de sauvegarde/">
     <File Path="day-03/README.md" />
     <File Path="day-03/backup.sh" />
     <File Path="day-03/install-backup.sh" />
     <Project Path="day-03/tests/Day03.Tests.csproj" />
   </Folder>
-  <Folder Name="/Chapitre 4 - Un rythme instable/">
+  <Folder Name="/Chapitre 04 - Un rythme instable/">
     <File Path="day-04/README.md" />
     <Project Path="day-04/src/Day04.csproj" />
     <Project Path="day-04/tests/Day04.Tests.csproj" />
   </Folder>
-  <Folder Name="/Chapitre 5 - Un classement sous influence/">
+  <Folder Name="/Chapitre 05 - Un classement sous influence/">
     <File Path="day-05/README.md" />
     <File Path="day-05/workshops.db" />
     <Project Path="day-05/src/Core/Day05.Core.csproj" />
     <Project Path="day-05/src/Infrastructure/Day05.Infrastructure.csproj" />
     <Project Path="day-05/tests/Day05.Tests.csproj" />
   </Folder>
-  <Folder Name="/Chapitre 6 - Un système trop fragile…/">
+  <Folder Name="/Chapitre 06 - Un système trop fragile…/">
     <File Path="day-06/README.md" />
     <File Path="day-06/gqs.txt" />
     <Project Path="day-06/src/GQS.csproj" />
     <Project Path="day-06/tests/GQS.Tests.csproj" />
   </Folder>
-  <Folder Name="/Chapitre 7 - Une disparition/">
+  <Folder Name="/Chapitre 07 - Une disparition/">
     <File Path="day-07/README.md" />
     <Project Path="day-07/src/Workshop.csproj" />
     <Project Path="day-07/tests/Workshop.Tests.csproj" />
   </Folder>
-  <Folder Name="/Chapitre 8 - Les températures fracturées/">
+  <Folder Name="/Chapitre 08 - Les températures fracturées/">
     <File Path="day-08/example-mapping-diagrams.md" />
     <File Path="day-08/example-mapping.md" />
     <File Path="day-08/README.md" />
   </Folder>
-  <Folder Name="/Chapitre 9 - Le détecteur de portails/">
+  <Folder Name="/Chapitre 09 - Le détecteur de portails/">
     <File Path="day-09/README.md" />
     <File Path="day-09/example-mapping-diagrams.md" />
     <File Path="day-09/example-mapping.md" />
