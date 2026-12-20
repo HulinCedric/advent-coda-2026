@@ -57,6 +57,20 @@ public class BusinessTest
     }
 
     [Fact]
+    public void Gifts_ShouldNotBeLoaded_GivenOneOfManyChildrenIsNotOnWishList()
+    {
+        var jane = new Child("Jane");
+
+        _wishList.Add(_john, _toy);
+        _factory.Add(_toy, _manufacturedGift);
+        _inventory.Add(BarCode, _toy);
+
+        _sut.LoadGiftsInSleigh(_john, jane)
+            .Should()
+            .Be(Error.New("Missing gift: Child wasn't nice this year!"));
+    }
+
+    [Fact]
     public void Gift_ShouldNotBeLoaded_GivenChildIsNotOnWishList()
         => _sut.LoadGiftsInSleigh(_john)
             .Should()
