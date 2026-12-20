@@ -146,4 +146,9 @@
     <Project Path="day-17/src/Detector.csproj" />
     <Project Path="day-17/tests/Detector.Tests.csproj" />
   </Folder>
+  <Folder Name="/Chapitre 18 - Une brèche dans la réalité/">
+    <File Path="day-18/README.md" />
+    <Project Path="day-18/src/Sleigh.csproj" />
+    <Project Path="day-18/tests/Sleigh.Tests.csproj" />
+  </Folder>
 </Solution>
