@@ -28,6 +28,10 @@ public class MindFlayerDetectorTests
     public void Should_reject_signal_drained_below_zero_even_if_it_recovers()
         => _detector.IsMindFlayerSignal("UD-!ZZZZZ").Should().BeFalse();
 
+    [Fact]
+    public void Should_reject_letters_only_signal_even_with_a_drain()
+        => _detector.IsMindFlayerSignal("UD-EE!AAA").Should().BeFalse();
+
     [Theory]
     [InlineData("UD-A1")]
     [InlineData("UD-555411")]
