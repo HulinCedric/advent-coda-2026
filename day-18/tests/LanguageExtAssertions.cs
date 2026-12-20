@@ -39,14 +39,33 @@ public sealed class OptionAssertions<T>(Option<T> subject, AssertionChain chain)
 public sealed class EitherAssertions<TLeft, TRight>(Either<TLeft, TRight> subject, AssertionChain chain)
 {
     public AndConstraint<EitherAssertions<TLeft, TRight>> Be(
-        Either<TLeft, TRight> expected,
+        TLeft expected,
         string because = "",
         params object[] becauseArgs)
     {
         chain
             .BecauseOf(because, becauseArgs)
-            .ForCondition(subject.Equals(expected))
-            .FailWith("Expected {context:either} to be {0}{reason}, but found {1}.", expected, subject);
+            .ForCondition(subject.IsLeft)
+            .FailWith("Expected {context:either} to be Left {0}{reason}, but found to be Right {1}.", expected, RightValue)
+            .Then
+            .ForCondition(Equals(LeftValue, expected))
+            .FailWith("Expected {context:either} to be Left {0}{reason}, but found to be Left {1}.", expected, LeftValue);
+
+        return new AndConstraint<EitherAssertions<TLeft, TRight>>(this);
+    }
+
+    public AndConstraint<EitherAssertions<TLeft, TRight>> Be(
+        TRight expected,
+        string because = "",
+        params object[] becauseArgs)
+    {
+        chain
+            .BecauseOf(because, becauseArgs)
+            .ForCondition(subject.IsRight)
+            .FailWith("Expected {context:either} to be Right {0}{reason}, but found to be Left {1}.", expected, LeftValue)
+            .Then
+            .ForCondition(Equals(RightValue, expected))
+            .FailWith("Expected {context:either} to be Right {0}{reason}, but found to be Right {1}.", expected, RightValue);
 
         return new AndConstraint<EitherAssertions<TLeft, TRight>>(this);
     }
@@ -63,17 +82,15 @@ public sealed class EitherAssertions<TLeft, TRight>(Either<TLeft, TRight> subjec
         return new AndWhichConstraint<EitherAssertions<TLeft, TRight>, TRight>(this, RightValue);
     }
 
-    public AndWhichConstraint<EitherAssertions<TLeft, TRight>, TRight> BeRight(
-        TRight expected,
+    public AndConstraint<EitherAssertions<TLeft, TRight>> BeRight(
+        Action<TRight> action,
         string because = "",
         params object[] becauseArgs)
     {
-        chain
-            .BecauseOf(because, becauseArgs)
-            .ForCondition(subject.Match(Left: _ => false, Right: right => Equals(right, expected)))
-            .FailWith("Expected {context:either} to be Right {0}{reason}, but found {1}.", expected, subject);
+        BeRight(because, becauseArgs);
+        subject.IfRight(action);
 
-        return new AndWhichConstraint<EitherAssertions<TLeft, TRight>, TRight>(this, RightValue);
+        return new AndConstraint<EitherAssertions<TLeft, TRight>>(this);
     }
 
     public AndWhichConstraint<EitherAssertions<TLeft, TRight>, TLeft> BeLeft(
@@ -88,17 +105,15 @@ public sealed class EitherAssertions<TLeft, TRight>(Either<TLeft, TRight> subjec
         return new AndWhichConstraint<EitherAssertions<TLeft, TRight>, TLeft>(this, LeftValue);
     }
 
-    public AndWhichConstraint<EitherAssertions<TLeft, TRight>, TLeft> BeLeft(
-        TLeft expected,
+    public AndConstraint<EitherAssertions<TLeft, TRight>> BeLeft(
+        Action<TLeft> action,
         string because = "",
         params object[] becauseArgs)
     {
-        chain
-            .BecauseOf(because, becauseArgs)
-            .ForCondition(subject.Match(Left: left => Equals(left, expected), Right: _ => false))
-            .FailWith("Expected {context:either} to be Left {0}{reason}, but found {1}.", expected, subject);
+        BeLeft(because, becauseArgs);
+        subject.IfLeft(action);
 
-        return new AndWhichConstraint<EitherAssertions<TLeft, TRight>, TLeft>(this, LeftValue);
+        return new AndConstraint<EitherAssertions<TLeft, TRight>>(this);
     }
 
     private TRight RightValue => subject.Match(Left: _ => default!, Right: right => right);
