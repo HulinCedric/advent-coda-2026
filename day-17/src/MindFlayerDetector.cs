@@ -20,84 +20,53 @@ public class MindFlayerDetector
             .Filter(payload => payload.Length >= MinimumPayloadLength);
 
     private static Reading Listen(string payload)
-        => payload
-            .Select(Pulse.Of)
-            .Aggregate(Reading.Silence, (reading, pulse) => reading.Receive(pulse));
+        => payload.Aggregate(Reading.Silence, (reading, symbol) => reading.Receive(symbol));
 }
 
-internal enum PulseKind
-{
-    Letter,
-    Digit,
-    Boost,
-    Drain,
-    Noise
-}
-
-internal readonly record struct Pulse(PulseKind Kind, int Energy)
+internal sealed record Reading(int Energy, bool HeardLetter, bool HeardDigit, bool? Verdict = null)
 {
     private const int BoostEnergy = 10;
     private const int DrainEnergy = -5;
-
-    public static Pulse Of(char symbol)
-        => symbol switch
-        {
-            >= 'A' and <= 'Z' => new Pulse(PulseKind.Letter, symbol - 'A' + 1),
-            >= '0' and <= '9' => new Pulse(PulseKind.Digit, symbol - '0'),
-            '#' => new Pulse(PulseKind.Boost, BoostEnergy),
-            '!' => new Pulse(PulseKind.Drain, DrainEnergy),
-            _ => new Pulse(PulseKind.Noise, 0)
-        };
-}
-
-internal closed record Reading
-{
-    public static Reading Silence => new Listening(Energy: 0, HeardLetter: false, HeardDigit: false);
-    public static Reading Overloaded => new Settled(Verdict: true);
-    public static Reading Drained => new Settled(Verdict: false);
-    public static Reading Corrupted => new Settled(Verdict: false);
-
-    public abstract bool RevealsMindFlayer { get; }
-
-    public abstract Reading Receive(Pulse pulse);
-}
-
-internal sealed record Listening(int Energy, bool HeardLetter, bool HeardDigit) : Reading
-{
     private const int OverloadThreshold = 100;
     private const int DigitOnlyThreshold = 21;
 
-    public override bool RevealsMindFlayer
-        => (HeardLetter, HeardDigit) switch
+    public static Reading Silence => new(Energy: 0, HeardLetter: false, HeardDigit: false);
+
+    public bool RevealsMindFlayer
+        => Verdict ?? (HeardLetter, HeardDigit) switch
         {
             (true, true) => int.IsEvenInteger(Energy),
             (false, true) => Energy > DigitOnlyThreshold,
             _ => false
         };
 
-    public override Reading Receive(Pulse pulse)
-        => pulse.Kind == PulseKind.Noise
-            ? Corrupted
-            : Settle(Absorb(pulse));
+    public Reading Receive(char symbol)
+        => Verdict is not null
+            ? this
+            : symbol switch
+            {
+                >= 'A' and <= 'Z' => Absorb(symbol - 'A' + 1, letter: true),
+                >= '0' and <= '9' => Absorb(symbol - '0', digit: true),
+                '#' => Absorb(BoostEnergy),
+                '!' => Absorb(DrainEnergy),
+                _ => Decided(false)
+            };
 
-    private Listening Absorb(Pulse pulse)
-        => new(
-            Energy + pulse.Energy,
-            HeardLetter || pulse.Kind == PulseKind.Letter,
-            HeardDigit || pulse.Kind == PulseKind.Digit);
+    private Reading Absorb(int energy, bool letter = false, bool digit = false)
+        => Settle(this with
+        {
+            Energy = Energy + energy,
+            HeardLetter = HeardLetter || letter,
+            HeardDigit = HeardDigit || digit
+        });
 
-    private static Reading Settle(Listening reading)
+    private static Reading Settle(Reading reading)
         => reading.Energy switch
         {
-            > OverloadThreshold => Overloaded,
-            < 0 => Drained,
+            > OverloadThreshold => reading.Decided(true),
+            < 0 => reading.Decided(false),
             _ => reading
         };
-}
 
-internal sealed record Settled(bool Verdict) : Reading
-{
-    public override bool RevealsMindFlayer => Verdict;
-
-    public override Reading Receive(Pulse pulse) => this;
+    private Reading Decided(bool verdict) => this with { Verdict = verdict };
 }
