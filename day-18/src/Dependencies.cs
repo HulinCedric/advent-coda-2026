@@ -13,9 +13,9 @@ public class Factory : Dictionary<Gift, ManufacturedGift>
 
 public class Inventory : Dictionary<string, Gift>
 {
-    public Gift PickUpGift(string barCode)
+    public Either<Error, Gift> PickUpGift(string barCode)
     {
-        return ContainsKey(barCode) ? this[barCode] : null;
+        return ContainsKey(barCode) ? this[barCode] : Error.New("Missing gift: The gift has probably been misplaced by the elves!");
     }
 }
 

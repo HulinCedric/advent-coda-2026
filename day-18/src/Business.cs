@@ -23,9 +23,11 @@ public class Business(Factory factory, Inventory inventory, WishList wishList)
 
             var manufactured = found.IfLeft(() => null);
 
-            var finalGift = inventory.PickUpGift(manufactured.BarCode);
-            if (finalGift is null)
-                return Error.New("Missing gift: The gift has probably been misplaced by the elves!");
+            var pickedUp = inventory.PickUpGift(manufactured.BarCode);
+            if (pickedUp.IsLeft)
+                return pickedUp.Map(_ => list);
+
+            var finalGift = pickedUp.IfLeft(() => null);
 
             list.Add(child, $"Gift: {finalGift.Name} has been loaded!");
         }
