@@ -44,6 +44,7 @@
 - chore: amélioration de la traçabilité système #208
 - chore: gestion des cadeaux manquants #210
 - chore: ajout du chargement des cadeaux #211
+
 ## [0.2.0] - 2026-12-19
 
 ### Features
@@ -97,6 +98,7 @@
 - chore: correction des états invalides #164
 - chore: simplification de l'orchestration #173
 - chore: optimisation du moteur de chargement #179
+
 ## [0.1.0] - 2026-12-10
 
 ### Features
