@@ -12,6 +12,10 @@ updates:
     open-pull-requests-limit: 10
     commit-message:
       prefix: "chore(deps)"
+    ignore:
+      # ImageSharp 3.2+ needs a Six Labors license key to build in Release: day 20 stays on 3.1
+      - dependency-name: "SixLabors.ImageSharp"
+        versions: [">=3.2.0"]
 
   # .NET SDK pinned in global.json
   - package-ecosystem: dotnet-sdk
