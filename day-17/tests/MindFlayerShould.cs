@@ -19,8 +19,10 @@ public class MindFlayerDetectorTests
     public void Should_reject_payload_shorter_than_six_characters()
         => _detector.IsMindFlayerSignal("UD-ZZZZZ").Should().BeFalse();
 
-    [Fact]
-    public void Should_detect_strong_signal() => _detector.IsMindFlayerSignal("UD-ZZZZZZ").Should().BeTrue();
+    [Theory]
+    [InlineData("UD-ZZZZZZ")]
+    [InlineData("UD-ZZZVA!")]
+    public void Should_detect_strong_signal(string signal) => _detector.IsMindFlayerSignal(signal).Should().BeTrue();
 
     [Theory]
     [InlineData("UD-A1")]
