@@ -4,10 +4,12 @@ public class MindFlayerDetector
 {
     public bool IsMindFlayerSignal(string? signal)
     {
-        if (signal is null || !signal.StartsWith("UD-", StringComparison.Ordinal))
+        if (signal is null)
         {
             return false;
         }
+
+        if (!signal.StartsWith("UD-", StringComparison.Ordinal)) return false;
 
         string payload = signal.Substring(3);
 
