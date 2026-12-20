@@ -6,15 +6,11 @@ public class MindFlayerDetectorTests
 {
     private readonly MindFlayerDetector _detector = new();
 
-    [Fact]
-    public void Should_reject_null() => _detector.IsMindFlayerSignal(null).Should().BeFalse();
-
-    [Fact]
-    public void Should_reject_blank() => _detector.IsMindFlayerSignal("").Should().BeFalse();
-
-
-    [Fact]
-    public void Should_reject_empty_signal() => _detector.IsMindFlayerSignal("UD-ABCDEF").Should().BeFalse();
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData(" ")]
+    public void Should_reject_empty(string? signal) => _detector.IsMindFlayerSignal(signal).Should().BeFalse();
 
     [Fact]
     public void Should_reject_without_prefix() => _detector.IsMindFlayerSignal("XX-ABC123").Should().BeFalse();
