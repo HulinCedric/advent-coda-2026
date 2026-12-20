@@ -42,6 +42,7 @@ public class MindFlayerDetectorTests
 
     [Theory]
     [InlineData("UD-A1A1A2")]
+    [InlineData("UD-E5!000")]
     public void Should_reject_mixed_signal_with_odd_energy(string signal)
         => _detector.IsMindFlayerSignal(signal).Should().BeFalse();
 
