@@ -18,7 +18,7 @@ body = """
 {% for entry in commits | commit_groups(groups=commit_parsers_groups) %}
     ### {{ entry.group | striptags | trim | upper_first }}
     {% for commit in entry.commits %}\
-        - {{ commit.raw_message | split(pat="\n") | first | trim }}
+        - {{ commit.message | split(pat="\n") | first | trim }}
     {% endfor %}\
 {% endfor %}
 """
