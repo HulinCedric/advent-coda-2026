@@ -19,12 +19,11 @@ public class Business(Factory factory, Inventory inventory, WishList wishList)
 
                 var manufactured = factory.FindManufacturedGift(gift);
                 if (manufactured is null)
-                    throw new InvalidOperationException("Missing gift: Gift wasn't manufactured!");
+                    return Error.New("Missing gift: Gift wasn't manufactured!");
 
                 var finalGift = inventory.PickUpGift(manufactured.BarCode);
                 if (finalGift is null)
-                    throw new InvalidOperationException(
-                        "Missing gift: The gift has probably been misplaced by the elves!");
+                    return Error.New("Missing gift: The gift has probably been misplaced by the elves!");
 
                 list.Add(child, $"Gift: {finalGift.Name} has been loaded!");
             }
