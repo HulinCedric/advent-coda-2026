@@ -54,10 +54,8 @@ public class BusinessTest
         _wishList.Add(_john, _toy);
         _factory.Add(_toy, _manufacturedGift);
 
-        var act = () => _sut.LoadGiftsInSleigh(_john);
-
-        act.Should()
-            .Throw<InvalidOperationException>()
-            .WithMessage("Missing gift: The gift has probably been misplaced by the elves!");
+        _sut.LoadGiftsInSleighSafe(_john)
+            .Should()
+            .Be(Error.New("Missing gift: The gift has probably been misplaced by the elves!"));
     }
 }
