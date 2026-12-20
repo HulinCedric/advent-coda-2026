@@ -1,6 +1,6 @@
 # Systèmes de Noël
 
-## [unreleased]
+## [Unreleased]
 
 ### Features
 - optimisation du moteur de chargement #181
