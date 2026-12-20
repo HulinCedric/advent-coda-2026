@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <ProjectReference Include="..\src\Steganography.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <None Update="panthere.png">
+        <DependentUpon>ImageTests.cs</DependentUpon>
+      </None>
+    </ItemGroup>
+
+</Project>
