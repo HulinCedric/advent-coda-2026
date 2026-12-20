@@ -8,20 +8,9 @@ public class Business(Factory factory, Inventory inventory, WishList wishList)
 {
     public Either<Error, Sleigh> LoadGiftsInSleigh(params Child[] children)
         => toSeq(children)
-            .Traverse(child => LoadGift(child).Map(loaded => (child, loaded)))
+            .Traverse(child => LoadGift(child).Map(loaded => KeyValuePair.Create(child, loaded)))
             .As()
-            .Map(ToSleigh);
-
-    private static Sleigh ToSleigh(Seq<(Child Child, string Loaded)> loads)
-    {
-        var sleigh = new Sleigh();
-        foreach (var (child, loaded) in loads)
-        {
-            sleigh.Add(child, loaded);
-        }
-
-        return sleigh;
-    }
+            .Map(loads => new Sleigh(loads));
 
     private Either<Error, string> LoadGift(Child child)
         => from gift in wishList.IdentifyGift(child)
