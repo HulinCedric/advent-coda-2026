@@ -50,7 +50,7 @@ internal readonly record struct Pulse(PulseKind Kind, int Energy)
         };
 }
 
-internal abstract record Reading
+internal closed record Reading
 {
     public static Reading Silence => new Listening(Energy: 0, HeardLetter: false, HeardDigit: false);
     public static Reading Overloaded => new Settled(Verdict: true);
