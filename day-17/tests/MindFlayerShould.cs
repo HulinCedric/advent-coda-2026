@@ -24,6 +24,10 @@ public class MindFlayerDetectorTests
     [InlineData("UD-ZZZVA!")]
     public void Should_detect_strong_signal(string signal) => _detector.IsMindFlayerSignal(signal).Should().BeTrue();
 
+    [Fact]
+    public void Should_reject_signal_drained_below_zero_even_if_it_recovers()
+        => _detector.IsMindFlayerSignal("UD-!ZZZZZ").Should().BeFalse();
+
     [Theory]
     [InlineData("UD-A1")]
     [InlineData("UD-555411")]
