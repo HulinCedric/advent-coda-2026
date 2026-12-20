@@ -68,6 +68,7 @@ public class MindFlayerDetectorTests
 
     [Theory]
     [InlineData("UD-ABC$12")]
+    [InlineData("UD-$999999")]
     [InlineData("UD-ÉAAAAA")]
     [InlineData("UD-\u066311111")]
     public void Should_reject_invalid_char(string signal) => _detector.IsMindFlayerSignal(signal).Should().BeFalse();
