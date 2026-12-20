@@ -1,4 +1,3 @@
 [*.cs]
-# The starter is kept as provided: culture-sensitive StartsWith and an instance method that uses no instance data
-dotnet_diagnostic.CA1310.severity = none
+# The starter is kept as provided: an instance method that uses no instance data
 dotnet_diagnostic.CA1822.severity = none
