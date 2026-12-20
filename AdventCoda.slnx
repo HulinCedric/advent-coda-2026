@@ -141,4 +141,9 @@
     <Project Path="day-16/src/Day16.csproj" />
     <Project Path="day-16/tests/Day16.Tests.csproj" />
   </Folder>
+  <Folder Name="/Chapitre 17 - Le signal sous la tempête/">
+    <File Path="day-17/README.md" />
+    <Project Path="day-17/src/Detector.csproj" />
+    <Project Path="day-17/tests/Detector.Tests.csproj" />
+  </Folder>
 </Solution>

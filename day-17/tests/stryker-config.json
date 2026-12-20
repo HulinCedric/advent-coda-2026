@@ -1,0 +1,8 @@
+{
+  "stryker-config": {
+    "solution": "../../AdventCoda.slnx",
+    "project": "Detector.csproj",
+    "test-runner": "mtp",
+    "reporters": ["progress", "cleartexttree", "html"]
+  }
+}
