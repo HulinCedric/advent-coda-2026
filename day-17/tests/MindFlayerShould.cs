@@ -21,6 +21,7 @@ public class MindFlayerDetectorTests
     [Theory]
     [InlineData("UD-A1")]
     [InlineData("UD-555411")]
+    [InlineData("UD-000000")]
     public void Should_reject_weak_signal(string signal) => _detector.IsMindFlayerSignal(signal).Should().BeFalse();
 
     [Fact]
