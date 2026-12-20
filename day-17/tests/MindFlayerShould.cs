@@ -22,7 +22,13 @@ public class MindFlayerDetectorTests
     [InlineData("UD-A1")]
     [InlineData("UD-555411")]
     [InlineData("UD-000000")]
+    [InlineData("UD-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")]
     public void Should_reject_weak_signal(string signal) => _detector.IsMindFlayerSignal(signal).Should().BeFalse();
+
+    [Theory]
+    [InlineData("UD-##########")]
+    public void Should_reject_too_strong_signal(string signal)
+        => _detector.IsMindFlayerSignal(signal).Should().BeFalse();
 
     [Fact]
     public void Should_accept_mixed_signal_with_even_energy()
@@ -37,10 +43,6 @@ public class MindFlayerDetectorTests
 
     [Fact]
     public void Should_accept_high() => _detector.IsMindFlayerSignal("UD-11#99190").Should().BeTrue();
-
-    [Fact]
-    public void Should_not_accept()
-        => _detector.IsMindFlayerSignal("UD-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!").Should().BeFalse();
 
     [Fact]
     public void Should_reject_invalid_char() => _detector.IsMindFlayerSignal("UD-ABC$12").Should().BeFalse();
