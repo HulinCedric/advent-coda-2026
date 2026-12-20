@@ -47,8 +47,10 @@ public class MindFlayerDetectorTests
     public void Should_reject_mixed_signal_with_odd_energy(string signal)
         => _detector.IsMindFlayerSignal(signal).Should().BeFalse();
 
-    [Fact]
-    public void Should_accept_high_digit_energy() => _detector.IsMindFlayerSignal("UD-999999").Should().BeTrue();
+    [Theory]
+    [InlineData("UD-999999")]
+    [InlineData("UD-994000")]
+    public void Should_accept_high_digit_energy(string signal) => _detector.IsMindFlayerSignal(signal).Should().BeTrue();
 
     [Fact]
     public void Should_accept_high() => _detector.IsMindFlayerSignal("UD-11#99190").Should().BeTrue();
