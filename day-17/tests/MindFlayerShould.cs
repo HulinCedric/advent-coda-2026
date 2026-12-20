@@ -57,6 +57,8 @@ public class MindFlayerDetectorTests
     [Fact]
     public void Should_accept_high() => _detector.IsMindFlayerSignal("UD-11#99190").Should().BeTrue();
 
-    [Fact]
-    public void Should_reject_invalid_char() => _detector.IsMindFlayerSignal("UD-ABC$12").Should().BeFalse();
+    [Theory]
+    [InlineData("UD-ABC$12")]
+    [InlineData("UD-ÉAAAAA")]
+    public void Should_reject_invalid_char(string signal) => _detector.IsMindFlayerSignal(signal).Should().BeFalse();
 }

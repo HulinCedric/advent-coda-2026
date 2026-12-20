@@ -31,7 +31,7 @@ public class MindFlayerDetector
         {
             char c = payload[i];
 
-            if (char.IsUpper(c))
+            if (char.IsAsciiLetterUpper(c))
             {
                 hasAlpha = true;
                 energy += (c - 'A' + 1);
