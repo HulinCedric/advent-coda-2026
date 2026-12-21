@@ -47,7 +47,8 @@ public class A_decoded_message
     [Fact]
     public void Is_empty_when_nothing_was_hidden()
     {
-        var encoded = Image.EncodeMessage(WhiteImage(), string.Empty);
+        using var image = WhiteImage();
+        using var encoded = Image.EncodeMessage(image, string.Empty);
 
         Image.DecodeMessage(encoded).Should().BeEmpty();
     }
@@ -57,7 +58,8 @@ public class A_decoded_message
     [InlineData("B")]
     public void Reveals_a_single_hidden_letter(string letter)
     {
-        var encoded = Image.EncodeMessage(WhiteImage(), letter);
+        using var image = WhiteImage();
+        using var encoded = Image.EncodeMessage(image, letter);
 
         Image.DecodeMessage(encoded).Should().Be(letter);
     }
@@ -65,7 +67,8 @@ public class A_decoded_message
     [Fact]
     public void Reveals_hidden_letters_in_their_order()
     {
-        var encoded = Image.EncodeMessage(WhiteImage(), "Hi");
+        using var image = WhiteImage();
+        using var encoded = Image.EncodeMessage(image, "Hi");
 
         Image.DecodeMessage(encoded).Should().Be("Hi");
     }
@@ -75,7 +78,8 @@ public class A_decoded_message
     {
         const string longMessage = "Merry Christmas from the North Pole!";
 
-        var encoded = Image.EncodeMessage(WhiteImage(), longMessage);
+        using var image = WhiteImage();
+        using var encoded = Image.EncodeMessage(image, longMessage);
 
         Image.DecodeMessage(encoded).Should().Be(longMessage);
     }
@@ -83,7 +87,8 @@ public class A_decoded_message
     [Fact]
     public void Is_found_in_an_image_narrower_than_the_length_header()
     {
-        var encoded = Image.EncodeMessage(WhiteImage(width: 10), "Hi");
+        using var image = WhiteImage(width: 10);
+        using var encoded = Image.EncodeMessage(image, "Hi");
 
         Image.DecodeMessage(encoded).Should().Be("Hi");
     }
@@ -93,7 +98,8 @@ public class A_decoded_message
     {
         const string longMessage = "Merry Christmas from the North Pole!";
 
-        var encoded = Image.EncodeMessage(ColoredImage(), longMessage);
+        using var image = ColoredImage();
+        using var encoded = Image.EncodeMessage(image, longMessage);
 
         Image.DecodeMessage(encoded).Should().Be(longMessage);
     }
@@ -103,7 +109,8 @@ public class A_decoded_message
     {
         const string festiveMessage = "Joyeux Noël 🎄";
 
-        var encoded = Image.EncodeMessage(WhiteImage(), festiveMessage);
+        using var image = WhiteImage();
+        using var encoded = Image.EncodeMessage(image, festiveMessage);
 
         Image.DecodeMessage(encoded).Should().Be(festiveMessage);
     }
