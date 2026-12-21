@@ -50,4 +50,12 @@ public class A_decoded_message
 
         Image.DecodeMessage(encoded).Should().Be(letter);
     }
+
+    [Fact]
+    public void Reveals_hidden_letters_in_their_order()
+    {
+        var encoded = Image.EncodeMessage(WhiteImage(), "Hi");
+
+        Image.DecodeMessage(encoded).Should().Be("Hi");
+    }
 }
