@@ -97,4 +97,14 @@ public class A_decoded_message
 
         Image.DecodeMessage(encoded).Should().Be(longMessage);
     }
+
+    [Fact]
+    public void Keeps_the_characters_written_on_several_bytes()
+    {
+        const string festiveMessage = "Joyeux Noël 🎄";
+
+        var encoded = Image.EncodeMessage(WhiteImage(), festiveMessage);
+
+        Image.DecodeMessage(encoded).Should().Be(festiveMessage);
+    }
 }
