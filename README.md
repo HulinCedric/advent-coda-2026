@@ -29,3 +29,4 @@ Les énoncés et le code de départ proviennent de [codadvent.fr](https://codadv
 | 18       | [Une brèche dans la réalité](day-18/README.md) | Refactorer le chargement des cadeaux dans le traîneau pour ne plus gérer les échecs avec des exceptions. | C# |
 | 19       | [Une ligne du temps corrompue...](day-19/README.md) | Reconstruire la chronologie d’un système à partir de son historique Git, sous la forme d’un CHANGELOG. | Git |
 | 20       | [La Panthère des Neiges](day-20/README.md) | Recréer le décodeur d’un message caché par stéganographie LSB dans une image. | C# |
+| 21       | [Le portail inversé](day-21/README.md) | Retrouver le mot de passe d’un portail en analysant son code de validation minifié dans le navigateur. | JavaScript |
