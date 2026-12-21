@@ -31,7 +31,7 @@ public class ImageTests
 
 public class A_decoded_message
 {
-    private static Image<Rgba32> WhiteImage() => new(100, 100, new Rgba32(255, 255, 255));
+    private static Image<Rgba32> WhiteImage(int width = 100) => new(width, 100, new Rgba32(255, 255, 255));
 
     [Fact]
     public void Is_empty_when_nothing_was_hidden()
@@ -67,5 +67,13 @@ public class A_decoded_message
         var encoded = Image.EncodeMessage(WhiteImage(), longMessage);
 
         Image.DecodeMessage(encoded).Should().Be(longMessage);
+    }
+
+    [Fact]
+    public void Is_found_in_an_image_narrower_than_the_length_header()
+    {
+        var encoded = Image.EncodeMessage(WhiteImage(width: 10), "Hi");
+
+        Image.DecodeMessage(encoded).Should().Be("Hi");
     }
 }

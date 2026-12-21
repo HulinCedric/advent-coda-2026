@@ -118,7 +118,7 @@ namespace Steganography
             var length = 0;
             for (var lengthBit = 0; lengthBit < LengthBits; lengthBit++)
             {
-                length = (length << 1) | LowestBit(encodedImage[lengthBit, 0], lengthBit % 3);
+                length = (length << 1) | LowestBit(PixelAt(encodedImage, lengthBit), lengthBit % 3);
             }
 
             var message = new byte[length];
