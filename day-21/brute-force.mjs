@@ -5,8 +5,10 @@
 //   - sha256(saisie) === empreinte figée
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { fileURLToPath } from "node:url";
 
-const file = process.argv[2];
+// Par défaut, le validator.min.js placé à côté de ce script.
+const file = process.argv[2] ?? fileURLToPath(new URL("validator.min.js", import.meta.url));
 const code = readFileSync(file, "utf8");
 
 // Récupère validate et PASSWORD du starter, sans exécuter la page (pas de document).
