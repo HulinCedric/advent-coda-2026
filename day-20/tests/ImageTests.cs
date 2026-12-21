@@ -17,20 +17,6 @@ public class ImageTests
         return image;
     }
 
-    [Fact]
-    public void Encode_Decode_Return_Original_Message()
-    {
-        var image = CreateTestImage();
-        const string secretMessage = "Ho! Ho! Ho! 🎅";
-
-        var encoded = Image.EncodeMessage(image, secretMessage);
-
-        Assert.Equal(secretMessage, Image.DecodeMessage(encoded));
-    }
-}
-
-public class A_decoded_message
-{
     private static Image<Rgba32> WhiteImage(int width = 100) => new(width, 100, new Rgba32(255, 255, 255));
 
     private static Image<Rgba32> ColoredImage()
@@ -42,6 +28,17 @@ public class A_decoded_message
             image[x, y] = new Rgba32((byte) (x * 7), (byte) (y * 13), (byte) (x + y));
 
         return image;
+    }
+
+    [Fact]
+    public void Encode_Decode_Return_Original_Message()
+    {
+        var image = CreateTestImage();
+        const string secretMessage = "Ho! Ho! Ho! 🎅";
+
+        var encoded = Image.EncodeMessage(image, secretMessage);
+
+        Assert.Equal(secretMessage, Image.DecodeMessage(encoded));
     }
 
     [Fact]
