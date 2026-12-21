@@ -163,4 +163,9 @@
     <Project Path="day-20/src/Steganography.csproj" />
     <Project Path="day-20/tests/Steganography.Tests.csproj" />
   </Folder>
+  <Folder Name="/Chapitre 21 - Le portail inversé/">
+    <File Path="day-21/README.md" />
+    <File Path="day-21/index.html" />
+    <File Path="day-21/validator.min.js" />
+  </Folder>
 </Solution>
