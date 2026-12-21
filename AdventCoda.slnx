@@ -158,4 +158,9 @@
     <File Path="day-19/CHANGELOG.md" />
     <File Path="day-19/compte-rendu.md" />
   </Folder>
+  <Folder Name="/Chapitre 20 - La Panthère des Neiges/">
+    <File Path="day-20/README.md" />
+    <Project Path="day-20/src/Steganography.csproj" />
+    <Project Path="day-20/tests/Steganography.Tests.csproj" />
+  </Folder>
 </Solution>
