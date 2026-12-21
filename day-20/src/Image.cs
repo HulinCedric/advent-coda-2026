@@ -116,7 +116,7 @@ namespace Steganography
         public static string DecodeMessage(Image<Rgba32> encodedImage)
         {
             var length = 0;
-            for (var lengthBit = 0; lengthBit < 32; lengthBit++)
+            for (var lengthBit = 0; lengthBit < LengthBits; lengthBit++)
             {
                 length = (length << 1) | LowestBit(encodedImage[lengthBit, 0], lengthBit % 3);
             }
@@ -124,14 +124,18 @@ namespace Steganography
             var message = new byte[length];
             for (var bitIndex = 0; bitIndex < length * 8; bitIndex++)
             {
-                var pixelIndex = 32 + bitIndex / 3;
-                var pixel = encodedImage[pixelIndex % encodedImage.Width, pixelIndex / encodedImage.Width];
+                var pixel = PixelAt(encodedImage, LengthBits + bitIndex / 3);
                 var bit = LowestBit(pixel, bitIndex % 3);
                 message[bitIndex / 8] = (byte) ((message[bitIndex / 8] << 1) | bit);
             }
 
             return Encoding.UTF8.GetString(message);
         }
+
+        private const int LengthBits = 32;
+
+        private static Rgba32 PixelAt(Image<Rgba32> image, int pixelIndex) =>
+            image[pixelIndex % image.Width, pixelIndex / image.Width];
 
         private static int LowestBit(Rgba32 pixel, int channel)
         {
