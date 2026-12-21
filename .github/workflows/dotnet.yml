@@ -27,6 +27,9 @@ jobs:
     steps:
     - name: Checkout
       uses: actions/checkout@v7
+      with:
+        # Test data such as day 20's panthere.png is stored with Git LFS
+        lfs: true
     
     - name: Setup .NET
       uses: actions/setup-dotnet@v6
