@@ -7,6 +7,9 @@ namespace Steganography
     public static class Image
     {
         private const int LsbMask = 0xFE;
+        private const int LengthBits = 32;
+        private const int BitsPerByte = 8;
+        private const int ChannelsPerPixel = 3;
 
         /**
          * Encode un message dans une image déjà chargée en mémoire.
@@ -149,10 +152,6 @@ namespace Steganography
 
             return message;
         }
-
-        private const int LengthBits = 32;
-        private const int BitsPerByte = 8;
-        private const int ChannelsPerPixel = 3;
 
         private static Rgba32 PixelAt(Image<Rgba32> image, int pixelIndex) =>
             image[pixelIndex % image.Width, pixelIndex / image.Width];
