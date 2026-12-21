@@ -124,7 +124,9 @@ namespace Steganography
             var message = new byte[length];
             for (var bitIndex = 0; bitIndex < length * 8; bitIndex++)
             {
-                var bit = LowestBit(encodedImage[32 + bitIndex / 3, 0], bitIndex % 3);
+                var pixelIndex = 32 + bitIndex / 3;
+                var pixel = encodedImage[pixelIndex % encodedImage.Width, pixelIndex / encodedImage.Width];
+                var bit = LowestBit(pixel, bitIndex % 3);
                 message[bitIndex / 8] = (byte) ((message[bitIndex / 8] << 1) | bit);
             }
 

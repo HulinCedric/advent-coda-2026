@@ -58,4 +58,14 @@ public class A_decoded_message
 
         Image.DecodeMessage(encoded).Should().Be("Hi");
     }
+
+    [Fact]
+    public void Continues_on_the_next_rows_of_pixels()
+    {
+        const string longMessage = "Merry Christmas from the North Pole!";
+
+        var encoded = Image.EncodeMessage(WhiteImage(), longMessage);
+
+        Image.DecodeMessage(encoded).Should().Be(longMessage);
+    }
 }
