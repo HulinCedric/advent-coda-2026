@@ -118,30 +118,28 @@ namespace Steganography
             var length = 0;
             for (var lengthBit = 0; lengthBit < 32; lengthBit++)
             {
-                var pixel = encodedImage[lengthBit, 0];
-                var channel = (lengthBit % 3) switch
-                {
-                    0 => pixel.R,
-                    1 => pixel.G,
-                    _ => pixel.B
-                };
-                length = (length << 1) | (channel & 1);
+                length = (length << 1) | LowestBit(encodedImage[lengthBit, 0], lengthBit % 3);
             }
 
             var message = new byte[length];
             for (var bitIndex = 0; bitIndex < length * 8; bitIndex++)
             {
-                var pixel = encodedImage[32 + bitIndex / 3, 0];
-                var channel = (bitIndex % 3) switch
-                {
-                    0 => pixel.R,
-                    1 => pixel.G,
-                    _ => pixel.B
-                };
-                message[bitIndex / 8] = (byte) ((message[bitIndex / 8] << 1) | (channel & 1));
+                var bit = LowestBit(encodedImage[32 + bitIndex / 3, 0], bitIndex % 3);
+                message[bitIndex / 8] = (byte) ((message[bitIndex / 8] << 1) | bit);
             }
 
             return Encoding.UTF8.GetString(message);
+        }
+
+        private static int LowestBit(Rgba32 pixel, int channel)
+        {
+            var value = channel switch
+            {
+                0 => pixel.R,
+                1 => pixel.G,
+                _ => pixel.B
+            };
+            return value & 1;
         }
     }
 }
