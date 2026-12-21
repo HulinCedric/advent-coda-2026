@@ -167,5 +167,7 @@
     <File Path="day-21/README.md" />
     <File Path="day-21/index.html" />
     <File Path="day-21/validator.min.js" />
+    <File Path="day-21/brute-force.mjs" />
+    <File Path="day-21/compte-rendu.md" />
   </Folder>
 </Solution>
