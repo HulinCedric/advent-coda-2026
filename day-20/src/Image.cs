@@ -128,7 +128,7 @@ namespace Steganography
             var length = 0;
             for (var lengthBit = 0; lengthBit < LengthBits; lengthBit++)
             {
-                length = (length << 1) | LowestBit(PixelAt(image, lengthBit), lengthBit % 3);
+                length = (length << 1) | LowestBit(PixelAt(image, lengthBit), lengthBit % ChannelsPerPixel);
             }
 
             return length;
@@ -140,17 +140,19 @@ namespace Steganography
         private static byte[] ReadMessage(Image<Rgba32> image, int length)
         {
             var message = new byte[length];
-            for (var bitIndex = 0; bitIndex < length * 8; bitIndex++)
+            for (var bitIndex = 0; bitIndex < length * BitsPerByte; bitIndex++)
             {
-                var pixel = PixelAt(image, LengthBits + bitIndex / 3);
-                var bit = LowestBit(pixel, bitIndex % 3);
-                message[bitIndex / 8] = (byte) ((message[bitIndex / 8] << 1) | bit);
+                var pixel = PixelAt(image, LengthBits + bitIndex / ChannelsPerPixel);
+                var bit = LowestBit(pixel, bitIndex % ChannelsPerPixel);
+                message[bitIndex / BitsPerByte] = (byte) ((message[bitIndex / BitsPerByte] << 1) | bit);
             }
 
             return message;
         }
 
         private const int LengthBits = 32;
+        private const int BitsPerByte = 8;
+        private const int ChannelsPerPixel = 3;
 
         private static Rgba32 PixelAt(Image<Rgba32> image, int pixelIndex) =>
             image[pixelIndex % image.Width, pixelIndex / image.Width];
