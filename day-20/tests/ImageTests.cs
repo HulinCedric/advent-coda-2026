@@ -41,11 +41,13 @@ public class A_decoded_message
         Image.DecodeMessage(encoded).Should().BeEmpty();
     }
 
-    [Fact]
-    public void Reveals_a_single_hidden_letter()
+    [Theory]
+    [InlineData("A")]
+    [InlineData("B")]
+    public void Reveals_a_single_hidden_letter(string letter)
     {
-        var encoded = Image.EncodeMessage(WhiteImage(), "A");
+        var encoded = Image.EncodeMessage(WhiteImage(), letter);
 
-        Image.DecodeMessage(encoded).Should().Be("A");
+        Image.DecodeMessage(encoded).Should().Be(letter);
     }
 }
