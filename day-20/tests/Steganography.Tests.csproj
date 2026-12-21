@@ -7,6 +7,7 @@
     <ItemGroup>
       <None Update="panthere.png">
         <DependentUpon>ImageTests.cs</DependentUpon>
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </None>
     </ItemGroup>
 

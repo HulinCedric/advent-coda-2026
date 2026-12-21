@@ -107,4 +107,13 @@ public class A_decoded_message
 
         Image.DecodeMessage(encoded).Should().Be(festiveMessage);
     }
+
+    [Fact]
+    public async Task Reveals_the_message_hidden_in_the_snow_leopard_picture()
+    {
+        using var picture = await SixLabors.ImageSharp.Image.LoadAsync<Rgba32>(
+            "panthere.png", TestContext.Current.CancellationToken);
+
+        await Verify(Image.DecodeMessage(picture));
+    }
 }
