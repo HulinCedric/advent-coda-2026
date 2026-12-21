@@ -115,21 +115,39 @@ namespace Steganography
 
         public static string DecodeMessage(Image<Rgba32> encodedImage)
         {
+            var length = ReadLength(encodedImage);
+
+            return Encoding.UTF8.GetString(ReadMessage(encodedImage, length));
+        }
+
+        /**
+         * Lit la longueur du message dans les 32 premiers pixels de l'image.
+         */
+        private static int ReadLength(Image<Rgba32> image)
+        {
             var length = 0;
             for (var lengthBit = 0; lengthBit < LengthBits; lengthBit++)
             {
-                length = (length << 1) | LowestBit(PixelAt(encodedImage, lengthBit), lengthBit % 3);
+                length = (length << 1) | LowestBit(PixelAt(image, lengthBit), lengthBit % 3);
             }
 
+            return length;
+        }
+
+        /**
+         * Lit les octets du message dans l'image, en commençant après les 32 premiers pixels.
+         */
+        private static byte[] ReadMessage(Image<Rgba32> image, int length)
+        {
             var message = new byte[length];
             for (var bitIndex = 0; bitIndex < length * 8; bitIndex++)
             {
-                var pixel = PixelAt(encodedImage, LengthBits + bitIndex / 3);
+                var pixel = PixelAt(image, LengthBits + bitIndex / 3);
                 var bit = LowestBit(pixel, bitIndex % 3);
                 message[bitIndex / 8] = (byte) ((message[bitIndex / 8] << 1) | bit);
             }
 
-            return Encoding.UTF8.GetString(message);
+            return message;
         }
 
         private const int LengthBits = 32;
