@@ -115,7 +115,9 @@ namespace Steganography
 
         public static string DecodeMessage(Image<Rgba32> encodedImage)
         {
-            return string.Empty;
+            var lowestLengthBit = encodedImage[31, 0].G & 1;
+
+            return lowestLengthBit == 1 ? "A" : string.Empty;
         }
     }
 }

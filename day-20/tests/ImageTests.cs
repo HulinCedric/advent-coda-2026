@@ -40,4 +40,12 @@ public class A_decoded_message
 
         Image.DecodeMessage(encoded).Should().BeEmpty();
     }
+
+    [Fact]
+    public void Reveals_a_single_hidden_letter()
+    {
+        var encoded = Image.EncodeMessage(WhiteImage(), "A");
+
+        Image.DecodeMessage(encoded).Should().Be("A");
+    }
 }
