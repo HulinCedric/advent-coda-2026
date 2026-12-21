@@ -29,7 +29,7 @@ Le mot de passe **n'est pas en clair** dans le code. On n'y trouve que son empre
 Le script `brute-force.mjs` charge le vrai `validate` du starter, essaie les candidats un par un avec un SHA-256 synchrone, s'arrête au premier qui correspond, puis le confirme avec `validate` lui-même.
 
 ```bash
-node day-21/brute-force.mjs day-21/validator.min.js
+node day-21/brute-force.mjs
 ```
 
 Il trouve `vecna1` en moins de 10 secondes, après 13 444 389 candidats. Une première version, qui parcourait tout l'espace, n'avait trouvé aucune autre solution.
@@ -40,9 +40,11 @@ La force brute n'est qu'une façon de faire. Selon l'outil et l'effort :
 
 - **Deviner, par dictionnaire thématique.** Lire la regex, puis essayer les mots probables de l'univers suivis d'un chiffre. Dix essais au lieu de 13 millions. C'est la démarche suivie ici, et la plus rapide quand l'auteur a choisi un mot « parlant ».
 - **Chercher l’empreinte en ligne.** Le SHA-256 d’une chaîne courte et courante est souvent déjà répertorié dans des bases publiques d’empreintes. Collée dans [CrackStation](https://crackstation.net/), la valeur figée renvoie `vecna1` instantanément, sans aucun calcul local — ces services comparent l’empreinte à d’immenses tables pré-calculées issues de dictionnaires et de fuites.
-
-![CrackStation retrouve vecna1 à partir de l’empreinte SHA-256](img/crackstation.png)
 - **Un casseur dédié, comme hashcat ou John the Ripper.** On lui donne l'empreinte, le type (SHA-256) et un masque (6 caractères, le jeu de la regex) ; il attaque sur GPU, bien plus vite qu'un script. C'est l'outil standard, mais surdimensionné ici.
+
+![Résultat CrackStation pour l’empreinte du portail](img/crackstation.png)
+
+*CrackStation identifie l’empreinte comme du SHA-256 et renvoie `vecna1`, en correspondance exacte.*
 
 ## Leçon
 
