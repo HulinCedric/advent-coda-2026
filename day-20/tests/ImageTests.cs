@@ -6,7 +6,7 @@ namespace Steganography.Tests;
 
 public class ImageTests
 {
-    private static Image<Rgba32> CreateTestImage(int width = 100, int height = 100)
+    private static Image<Rgba32> WhiteImage(int width = 100, int height = 100)
     {
         var image = new Image<Rgba32>(width, height);
 
@@ -31,7 +31,7 @@ public class ImageTests
     [Fact]
     public void Encode_Decode_Return_Original_Message()
     {
-        var image = CreateTestImage();
+        var image = WhiteImage();
         const string secretMessage = "Ho! Ho! Ho! 🎅";
 
         var encoded = Image.EncodeMessage(image, secretMessage);
@@ -42,7 +42,7 @@ public class ImageTests
     [Fact]
     public void Is_empty_when_nothing_was_hidden()
     {
-        using var image = CreateTestImage();
+        using var image = WhiteImage();
         using var encoded = Image.EncodeMessage(image, string.Empty);
 
         Image.DecodeMessage(encoded).Should().BeEmpty();
@@ -53,7 +53,7 @@ public class ImageTests
     [InlineData("B")]
     public void Reveals_a_single_hidden_letter(string letter)
     {
-        using var image = CreateTestImage();
+        using var image = WhiteImage();
         using var encoded = Image.EncodeMessage(image, letter);
 
         Image.DecodeMessage(encoded).Should().Be(letter);
@@ -62,7 +62,7 @@ public class ImageTests
     [Fact]
     public void Reveals_hidden_letters_in_their_order()
     {
-        using var image = CreateTestImage();
+        using var image = WhiteImage();
         using var encoded = Image.EncodeMessage(image, "Hi");
 
         Image.DecodeMessage(encoded).Should().Be("Hi");
@@ -73,7 +73,7 @@ public class ImageTests
     {
         const string longMessage = "Merry Christmas from the North Pole!";
 
-        using var image = CreateTestImage();
+        using var image = WhiteImage();
         using var encoded = Image.EncodeMessage(image, longMessage);
 
         Image.DecodeMessage(encoded).Should().Be(longMessage);
@@ -82,7 +82,7 @@ public class ImageTests
     [Fact]
     public void Is_found_in_an_image_narrower_than_the_length_header()
     {
-        using var image = CreateTestImage(width: 10);
+        using var image = WhiteImage(width: 10);
         using var encoded = Image.EncodeMessage(image, "Hi");
 
         Image.DecodeMessage(encoded).Should().Be("Hi");
@@ -104,7 +104,7 @@ public class ImageTests
     {
         const string festiveMessage = "Joyeux Noël 🎄";
 
-        using var image = CreateTestImage();
+        using var image = WhiteImage();
         using var encoded = Image.EncodeMessage(image, festiveMessage);
 
         Image.DecodeMessage(encoded).Should().Be(festiveMessage);
