@@ -39,7 +39,9 @@ Il trouve `vecna1` en moins de 10 secondes, après 13 444 389 candidats. Une pre
 La force brute n'est qu'une façon de faire. Selon l'outil et l'effort :
 
 - **Deviner, par dictionnaire thématique.** Lire la regex, puis essayer les mots probables de l'univers suivis d'un chiffre. Dix essais au lieu de 13 millions. C'est la démarche suivie ici, et la plus rapide quand l'auteur a choisi un mot « parlant ».
-- **Chercher l'empreinte en ligne.** Le SHA-256 d'une chaîne courte et courante est souvent déjà répertorié dans des bases publiques d'empreintes ; coller la valeur figée peut renvoyer `vecna1` sans aucun calcul.
+- **Chercher l’empreinte en ligne.** Le SHA-256 d’une chaîne courte et courante est souvent déjà répertorié dans des bases publiques d’empreintes. Collée dans [CrackStation](https://crackstation.net/), la valeur figée renvoie `vecna1` instantanément, sans aucun calcul local — ces services comparent l’empreinte à d’immenses tables pré-calculées issues de dictionnaires et de fuites.
+
+![CrackStation retrouve vecna1 à partir de l’empreinte SHA-256](img/crackstation.png)
 - **Un casseur dédié, comme hashcat ou John the Ripper.** On lui donne l'empreinte, le type (SHA-256) et un masque (6 caractères, le jeu de la regex) ; il attaque sur GPU, bien plus vite qu'un script. C'est l'outil standard, mais surdimensionné ici.
 
 ## Leçon
