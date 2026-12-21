@@ -33,6 +33,17 @@ public class A_decoded_message
 {
     private static Image<Rgba32> WhiteImage(int width = 100) => new(width, 100, new Rgba32(255, 255, 255));
 
+    private static Image<Rgba32> ColoredImage()
+    {
+        var image = new Image<Rgba32>(100, 100);
+
+        for (var y = 0; y < image.Height; y++)
+        for (var x = 0; x < image.Width; x++)
+            image[x, y] = new Rgba32((byte) (x * 7), (byte) (y * 13), (byte) (x + y));
+
+        return image;
+    }
+
     [Fact]
     public void Is_empty_when_nothing_was_hidden()
     {
@@ -75,5 +86,15 @@ public class A_decoded_message
         var encoded = Image.EncodeMessage(WhiteImage(width: 10), "Hi");
 
         Image.DecodeMessage(encoded).Should().Be("Hi");
+    }
+
+    [Fact]
+    public void Does_not_depend_on_the_colors_of_the_image()
+    {
+        const string longMessage = "Merry Christmas from the North Pole!";
+
+        var encoded = Image.EncodeMessage(ColoredImage(), longMessage);
+
+        Image.DecodeMessage(encoded).Should().Be(longMessage);
     }
 }
