@@ -115,7 +115,7 @@ namespace Steganography
 
         public static string DecodeMessage(Image<Rgba32> encodedImage)
         {
-            throw new NotImplementedException("TODO: implement me 🎅");
+            return string.Empty;
         }
     }
 }

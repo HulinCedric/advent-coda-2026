@@ -1,3 +1,4 @@
+using FluentAssertions;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
 
@@ -25,5 +26,18 @@ public class ImageTests
         var encoded = Image.EncodeMessage(image, secretMessage);
 
         Assert.Equal(secretMessage, Image.DecodeMessage(encoded));
+    }
+}
+
+public class A_decoded_message
+{
+    private static Image<Rgba32> WhiteImage() => new(100, 100, new Rgba32(255, 255, 255));
+
+    [Fact]
+    public void Is_empty_when_nothing_was_hidden()
+    {
+        var encoded = Image.EncodeMessage(WhiteImage(), string.Empty);
+
+        Image.DecodeMessage(encoded).Should().BeEmpty();
     }
 }
