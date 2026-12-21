@@ -23,30 +23,32 @@ const n = CHARSET.length;
 const total = n ** LENGTH;
 console.log(`Espace de recherche : ${n}^${LENGTH} = ${total.toLocaleString("fr-FR")} candidats`);
 
-const start = performance.now();
-const found = [];
-const buf = new Array(LENGTH);
 let tried = 0;
 
-// Parcourt tous les mots de LENGTH caractères sur CHARSET (compteur en base n).
-(function rec(pos) {
-  if (pos === LENGTH) {
+// Essaie les candidats un par un et s'arrête au premier qui correspond.
+function search(prefix = "") {
+  if (prefix.length === LENGTH) {
     tried++;
-    const candidate = buf.join("");
-    if (sha256(candidate) === PASSWORD) found.push(candidate);
-    return;
+    return sha256(prefix) === PASSWORD ? prefix : undefined;
   }
-  for (let i = 0; i < n; i++) {
-    buf[pos] = CHARSET[i];
-    rec(pos + 1);
+  for (const char of CHARSET) {
+    const found = search(prefix + char);
+    if (found) return found;
   }
-})(0);
+  return undefined;
+}
 
-const secs = ((performance.now() - start) / 1000).toFixed(1);
-console.log(`Testé ${tried.toLocaleString("fr-FR")} candidats en ${secs} s`);
-console.log(`Mot(s) de passe trouvé(s) : ${found.join(", ") || "(aucun)"}`);
+const start = performance.now();
+const password = search();
+const seconds = ((performance.now() - start) / 1000).toFixed(1);
 
-// Confirme chaque trouvaille avec le vrai validate() (length + regex + sha256).
-for (const pw of found) {
-  console.log(`validate(${JSON.stringify(pw)}) = ${await validate(pw)}`);
+console.log(`Testé ${tried.toLocaleString("fr-FR")} candidats en ${seconds} s`);
+
+if (password) {
+  console.log(`Mot de passe trouvé : ${password}`);
+  // Confirme la trouvaille avec le vrai validate() (longueur + regex + sha256).
+  console.log(`validate(${JSON.stringify(password)}) = ${await validate(password)}`);
+} else {
+  console.log("Aucun mot de passe trouvé");
+  process.exitCode = 1;
 }
