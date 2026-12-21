@@ -22,12 +22,12 @@ Une validation côté client se **lit** : le code livré au navigateur est, par 
 
 De plus, un mot de passe court et deviné depuis le thème du jeu tombe en quelques essais, par simple intuition ou par attaque par dictionnaire. Un vrai portail vérifierait le mot de passe **côté serveur**, contre un secret qui ne circule jamais jusqu'au client et qui ne s'énumère pas.
 
-## Approche exhaustive (vérification)
+## Vérification par force brute
 
-Le jeu de caractères et la longueur rendent la recherche complète possible : 18⁶ ≈ 34 millions de candidats. Le script `brute-force.mjs` charge le vrai `validate` du starter, parcourt tout l'espace avec un SHA-256 synchrone, puis reconfirme chaque trouvaille avec `validate` lui-même.
+Le jeu de caractères et la longueur rendent la recherche possible : 18⁶ ≈ 34 millions de candidats au maximum. Le script `brute-force.mjs` charge le vrai `validate` du starter, essaie les candidats un par un avec un SHA-256 synchrone, s'arrête au premier qui correspond, puis le confirme avec `validate` lui-même.
 
 ```bash
 node day-21/brute-force.mjs day-21/validator.min.js
 ```
 
-Il parcourt les 34 012 224 candidats en une vingtaine de secondes et ne trouve qu'une seule solution, `vecna1` — preuve que le mot de passe deviné était bien l'unique réponse.
+Il trouve `vecna1` en moins de 10 secondes, après 13 444 389 candidats. Une première version, qui parcourait tout l'espace, n'avait trouvé aucune autre solution.
