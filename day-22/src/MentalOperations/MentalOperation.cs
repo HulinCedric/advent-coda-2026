@@ -33,9 +33,9 @@ public closed record MentalOperation
         => value.Map(operation);
 
     private static Option<MentalOperation> Fusion(Option<int> left, Option<int> right)
-        => from a in left
-            from b in right
-            select (MentalOperation)new MemoryFusion(a, b);
+        => from leftNumber in left
+            from rightNumber in right
+            select (MentalOperation)new MemoryFusion(leftNumber, rightNumber);
 
     protected static Option<int> ToInt(long value)
         => value is >= int.MinValue and <= int.MaxValue

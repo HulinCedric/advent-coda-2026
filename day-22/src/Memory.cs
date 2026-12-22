@@ -10,5 +10,5 @@ public sealed record Memory(Seq<Option<int>> Results)
 
     public Option<int> Recall(int line) => Results.ElementAtOrDefault(line - 1);
 
-    public long Sum() => Results.Somes().Sum(v => (long)v);
+    public long Sum() => Results.Somes().Sum(value => (long)value);
 }
