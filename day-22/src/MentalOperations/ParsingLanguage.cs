@@ -1,5 +1,3 @@
-using LanguageExt;
-
 namespace Day22.MentalOperations;
 
 internal static class ParsingLanguage

@@ -1,10 +1,8 @@
-using LanguageExt;
-
 namespace Day22;
 
 public sealed record Memory(Seq<Option<int>> Results)
 {
-    public static readonly Memory Empty = new(Seq<Option<int>>.Empty);
+    public static readonly Memory Empty = new([]);
 
     public Memory Remember(Option<int> result) => new(Results.Add(result));
 

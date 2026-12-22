@@ -1,5 +1,3 @@
-using LanguageExt;
-
 namespace Day22.MentalOperations;
 
 public sealed record UnstableDecision(int Value) : MentalOperation

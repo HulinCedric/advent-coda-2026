@@ -1,5 +1,3 @@
-using LanguageExt;
-
 namespace Day22.MentalOperations;
 
 public sealed record MemoryFusion(int Left, int Right) : MentalOperation
