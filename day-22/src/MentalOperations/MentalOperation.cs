@@ -15,14 +15,14 @@ public closed record MentalOperation
     ];
 
     public Option<int> Execute()
-        => Calculate()
-            .Filter(result => result is >= int.MinValue and <= int.MaxValue)
-            .Map(result => (int)result);
+        => Calculate() is >= int.MinValue and <= int.MaxValue and var result
+            ? (int)result
+            : Option<int>.None;
 
     public static Option<MentalOperation> Parse(string line, Memory memory)
         => Parsers
             .Choose(parse => parse(line.Split(' '), memory))
             .Head;
 
-    protected abstract Option<long> Calculate();
+    protected abstract long Calculate();
 }

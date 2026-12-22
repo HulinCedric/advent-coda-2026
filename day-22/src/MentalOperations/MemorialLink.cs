@@ -9,5 +9,5 @@ public sealed record MemorialLink(int Value) : MentalOperation
             ? value.AsReference(memory).ToOperation(number => new MemorialLink(number))
             : Option<MentalOperation>.None;
 
-    protected override Option<long> Calculate() => Value;
+    protected override long Calculate() => Value;
 }

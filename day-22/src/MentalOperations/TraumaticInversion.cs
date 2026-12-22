@@ -9,5 +9,5 @@ public sealed record TraumaticInversion(int Value) : MentalOperation
             ? value.AsInteger().ToOperation(number => new TraumaticInversion(number))
             : Option<MentalOperation>.None;
 
-    protected override Option<long> Calculate() => -7L - Value;
+    protected override long Calculate() => -7L - Value;
 }
