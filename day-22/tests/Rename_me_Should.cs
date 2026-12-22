@@ -17,6 +17,11 @@ public class Rename_me_Should
     public void Traumatic_inversion(string mentalOperation, int result)
         => Calculate(mentalOperation).Should().Be(result);
 
+    [Theory]
+    [InlineData("? 8", 4)]
+    [InlineData("? 4", 2)]
+    public void Unstable_decision(string mentalOperation, int result) => Calculate(mentalOperation).Should().Be(result);
+
     private static int Calculate(string mentalOperation)
     {
         // Traumatic_inversion
@@ -33,6 +38,14 @@ public class Rename_me_Should
             var value = int.Parse(mentalOperation[2..], NumberStyles.Integer, CultureInfo.InvariantCulture);
 
             return 3 * value + 1;
+        }
+
+        // Unstable_decision
+        if (mentalOperation.StartsWith('?'))
+        {
+            var value = int.Parse(mentalOperation[2..], NumberStyles.Integer, CultureInfo.InvariantCulture);
+
+            return value / 2;
         }
 
         throw new ArgumentException($"'{mentalOperation}' is not a recognized operation");
