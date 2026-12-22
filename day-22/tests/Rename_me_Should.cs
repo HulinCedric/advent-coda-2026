@@ -39,7 +39,11 @@ public class Rename_me_Should
     public void Fusion_of_memories(string mentalOperation, int result)
         => Calculate(mentalOperation).Should().Be(result);
 
-    // TODO Memorial link
+    [Theory]
+    [InlineData(new[] { "@ 4", "# 1" }, 13)]
+    [InlineData(new[] { "@ 4", "! 3", "# 2" }, -10)]
+    public void Memorial_link(string[] memory, int lastResult)
+        => Interpret(memory).Last().Should().Be(lastResult);
 
     // TODO une référence pointe vers une ligne inexistante
     // TODO une référence pointe vers une ligne invalide
@@ -60,7 +64,14 @@ public class Rename_me_Should
     public void Invalid_operation(string mentalOperation, string because)
         => Calculate(mentalOperation).Should().BeNone(because);
 
-    private static Option<int> Calculate(string mentalOperation)
+    private static Seq<Option<int>> Interpret(string[] memory)
+        => memory.Aggregate(
+            Seq<Option<int>>.Empty,
+            (results, mentalOperation) => results.Add(Calculate(mentalOperation, results)));
+
+    private static Option<int> Calculate(string mentalOperation) => Calculate(mentalOperation, []);
+
+    private static Option<int> Calculate(string mentalOperation, Seq<Option<int>> previousResults)
     {
         // Traumatic_inversion
         if (mentalOperation.StartsWith("! ", StringComparison.Ordinal))
@@ -79,6 +90,11 @@ public class Rename_me_Should
         // Mental_compression
         if (mentalOperation.StartsWith("~ ", StringComparison.Ordinal))
             return ParseValue(mentalOperation).Filter(v => v >= 0L).Map(v => (int)Math.Floor(Math.Sqrt(v)));
+
+        // Memorial_link
+        if (mentalOperation.StartsWith("# ", StringComparison.Ordinal))
+            return Prelude.parseInt(mentalOperation[2..])
+                .Bind(line => previousResults.ElementAtOrDefault(line - 1));
 
         // Fusion_of_memories
         if (mentalOperation.Split(" & ") is [var left, var right])
