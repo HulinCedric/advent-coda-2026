@@ -51,7 +51,7 @@ public class Rename_me_Should
         // Traumatic_inversion
         if (mentalOperation.StartsWith('!'))
         {
-            var value = Parse(mentalOperation);
+            var value = ParseValue(mentalOperation);
 
             return value.Map(v => -v - 7);
         }
@@ -59,7 +59,7 @@ public class Rename_me_Should
         // Neural_amplification
         if (mentalOperation.StartsWith('@'))
         {
-            var value = Parse(mentalOperation);
+            var value = ParseValue(mentalOperation);
 
             return value.Map(v => 3 * v + 1);
         }
@@ -67,7 +67,7 @@ public class Rename_me_Should
         // Unstable_decision
         if (mentalOperation.StartsWith('?'))
         {
-            var value = Parse(mentalOperation);
+            var value = ParseValue(mentalOperation);
 
             return from v in value
                 let isEven = int.IsEvenInteger(v)
@@ -79,7 +79,7 @@ public class Rename_me_Should
         // Mental_compression
         if (mentalOperation.StartsWith('~'))
         {
-            var value = Parse(mentalOperation);
+            var value = ParseValue(mentalOperation);
 
             return value.Map(v => (int)Math.Floor(Math.Sqrt(v)));
         }
@@ -87,5 +87,5 @@ public class Rename_me_Should
         return Option<int>.None;
     }
 
-    private static Option<int> Parse(string mentalOperation) => Prelude.parseInt(mentalOperation[2..]);
+    private static Option<int> ParseValue(string mentalOperation) => Prelude.parseInt(mentalOperation[2..]);
 }
