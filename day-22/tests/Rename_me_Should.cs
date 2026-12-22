@@ -20,6 +20,8 @@ public class Rename_me_Should
     [Theory]
     [InlineData("? 8", 4)]
     [InlineData("? 4", 2)]
+    [InlineData("? 3", 15)]
+    [InlineData("? 5", 25)]
     public void Unstable_decision(string mentalOperation, int result) => Calculate(mentalOperation).Should().Be(result);
 
     private static int Calculate(string mentalOperation)
@@ -45,7 +47,9 @@ public class Rename_me_Should
         {
             var value = int.Parse(mentalOperation[2..], NumberStyles.Integer, CultureInfo.InvariantCulture);
 
-            return value / 2;
+            if (int.IsEvenInteger(value)) return value / 2;
+
+            return value * 5;
         }
 
         throw new ArgumentException($"'{mentalOperation}' is not a recognized operation");
