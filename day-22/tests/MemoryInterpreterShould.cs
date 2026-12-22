@@ -40,22 +40,13 @@ public class MemoryInterpreterShould
         => MemoryInterpreter.Sum(memory).Should().Be(sum);
 
     [Theory]
-    [InlineData("4 & 3", 25)]
-    [InlineData("5 & 2", 29)]
-    public void Fuse_two_memories(string mentalOperation, int result)
-        => MemoryInterpreter.Sum(mentalOperation).Should().Be(result);
-
-    [Fact]
-    public void Fuse_a_linked_memory_with_a_value()
-        => MemoryInterpreter.Sum("@ 4", "# 1 & 2").Should().Be(186);
-
-    [Fact]
-    public void Fuse_a_value_with_a_linked_memory()
-        => MemoryInterpreter.Sum("@ 4", "2 & # 1").Should().Be(186);
-
-    [Fact]
-    public void Fuse_two_linked_memories()
-        => MemoryInterpreter.Sum("@ 4", "! 3", "# 1 & # 2").Should().Be(272);
+    [InlineData(new[] { "4 & 3" }, 25)]
+    [InlineData(new[] { "5 & 2" }, 29)]
+    [InlineData(new[] { "@ 4", "# 1 & 2" }, 186)]
+    [InlineData(new[] { "@ 4", "2 & # 1" }, 186)]
+    [InlineData(new[] { "@ 4", "! 3", "# 1 & # 2" }, 272)]
+    public void Fuse_two_memories(string[] memory, int sum)
+        => MemoryInterpreter.Sum(memory).Should().Be(sum);
 
     [Theory]
     [InlineData(" ! 4", "malformed operation")]
@@ -79,11 +70,9 @@ public class MemoryInterpreterShould
     public void Ignore_a_fusion_linked_to_an_invalid_line()
         => MemoryInterpreter.Sum("~ -20", "# 1 & 2").Should().Be(0);
 
-    [Fact]
-    public void Sum_the_lines_of_a_memory_fragment()
-        => MemoryInterpreter.Sum("@ 4", "! 3").Should().Be(3);
-
-    [Fact]
-    public void Sum_the_valid_lines_of_a_memory_fragment()
-        => MemoryInterpreter.Sum("@ 4", "! 3", "? 8", "# 1 & # 3", "~ 50", "# 99").Should().Be(199);
+    [Theory]
+    [InlineData(new[] { "@ 4", "! 3" }, 3)]
+    [InlineData(new[] { "@ 4", "! 3", "? 8", "# 1 & # 3", "~ 50", "# 99" }, 199)]
+    public void Sum_the_valid_lines_of_a_memory_fragment(string[] memory, int sum)
+        => MemoryInterpreter.Sum(memory).Should().Be(sum);
 }
