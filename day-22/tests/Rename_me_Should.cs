@@ -43,6 +43,7 @@ public class Rename_me_Should
     [InlineData("! ! 4", "malformed operation")]
     [InlineData("! a", "malformed operation")]
     [InlineData("* 4", "unknown symbol")]
+    [InlineData("~ -20", "negative value for compression")]
     public void Invalid_operation(string mentalOperation, string because)
         => Calculate(mentalOperation).Should().BeNone(because);
 
@@ -81,7 +82,7 @@ public class Rename_me_Should
         {
             var value = ParseValue(mentalOperation);
 
-            return value.Map(v => (int)Math.Floor(Math.Sqrt(v)));
+            return value.Filter(v => v >= 0).Map(v => (int)Math.Floor(Math.Sqrt(v)));
         }
 
         return Option<int>.None;
