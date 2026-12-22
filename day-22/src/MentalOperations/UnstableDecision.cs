@@ -8,5 +8,7 @@ public sealed record UnstableDecision(int Value) : MentalOperation
             : None;
 
     protected override long Calculate()
-        => int.IsEvenInteger(Value) ? Value / 2 : 5L * Value;
+        => int.IsEvenInteger(Value)
+            ? Value / 2L
+            : Value * 5L;
 }
