@@ -44,6 +44,10 @@ public class Rename_me_Should
     [InlineData(new[] { "@ 4", "! 3", "# 2" }, -7)]
     public void Memorial_link(string[] memory, int sum) => Sum(memory).Should().Be(sum);
 
+    [Fact]
+    public void Fusion_with_a_linked_memory()
+        => Sum("@ 4", "# 1 & 2").Should().Be(186);
+
     // TODO une référence pointe vers une ligne inexistante
     // TODO une référence pointe vers une ligne invalide
     [Theory]
@@ -90,17 +94,16 @@ public class Rename_me_Should
         if (mentalOperation.StartsWith("~ ", StringComparison.Ordinal))
             return ParseValue(mentalOperation).Filter(v => v >= 0L).Map(v => (int)Math.Floor(Math.Sqrt(v)));
 
-        // Memorial_link
-        if (mentalOperation.StartsWith("# ", StringComparison.Ordinal))
-            return Prelude.parseInt(mentalOperation[2..])
-                .Bind(line => previousResults.ElementAtOrDefault(line - 1));
-
         // Fusion_of_memories
         if (mentalOperation.Split(" & ") is [var left, var right])
-            return (from a in ParseInteger(left)
+            return (from a in ParseIntegerOrReference(left, previousResults)
                     from b in ParseInteger(right)
                     select a * a + b * b)
                 .Bind(ToInt);
+
+        // Memorial_link
+        if (mentalOperation.StartsWith("# ", StringComparison.Ordinal))
+            return ParseReference(mentalOperation, previousResults);
 
         return Option<int>.None;
     }
@@ -111,6 +114,14 @@ public class Rename_me_Should
             : Option<int>.None;
 
     private static Option<long> ParseValue(string mentalOperation) => ParseInteger(mentalOperation[2..]);
+
+    private static Option<long> ParseIntegerOrReference(string value, Seq<Option<int>> previousResults)
+        => value.StartsWith("# ", StringComparison.Ordinal)
+            ? ParseReference(value, previousResults).Map(v => (long)v)
+            : ParseInteger(value);
+
+    private static Option<int> ParseReference(string value, Seq<Option<int>> previousResults)
+        => Prelude.parseInt(value[2..]).Bind(line => previousResults.ElementAtOrDefault(line - 1));
 
     private static Option<long> ParseInteger(string value) => Prelude.parseInt(value).Map(v => (long)v);
 }
