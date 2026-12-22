@@ -57,10 +57,12 @@ public class Rename_me_Should
     private static Option<int> Calculate(string mentalOperation)
     {
         // Traumatic_inversion
-        if (mentalOperation.StartsWith("! ", StringComparison.Ordinal)) return ParseValue(mentalOperation).Map(v => -v - 7L).Bind(ToInt);
+        if (mentalOperation.StartsWith("! ", StringComparison.Ordinal))
+            return ParseValue(mentalOperation).Map(v => -v - 7L).Bind(ToInt);
 
         // Neural_amplification
-        if (mentalOperation.StartsWith("@ ", StringComparison.Ordinal)) return ParseValue(mentalOperation).Map(v => 3L * v + 1L).Bind(ToInt);
+        if (mentalOperation.StartsWith("@ ", StringComparison.Ordinal))
+            return ParseValue(mentalOperation).Map(v => 3L * v + 1L).Bind(ToInt);
 
         // Unstable_decision
         if (mentalOperation.StartsWith("? ", StringComparison.Ordinal))
