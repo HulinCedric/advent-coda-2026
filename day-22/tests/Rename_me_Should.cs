@@ -95,12 +95,8 @@ public sealed record Memory(Seq<Option<int>> Results)
     public long Sum() => Results.Somes().Sum(v => (long)v);
 }
 
-public abstract record MentalOperation
+public closed record MentalOperation
 {
-    private MentalOperation()
-    {
-    }
-
     public abstract Option<int> Execute();
 
     public static Option<MentalOperation> Parse(string line, Memory memory)
