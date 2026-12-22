@@ -91,7 +91,7 @@ public class Rename_me_Should
 
         // Mental_compression
         if (mentalOperation.StartsWith("~ ", StringComparison.Ordinal))
-            return ParseValue(mentalOperation).Filter(v => v >= 0L).Map(v => (int)Math.Floor(Math.Sqrt(v)));
+            return MentalOperation.Parse(mentalOperation).Bind(operation => operation.Execute());
 
         // Fusion_of_memories
         if (mentalOperation.Split(" & ") is [var left, var right])
@@ -106,8 +106,6 @@ public class Rename_me_Should
 
         return Option<int>.None;
     }
-
-    private static Option<long> ParseValue(string mentalOperation) => ParseInteger(mentalOperation[2..]);
 
     private static Option<long> ParseIntegerOrReference(string value, Memory memory)
         => value.StartsWith("# ", StringComparison.Ordinal)
@@ -145,6 +143,7 @@ public abstract record MentalOperation
             ["@", var value] => Prelude.parseInt(value).Map(MentalOperation (number) => new NeuralAmplification(number)),
             ["!", var value] => Prelude.parseInt(value).Map(MentalOperation (number) => new TraumaticInversion(number)),
             ["?", var value] => Prelude.parseInt(value).Map(MentalOperation (number) => new UnstableDecision(number)),
+            ["~", var value] => Prelude.parseInt(value).Map(MentalOperation (number) => new MentalCompression(number)),
             _ => Option<MentalOperation>.None
         };
 
@@ -167,5 +166,13 @@ public abstract record MentalOperation
     {
         public override Option<int> Execute()
             => ToInt(int.IsEvenInteger(Value) ? Value / 2 : 5L * Value);
+    }
+
+    public sealed record MentalCompression(int Value) : MentalOperation
+    {
+        public override Option<int> Execute()
+            => Value >= 0
+                ? (int)Math.Floor(Math.Sqrt(Value))
+                : Option<int>.None;
     }
 }
