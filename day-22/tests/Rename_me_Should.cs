@@ -53,7 +53,10 @@ public class Rename_me_Should
     public void Fusion_of_two_linked_memories()
         => Sum("@ 4", "! 3", "# 1 & # 2").Should().Be(272);
 
-    // TODO une référence pointe vers une ligne invalide
+    [Fact]
+    public void Ignore_a_fusion_linked_to_an_invalid_line()
+        => Sum("~ -20", "# 1 & 2").Should().Be(0);
+
     [Theory]
     [InlineData(" ! 4", "malformed operation")]
     [InlineData("! ! 4", "malformed operation")]
