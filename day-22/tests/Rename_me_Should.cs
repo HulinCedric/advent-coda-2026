@@ -79,7 +79,7 @@ public class Rename_me_Should
     {
         // Traumatic_inversion
         if (mentalOperation.StartsWith("! ", StringComparison.Ordinal))
-            return ParseValue(mentalOperation).Map(v => -v - 7L).Bind(MentalOperation.ToInt);
+            return MentalOperation.Parse(mentalOperation).Bind(operation => operation.Execute());
 
         // Neural_amplification
         if (mentalOperation.StartsWith("@ ", StringComparison.Ordinal))
@@ -145,6 +145,7 @@ public abstract record MentalOperation
         => line.Split(' ', 2) switch
         {
             ["@", var value] => Prelude.parseInt(value).Map(MentalOperation (number) => new NeuralAmplification(number)),
+            ["!", var value] => Prelude.parseInt(value).Map(MentalOperation (number) => new TraumaticInversion(number)),
             _ => Option<MentalOperation>.None
         };
 
@@ -156,5 +157,10 @@ public abstract record MentalOperation
     public sealed record NeuralAmplification(int Value) : MentalOperation
     {
         public override Option<int> Execute() => ToInt(3L * Value + 1L);
+    }
+
+    public sealed record TraumaticInversion(int Value) : MentalOperation
+    {
+        public override Option<int> Execute() => ToInt(-7L - Value);
     }
 }
