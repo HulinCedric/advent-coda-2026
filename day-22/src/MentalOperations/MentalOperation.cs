@@ -18,6 +18,7 @@ public closed record MentalOperation
 
             [var left, "&", var right] => Fusion(Integer(left), Integer(right)),
             ["#", var left, "&", var right] => Fusion(Reference(left), Integer(right)),
+            [var left, "&", "#", var right] => Fusion(Integer(left), Reference(right)),
             ["#", var left, "&", "#", var right] => Fusion(Reference(left), Reference(right)),
 
             _ => Option<MentalOperation>.None

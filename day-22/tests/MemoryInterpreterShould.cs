@@ -54,6 +54,10 @@ public class MemoryInterpreterShould
         => MemoryInterpreter.Sum("@ 4", "# 1 & 2").Should().Be(186);
 
     [Fact]
+    public void Fuse_a_value_with_a_linked_memory()
+        => MemoryInterpreter.Sum("@ 4", "2 & # 1").Should().Be(186);
+
+    [Fact]
     public void Fuse_two_linked_memories()
         => MemoryInterpreter.Sum("@ 4", "! 3", "# 1 & # 2").Should().Be(272);
 
