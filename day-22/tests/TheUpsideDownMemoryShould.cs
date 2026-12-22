@@ -4,5 +4,5 @@ public class TheUpsideDownMemoryShould
 {
     [Fact]
     public void Sum_to_955444()
-        => Memory.Interpret(File.ReadAllLines("memory")).Sum().Should().Be(955444);
+        => MemoryInterpreter.Sum(File.ReadAllLines("memory")).Should().Be(955444);
 }
