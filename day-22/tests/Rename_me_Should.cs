@@ -19,6 +19,7 @@ public class Rename_me_Should
     [InlineData("! 5", -12)]
     [InlineData("! 10", -17)]
     [InlineData("! 2147483641", -2147483648)]
+    [InlineData("! -2147483648", 2147483641)]
     public void Traumatic_inversion(string mentalOperation, int result) => Sum(mentalOperation).Should().Be(result);
 
     [Theory]
