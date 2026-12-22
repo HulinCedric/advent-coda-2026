@@ -9,6 +9,6 @@ public sealed record UnstableDecision(int Value) : MentalOperation
             ? value.AsInteger().ToOperation(number => new UnstableDecision(number))
             : Option<MentalOperation>.None;
 
-    public override Option<int> Execute()
-        => ToInt(int.IsEvenInteger(Value) ? Value / 2 : 5L * Value);
+    protected override Option<long> Calculate()
+        => int.IsEvenInteger(Value) ? Value / 2 : 5L * Value;
 }

@@ -14,7 +14,7 @@ public sealed record MemoryFusion(int Left, int Right) : MentalOperation
             _ => Option<MentalOperation>.None
         };
 
-    public override Option<int> Execute() => ToInt((long)Left * Left + (long)Right * Right);
+    protected override Option<long> Calculate() => (long)Left * Left + (long)Right * Right;
 
     private static Option<MentalOperation> Fuse(Option<int> left, Option<int> right)
         => from leftNumber in left

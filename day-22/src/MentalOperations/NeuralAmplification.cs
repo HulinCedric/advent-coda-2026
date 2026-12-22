@@ -9,5 +9,5 @@ public sealed record NeuralAmplification(int Value) : MentalOperation
             ? value.AsInteger().ToOperation(number => new NeuralAmplification(number))
             : Option<MentalOperation>.None;
 
-    public override Option<int> Execute() => ToInt(3L * Value + 1L);
+    protected override Option<long> Calculate() => 3L * Value + 1L;
 }

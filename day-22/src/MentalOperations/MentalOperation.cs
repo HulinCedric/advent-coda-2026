@@ -14,15 +14,15 @@ public closed record MentalOperation
         MemoryFusion.Parse
     ];
 
-    public abstract Option<int> Execute();
+    public Option<int> Execute()
+        => Calculate()
+            .Filter(result => result is >= int.MinValue and <= int.MaxValue)
+            .Map(result => (int)result);
 
     public static Option<MentalOperation> Parse(string line, Memory memory)
         => Parsers
             .Choose(parse => parse(line.Split(' '), memory))
             .Head;
 
-    protected static Option<int> ToInt(long value)
-        => value is >= int.MinValue and <= int.MaxValue
-            ? (int)value
-            : Option<int>.None;
+    protected abstract Option<long> Calculate();
 }

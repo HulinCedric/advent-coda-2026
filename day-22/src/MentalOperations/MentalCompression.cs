@@ -9,8 +9,8 @@ public sealed record MentalCompression(int Value) : MentalOperation
             ? value.AsInteger().ToOperation(number => new MentalCompression(number))
             : Option<MentalOperation>.None;
 
-    public override Option<int> Execute()
+    protected override Option<long> Calculate()
         => Value >= 0
-            ? (int)Math.Floor(Math.Sqrt(Value))
-            : Option<int>.None;
+            ? (long)Math.Floor(Math.Sqrt(Value))
+            : Option<long>.None;
 }
