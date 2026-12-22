@@ -50,40 +50,22 @@ public class Rename_me_Should
     private static Option<int> Calculate(string mentalOperation)
     {
         // Traumatic_inversion
-        if (mentalOperation.StartsWith('!'))
-        {
-            var value = ParseValue(mentalOperation);
-
-            return value.Map(v => -v - 7);
-        }
+        if (mentalOperation.StartsWith('!')) return ParseValue(mentalOperation).Map(v => -v - 7);
 
         // Neural_amplification
-        if (mentalOperation.StartsWith('@'))
-        {
-            var value = ParseValue(mentalOperation);
-
-            return value.Map(v => 3 * v + 1);
-        }
+        if (mentalOperation.StartsWith('@')) return ParseValue(mentalOperation).Map(v => 3 * v + 1);
 
         // Unstable_decision
         if (mentalOperation.StartsWith('?'))
-        {
-            var value = ParseValue(mentalOperation);
-
-            return from v in value
+            return from v in ParseValue(mentalOperation)
                 let isEven = int.IsEvenInteger(v)
                 select isEven
                     ? v / 2
                     : v * 5;
-        }
 
         // Mental_compression
         if (mentalOperation.StartsWith('~'))
-        {
-            var value = ParseValue(mentalOperation);
-
-            return value.Filter(v => v >= 0).Map(v => (int)Math.Floor(Math.Sqrt(v)));
-        }
+            return ParseValue(mentalOperation).Filter(v => v >= 0).Map(v => (int)Math.Floor(Math.Sqrt(v)));
 
         return Option<int>.None;
     }
