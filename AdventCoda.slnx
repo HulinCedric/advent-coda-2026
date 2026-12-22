@@ -170,4 +170,10 @@
     <File Path="day-21/brute-force.mjs" />
     <File Path="day-21/compte-rendu.md" />
   </Folder>
+  <Folder Name="/Chapitre 22 - La mémoire de l’Upside Down/">
+    <File Path="day-22/README.md" />
+    <File Path="day-22/memory" />
+    <Project Path="day-22/src/Day22.csproj" />
+    <Project Path="day-22/tests/Day22.Tests.csproj" />
+  </Folder>
 </Solution>
