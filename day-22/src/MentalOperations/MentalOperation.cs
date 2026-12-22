@@ -7,26 +7,34 @@ public closed record MentalOperation
     public abstract Option<int> Execute();
 
     public static Option<MentalOperation> Parse(string line, Memory memory)
-        => line.Split(' ', 2) switch
+    {
+        return line.Split(' ') switch
         {
-            _ when line.Split(" & ") is [var left, var right] => ParseFusion(left, right, memory),
-            ["@", var value] => Prelude.parseInt(value).Map(MentalOperation (number) => new NeuralAmplification(number)),
-            ["!", var value] => Prelude.parseInt(value).Map(MentalOperation (number) => new TraumaticInversion(number)),
-            ["?", var value] => Prelude.parseInt(value).Map(MentalOperation (number) => new UnstableDecision(number)),
-            ["~", var value] => Prelude.parseInt(value).Map(MentalOperation (number) => new MentalCompression(number)),
-            ["#", _] => ReadValue(line, memory).Map(MentalOperation (number) => new MemorialLink(number)),
+            ["@", var value] => Unary(Integer(value), number => new NeuralAmplification(number)),
+            ["!", var value] => Unary(Integer(value), number => new TraumaticInversion(number)),
+            ["?", var value] => Unary(Integer(value), number => new UnstableDecision(number)),
+            ["~", var value] => Unary(Integer(value), number => new MentalCompression(number)),
+            ["#", var value] => Unary(Reference(value), number => new MemorialLink(number)),
+
+            [var left, "&", var right] => Fusion(Integer(left), Integer(right)),
+            ["#", var left, "&", var right] => Fusion(Reference(left), Integer(right)),
+            ["#", var left, "&", "#", var right] => Fusion(Reference(left), Reference(right)),
+
             _ => Option<MentalOperation>.None
         };
 
-    private static Option<MentalOperation> ParseFusion(string left, string right, Memory memory)
-        => from a in ReadValue(left, memory)
-            from b in ReadValue(right, memory)
-            select (MentalOperation)new MemoryFusion(a, b);
+        Option<int> Reference(string value) => Integer(value).Bind(memory.Recall);
+    }
 
-    private static Option<int> ReadValue(string text, Memory memory)
-        => text.StartsWith("# ", StringComparison.Ordinal)
-            ? Prelude.parseInt(text[2..]).Bind(memory.Recall)
-            : Prelude.parseInt(text);
+    private static Option<int> Integer(string value) => Prelude.parseInt(value);
+
+    private static Option<MentalOperation> Unary(Option<int> value, Func<int, MentalOperation> operation)
+        => value.Map(operation);
+
+    private static Option<MentalOperation> Fusion(Option<int> left, Option<int> right)
+        => from a in left
+            from b in right
+            select (MentalOperation)new MemoryFusion(a, b);
 
     protected static Option<int> ToInt(long value)
         => value is >= int.MinValue and <= int.MaxValue
