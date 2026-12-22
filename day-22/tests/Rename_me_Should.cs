@@ -1,4 +1,4 @@
-using System.Globalization;
+using LanguageExt;
 
 namespace Day22.Tests;
 
@@ -24,7 +24,6 @@ public class Rename_me_Should
     [InlineData("? 5", 25)]
     public void Unstable_decision(string mentalOperation, int result) => Calculate(mentalOperation).Should().Be(result);
 
-    // TODO negative ?
     [Theory]
     [InlineData("~ 20", 4)]
     [InlineData("~ 25", 5)]
@@ -35,44 +34,58 @@ public class Rename_me_Should
     // TODO Memorial link
     // TODO A Fusion of Memories
 
-    private static int Calculate(string mentalOperation)
+    // TODO une référence pointe vers une ligne inexistante
+    // TODO une référence pointe vers une ligne invalide
+    // TODO une compression (`~`) reçoit une valeur négative
+    // TODO un calcul dépasse les limites d’un entier
+    [Theory]
+    [InlineData(" ! 4", "malformed operation")]
+    [InlineData("! ! 4", "malformed operation")]
+    [InlineData("! a", "malformed operation")]
+    [InlineData("* 4", "unknown symbol")]
+    public void Invalid_operation(string mentalOperation, string because)
+        => Calculate(mentalOperation).Should().BeNone(because);
+
+    private static Option<int> Calculate(string mentalOperation)
     {
         // Traumatic_inversion
         if (mentalOperation.StartsWith('!'))
         {
-            var value = int.Parse(mentalOperation[2..], NumberStyles.Integer, CultureInfo.InvariantCulture);
+            var value = Parse(mentalOperation);
 
-            return -value - 7;
+            return value.Map(v => -v - 7);
         }
 
         // Neural_amplification
         if (mentalOperation.StartsWith('@'))
         {
-            var value = int.Parse(mentalOperation[2..], NumberStyles.Integer, CultureInfo.InvariantCulture);
+            var value = Parse(mentalOperation);
 
-            return 3 * value + 1;
+            return value.Map(v => 3 * v + 1);
         }
 
         // Unstable_decision
         if (mentalOperation.StartsWith('?'))
         {
-            var value = int.Parse(mentalOperation[2..], NumberStyles.Integer, CultureInfo.InvariantCulture);
+            var value = Parse(mentalOperation);
 
-            if (int.IsEvenInteger(value)) return value / 2;
-
-            return value * 5;
+            return from v in value
+                let isEven = int.IsEvenInteger(v)
+                select isEven
+                    ? v / 2
+                    : v * 5;
         }
 
         // Mental_compression
         if (mentalOperation.StartsWith('~'))
         {
-            var value = int.Parse(mentalOperation[2..], NumberStyles.Integer, CultureInfo.InvariantCulture);
+            var value = Parse(mentalOperation);
 
-            var sqrt = Math.Floor(Math.Sqrt(value));
-
-            return (int)sqrt;
+            return value.Map(v => (int)Math.Floor(Math.Sqrt(v)));
         }
 
-        throw new ArgumentException($"'{mentalOperation}' is not a recognized operation");
+        return Option<int>.None;
     }
+
+    private static Option<int> Parse(string mentalOperation) => Prelude.parseInt(mentalOperation[2..]);
 }
