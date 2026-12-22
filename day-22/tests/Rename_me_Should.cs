@@ -10,10 +10,29 @@ public class Rename_me_Should
     public void Neural_amplification(string mentalOperation, int result)
         => Calculate(mentalOperation).Should().Be(result);
 
+    [Theory]
+    [InlineData("! 3", -10)]
+    [InlineData("! 5", -12)]
+    [InlineData("! 10", -17)]
+    public void Traumatic_inversion(string mentalOperation, int result)
+        => Calculate(mentalOperation).Should().Be(result);
+
     private static int Calculate(string mentalOperation)
     {
-        var value = int.Parse(mentalOperation[2..], NumberStyles.Integer, CultureInfo.InvariantCulture);
+        if (mentalOperation.StartsWith('!'))
+        {
+            var value = int.Parse(mentalOperation[2..], NumberStyles.Integer, CultureInfo.InvariantCulture);
 
-        return 3 * value + 1;
+            return -value - 7;
+        }
+
+        if (mentalOperation.StartsWith('@'))
+        {
+            var value = int.Parse(mentalOperation[2..], NumberStyles.Integer, CultureInfo.InvariantCulture);
+
+            return 3 * value + 1;
+        }
+
+        throw new ArgumentException($"'{mentalOperation}' is not a recognized operation");
     }
 }
