@@ -79,19 +79,19 @@ public class Rename_me_Should
     {
         // Traumatic_inversion
         if (mentalOperation.StartsWith("! ", StringComparison.Ordinal))
-            return MentalOperation.Parse(mentalOperation).Bind(operation => operation.Execute());
+            return MentalOperation.Parse(mentalOperation, memory).Bind(operation => operation.Execute());
 
         // Neural_amplification
         if (mentalOperation.StartsWith("@ ", StringComparison.Ordinal))
-            return MentalOperation.Parse(mentalOperation).Bind(operation => operation.Execute());
+            return MentalOperation.Parse(mentalOperation, memory).Bind(operation => operation.Execute());
 
         // Unstable_decision
         if (mentalOperation.StartsWith("? ", StringComparison.Ordinal))
-            return MentalOperation.Parse(mentalOperation).Bind(operation => operation.Execute());
+            return MentalOperation.Parse(mentalOperation, memory).Bind(operation => operation.Execute());
 
         // Mental_compression
         if (mentalOperation.StartsWith("~ ", StringComparison.Ordinal))
-            return MentalOperation.Parse(mentalOperation).Bind(operation => operation.Execute());
+            return MentalOperation.Parse(mentalOperation, memory).Bind(operation => operation.Execute());
 
         // Fusion_of_memories
         if (mentalOperation.Split(" & ") is [var left, var right])
@@ -102,7 +102,7 @@ public class Rename_me_Should
 
         // Memorial_link
         if (mentalOperation.StartsWith("# ", StringComparison.Ordinal))
-            return ParseReference(mentalOperation, memory);
+            return MentalOperation.Parse(mentalOperation, memory).Bind(operation => operation.Execute());
 
         return Option<int>.None;
     }
@@ -137,13 +137,14 @@ public abstract record MentalOperation
 
     public abstract Option<int> Execute();
 
-    public static Option<MentalOperation> Parse(string line)
+    public static Option<MentalOperation> Parse(string line, Memory memory)
         => line.Split(' ', 2) switch
         {
             ["@", var value] => Prelude.parseInt(value).Map(MentalOperation (number) => new NeuralAmplification(number)),
             ["!", var value] => Prelude.parseInt(value).Map(MentalOperation (number) => new TraumaticInversion(number)),
             ["?", var value] => Prelude.parseInt(value).Map(MentalOperation (number) => new UnstableDecision(number)),
             ["~", var value] => Prelude.parseInt(value).Map(MentalOperation (number) => new MentalCompression(number)),
+            ["#", var value] => Prelude.parseInt(value).Bind(memory.Recall).Map(MentalOperation (number) => new MemorialLink(number)),
             _ => Option<MentalOperation>.None
         };
 
@@ -174,5 +175,10 @@ public abstract record MentalOperation
             => Value >= 0
                 ? (int)Math.Floor(Math.Sqrt(Value))
                 : Option<int>.None;
+    }
+
+    public sealed record MemorialLink(int Value) : MentalOperation
+    {
+        public override Option<int> Execute() => Value;
     }
 }
