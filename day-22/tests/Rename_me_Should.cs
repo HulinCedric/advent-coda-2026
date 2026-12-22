@@ -47,6 +47,8 @@ public class Rename_me_Should
     [InlineData("@ 715827883", "integer overflow")]
     [InlineData("! 2147483642", "integer overflow")]
     [InlineData("? 999999999", "integer overflow")]
+    [InlineData("? 4000000000", "value out of integer range")]
+    [InlineData("@ 6148914691236517205", "value out of integer range")]
     public void Invalid_operation(string mentalOperation, string because)
         => Calculate(mentalOperation).Should().BeNone(because);
 
@@ -76,5 +78,6 @@ public class Rename_me_Should
             ? (int)value
             : Option<int>.None;
 
-    private static Option<long> ParseValue(string mentalOperation) => Prelude.parseLong(mentalOperation[2..]);
+    private static Option<long> ParseValue(string mentalOperation)
+        => Prelude.parseInt(mentalOperation[2..]).Map(v => (long)v);
 }
