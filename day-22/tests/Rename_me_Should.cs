@@ -49,6 +49,10 @@ public class Rename_me_Should
     public void Fusion_with_a_linked_memory()
         => Sum("@ 4", "# 1 & 2").Should().Be(186);
 
+    [Fact]
+    public void Fusion_of_two_linked_memories()
+        => Sum("@ 4", "! 3", "# 1 & # 2").Should().Be(272);
+
     // TODO une référence pointe vers une ligne inexistante
     // TODO une référence pointe vers une ligne invalide
     [Theory]
@@ -110,7 +114,7 @@ public abstract record MentalOperation
 
     private static Option<MentalOperation> ParseFusion(string left, string right, Memory memory)
         => from a in ReadValue(left, memory)
-            from b in Prelude.parseInt(right)
+            from b in ReadValue(right, memory)
             select (MentalOperation)new MemoryFusion(a, b);
 
     private static Option<int> ReadValue(string text, Memory memory)
