@@ -73,49 +73,8 @@ public class Rename_me_Should
     private static Memory Interpret(string[] mentalOperations)
         => mentalOperations.Aggregate(
             Memory.Empty,
-            (memory, mentalOperation) => memory.Remember(Calculate(mentalOperation, memory)));
-
-    private static Option<int> Calculate(string mentalOperation, Memory memory)
-    {
-        // Traumatic_inversion
-        if (mentalOperation.StartsWith("! ", StringComparison.Ordinal))
-            return MentalOperation.Parse(mentalOperation, memory).Bind(operation => operation.Execute());
-
-        // Neural_amplification
-        if (mentalOperation.StartsWith("@ ", StringComparison.Ordinal))
-            return MentalOperation.Parse(mentalOperation, memory).Bind(operation => operation.Execute());
-
-        // Unstable_decision
-        if (mentalOperation.StartsWith("? ", StringComparison.Ordinal))
-            return MentalOperation.Parse(mentalOperation, memory).Bind(operation => operation.Execute());
-
-        // Mental_compression
-        if (mentalOperation.StartsWith("~ ", StringComparison.Ordinal))
-            return MentalOperation.Parse(mentalOperation, memory).Bind(operation => operation.Execute());
-
-        // Fusion_of_memories
-        if (mentalOperation.Split(" & ") is [var left, var right])
-            return (from a in ParseIntegerOrReference(left, memory)
-                    from b in ParseInteger(right)
-                    select a * a + b * b)
-                .Bind(MentalOperation.ToInt);
-
-        // Memorial_link
-        if (mentalOperation.StartsWith("# ", StringComparison.Ordinal))
-            return MentalOperation.Parse(mentalOperation, memory).Bind(operation => operation.Execute());
-
-        return Option<int>.None;
-    }
-
-    private static Option<long> ParseIntegerOrReference(string value, Memory memory)
-        => value.StartsWith("# ", StringComparison.Ordinal)
-            ? ParseReference(value, memory).Map(v => (long)v)
-            : ParseInteger(value);
-
-    private static Option<int> ParseReference(string value, Memory memory)
-        => Prelude.parseInt(value[2..]).Bind(memory.Recall);
-
-    private static Option<long> ParseInteger(string value) => Prelude.parseInt(value).Map(v => (long)v);
+            (memory, mentalOperation) => memory.Remember(
+                MentalOperation.Parse(mentalOperation, memory).Bind(operation => operation.Execute())));
 }
 
 public sealed record Memory(Seq<Option<int>> Results)
@@ -140,15 +99,26 @@ public abstract record MentalOperation
     public static Option<MentalOperation> Parse(string line, Memory memory)
         => line.Split(' ', 2) switch
         {
+            _ when line.Split(" & ") is [var left, var right] => ParseFusion(left, right, memory),
             ["@", var value] => Prelude.parseInt(value).Map(MentalOperation (number) => new NeuralAmplification(number)),
             ["!", var value] => Prelude.parseInt(value).Map(MentalOperation (number) => new TraumaticInversion(number)),
             ["?", var value] => Prelude.parseInt(value).Map(MentalOperation (number) => new UnstableDecision(number)),
             ["~", var value] => Prelude.parseInt(value).Map(MentalOperation (number) => new MentalCompression(number)),
-            ["#", var value] => Prelude.parseInt(value).Bind(memory.Recall).Map(MentalOperation (number) => new MemorialLink(number)),
+            ["#", _] => ReadValue(line, memory).Map(MentalOperation (number) => new MemorialLink(number)),
             _ => Option<MentalOperation>.None
         };
 
-    internal static Option<int> ToInt(long value)
+    private static Option<MentalOperation> ParseFusion(string left, string right, Memory memory)
+        => from a in ReadValue(left, memory)
+            from b in Prelude.parseInt(right)
+            select (MentalOperation)new MemoryFusion(a, b);
+
+    private static Option<int> ReadValue(string text, Memory memory)
+        => text.StartsWith("# ", StringComparison.Ordinal)
+            ? Prelude.parseInt(text[2..]).Bind(memory.Recall)
+            : Prelude.parseInt(text);
+
+    private static Option<int> ToInt(long value)
         => value is >= int.MinValue and <= int.MaxValue
             ? (int)value
             : Option<int>.None;
@@ -180,5 +150,10 @@ public abstract record MentalOperation
     public sealed record MemorialLink(int Value) : MentalOperation
     {
         public override Option<int> Execute() => Value;
+    }
+
+    public sealed record MemoryFusion(int Left, int Right) : MentalOperation
+    {
+        public override Option<int> Execute() => ToInt((long)Left * Left + (long)Right * Right);
     }
 }
