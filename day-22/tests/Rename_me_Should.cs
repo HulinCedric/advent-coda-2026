@@ -42,6 +42,8 @@ public class Rename_me_Should
     [InlineData(" ! 4", "malformed operation")]
     [InlineData("! ! 4", "malformed operation")]
     [InlineData("! a", "malformed operation")]
+    [InlineData("!", "malformed operation")]
+    [InlineData("!x4", "malformed operation")]
     [InlineData("* 4", "unknown symbol")]
     [InlineData("~ -20", "negative value for compression")]
     [InlineData("@ 715827883", "integer overflow")]
@@ -55,19 +57,19 @@ public class Rename_me_Should
     private static Option<int> Calculate(string mentalOperation)
     {
         // Traumatic_inversion
-        if (mentalOperation.StartsWith('!')) return ParseValue(mentalOperation).Map(v => -v - 7L).Bind(ToInt);
+        if (mentalOperation.StartsWith("! ", StringComparison.Ordinal)) return ParseValue(mentalOperation).Map(v => -v - 7L).Bind(ToInt);
 
         // Neural_amplification
-        if (mentalOperation.StartsWith('@')) return ParseValue(mentalOperation).Map(v => 3L * v + 1L).Bind(ToInt);
+        if (mentalOperation.StartsWith("@ ", StringComparison.Ordinal)) return ParseValue(mentalOperation).Map(v => 3L * v + 1L).Bind(ToInt);
 
         // Unstable_decision
-        if (mentalOperation.StartsWith('?'))
+        if (mentalOperation.StartsWith("? ", StringComparison.Ordinal))
             return ParseValue(mentalOperation)
                 .Map(v => long.IsEvenInteger(v) ? v / 2L : 5L * v)
                 .Bind(ToInt);
 
         // Mental_compression
-        if (mentalOperation.StartsWith('~'))
+        if (mentalOperation.StartsWith("~ ", StringComparison.Ordinal))
             return ParseValue(mentalOperation).Filter(v => v >= 0L).Map(v => (int)Math.Floor(Math.Sqrt(v)));
 
         return Option<int>.None;
