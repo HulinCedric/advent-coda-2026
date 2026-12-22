@@ -24,6 +24,17 @@ public class Rename_me_Should
     [InlineData("? 5", 25)]
     public void Unstable_decision(string mentalOperation, int result) => Calculate(mentalOperation).Should().Be(result);
 
+    // TODO negative ?
+    [Theory]
+    [InlineData("~ 20", 4)]
+    [InlineData("~ 25", 5)]
+    [InlineData("~ 30", 5)]
+    public void Mental_compression(string mentalOperation, int result)
+        => Calculate(mentalOperation).Should().Be(result);
+
+    // TODO Memorial link
+    // TODO A Fusion of Memories
+
     private static int Calculate(string mentalOperation)
     {
         // Traumatic_inversion
@@ -50,6 +61,16 @@ public class Rename_me_Should
             if (int.IsEvenInteger(value)) return value / 2;
 
             return value * 5;
+        }
+
+        // Mental_compression
+        if (mentalOperation.StartsWith('~'))
+        {
+            var value = int.Parse(mentalOperation[2..], NumberStyles.Integer, CultureInfo.InvariantCulture);
+
+            var sqrt = Math.Floor(Math.Sqrt(value));
+
+            return (int)sqrt;
         }
 
         throw new ArgumentException($"'{mentalOperation}' is not a recognized operation");
