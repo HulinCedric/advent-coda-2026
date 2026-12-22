@@ -87,9 +87,7 @@ public class Rename_me_Should
 
         // Unstable_decision
         if (mentalOperation.StartsWith("? ", StringComparison.Ordinal))
-            return ParseValue(mentalOperation)
-                .Map(v => long.IsEvenInteger(v) ? v / 2L : 5L * v)
-                .Bind(MentalOperation.ToInt);
+            return MentalOperation.Parse(mentalOperation).Bind(operation => operation.Execute());
 
         // Mental_compression
         if (mentalOperation.StartsWith("~ ", StringComparison.Ordinal))
@@ -146,6 +144,7 @@ public abstract record MentalOperation
         {
             ["@", var value] => Prelude.parseInt(value).Map(MentalOperation (number) => new NeuralAmplification(number)),
             ["!", var value] => Prelude.parseInt(value).Map(MentalOperation (number) => new TraumaticInversion(number)),
+            ["?", var value] => Prelude.parseInt(value).Map(MentalOperation (number) => new UnstableDecision(number)),
             _ => Option<MentalOperation>.None
         };
 
@@ -162,5 +161,11 @@ public abstract record MentalOperation
     public sealed record TraumaticInversion(int Value) : MentalOperation
     {
         public override Option<int> Execute() => ToInt(-7L - Value);
+    }
+
+    public sealed record UnstableDecision(int Value) : MentalOperation
+    {
+        public override Option<int> Execute()
+            => ToInt(int.IsEvenInteger(Value) ? Value / 2 : 5L * Value);
     }
 }
