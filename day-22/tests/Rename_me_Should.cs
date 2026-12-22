@@ -4,20 +4,22 @@ namespace Day22.Tests;
 
 public class Rename_me_Should
 {
+    [Fact]
+    public void Sum_the_lines_of_a_memory_fragment()
+        => Sum("@ 4", "! 3").Should().Be(3);
+
     [Theory]
     [InlineData("@ 4", 13)]
     [InlineData("@ 6", 19)]
     [InlineData("@ 715827882", 2147483647)]
-    public void Neural_amplification(string mentalOperation, int result)
-        => Sum(mentalOperation).Should().Be(result);
+    public void Neural_amplification(string mentalOperation, int result) => Sum(mentalOperation).Should().Be(result);
 
     [Theory]
     [InlineData("! 3", -10)]
     [InlineData("! 5", -12)]
     [InlineData("! 10", -17)]
     [InlineData("! 2147483641", -2147483648)]
-    public void Traumatic_inversion(string mentalOperation, int result)
-        => Sum(mentalOperation).Should().Be(result);
+    public void Traumatic_inversion(string mentalOperation, int result) => Sum(mentalOperation).Should().Be(result);
 
     [Theory]
     [InlineData("? 8", 4)]
@@ -30,20 +32,17 @@ public class Rename_me_Should
     [InlineData("~ 20", 4)]
     [InlineData("~ 25", 5)]
     [InlineData("~ 30", 5)]
-    public void Mental_compression(string mentalOperation, int result)
-        => Sum(mentalOperation).Should().Be(result);
+    public void Mental_compression(string mentalOperation, int result) => Sum(mentalOperation).Should().Be(result);
 
     [Theory]
     [InlineData("4 & 3", 25)]
     [InlineData("5 & 2", 29)]
-    public void Fusion_of_memories(string mentalOperation, int result)
-        => Sum(mentalOperation).Should().Be(result);
+    public void Fusion_of_memories(string mentalOperation, int result) => Sum(mentalOperation).Should().Be(result);
 
     [Theory]
     [InlineData(new[] { "@ 4", "# 1" }, 26)]
     [InlineData(new[] { "@ 4", "! 3", "# 2" }, -7)]
-    public void Memorial_link(string[] memory, int sum)
-        => Sum(memory).Should().Be(sum);
+    public void Memorial_link(string[] memory, int sum) => Sum(memory).Should().Be(sum);
 
     // TODO une référence pointe vers une ligne inexistante
     // TODO une référence pointe vers une ligne invalide
@@ -111,9 +110,7 @@ public class Rename_me_Should
             ? (int)value
             : Option<int>.None;
 
-    private static Option<long> ParseValue(string mentalOperation)
-        => ParseInteger(mentalOperation[2..]);
+    private static Option<long> ParseValue(string mentalOperation) => ParseInteger(mentalOperation[2..]);
 
-    private static Option<long> ParseInteger(string value)
-        => Prelude.parseInt(value).Map(v => (long)v);
+    private static Option<long> ParseInteger(string value) => Prelude.parseInt(value).Map(v => (long)v);
 }
