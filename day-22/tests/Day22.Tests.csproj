@@ -12,4 +12,8 @@
         <Content Include="..\memory" Link="memory" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
 
+    <ItemGroup>
+        <PackageReference Include="LanguageExt.Core"/>
+    </ItemGroup>
+
 </Project>
