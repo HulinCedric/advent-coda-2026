@@ -9,7 +9,7 @@ public class Rename_me_Should
     [InlineData("@ 6", 19)]
     [InlineData("@ 715827882", 2147483647)]
     public void Neural_amplification(string mentalOperation, int result)
-        => Interpret(mentalOperation).Last().Should().Be(result);
+        => Sum(mentalOperation).Should().Be(result);
 
     [Theory]
     [InlineData("! 3", -10)]
@@ -17,33 +17,33 @@ public class Rename_me_Should
     [InlineData("! 10", -17)]
     [InlineData("! 2147483641", -2147483648)]
     public void Traumatic_inversion(string mentalOperation, int result)
-        => Interpret(mentalOperation).Last().Should().Be(result);
+        => Sum(mentalOperation).Should().Be(result);
 
     [Theory]
     [InlineData("? 8", 4)]
     [InlineData("? 4", 2)]
     [InlineData("? 3", 15)]
     [InlineData("? 5", 25)]
-    public void Unstable_decision(string mentalOperation, int result) => Interpret(mentalOperation).Last().Should().Be(result);
+    public void Unstable_decision(string mentalOperation, int result) => Sum(mentalOperation).Should().Be(result);
 
     [Theory]
     [InlineData("~ 20", 4)]
     [InlineData("~ 25", 5)]
     [InlineData("~ 30", 5)]
     public void Mental_compression(string mentalOperation, int result)
-        => Interpret(mentalOperation).Last().Should().Be(result);
+        => Sum(mentalOperation).Should().Be(result);
 
     [Theory]
     [InlineData("4 & 3", 25)]
     [InlineData("5 & 2", 29)]
     public void Fusion_of_memories(string mentalOperation, int result)
-        => Interpret(mentalOperation).Last().Should().Be(result);
+        => Sum(mentalOperation).Should().Be(result);
 
     [Theory]
-    [InlineData(new[] { "@ 4", "# 1" }, 13)]
-    [InlineData(new[] { "@ 4", "! 3", "# 2" }, -10)]
-    public void Memorial_link(string[] memory, int lastResult)
-        => Interpret(memory).Last().Should().Be(lastResult);
+    [InlineData(new[] { "@ 4", "# 1" }, 26)]
+    [InlineData(new[] { "@ 4", "! 3", "# 2" }, -7)]
+    public void Memorial_link(string[] memory, int sum)
+        => Sum(memory).Should().Be(sum);
 
     // TODO une référence pointe vers une ligne inexistante
     // TODO une référence pointe vers une ligne invalide
@@ -62,9 +62,11 @@ public class Rename_me_Should
     [InlineData("? 4000000000", "value out of integer range")]
     [InlineData("@ 6148914691236517205", "value out of integer range")]
     public void Invalid_operation(string mentalOperation, string because)
-        => Interpret(mentalOperation).Last().Should().BeNone(because);
+        => Sum(mentalOperation).Should().Be(0, because);
 
-    private static Seq<Option<int>> Interpret(params string[] memory)
+    private static long Sum(params string[] memory) => Interpret(memory).Somes().Sum(v => (long)v);
+
+    private static Seq<Option<int>> Interpret(string[] memory)
         => memory.Aggregate(
             Seq<Option<int>>.Empty,
             (results, mentalOperation) => results.Add(Calculate(mentalOperation, results)));
