@@ -67,14 +67,14 @@ public class Rename_me_Should
     public void Invalid_operation(string mentalOperation, string because)
         => Sum(mentalOperation).Should().Be(0, because);
 
-    private static long Sum(params string[] memory) => Interpret(memory).Somes().Sum(v => (long)v);
+    private static long Sum(params string[] memory) => Interpret(memory).Sum();
 
-    private static Seq<Option<int>> Interpret(string[] memory)
-        => memory.Aggregate(
-            Seq<Option<int>>.Empty,
-            (results, mentalOperation) => results.Add(Calculate(mentalOperation, results)));
+    private static Memory Interpret(string[] mentalOperations)
+        => mentalOperations.Aggregate(
+            Memory.Empty,
+            (memory, mentalOperation) => memory.Remember(Calculate(mentalOperation, memory)));
 
-    private static Option<int> Calculate(string mentalOperation, Seq<Option<int>> previousResults)
+    private static Option<int> Calculate(string mentalOperation, Memory memory)
     {
         // Traumatic_inversion
         if (mentalOperation.StartsWith("! ", StringComparison.Ordinal))
@@ -96,14 +96,14 @@ public class Rename_me_Should
 
         // Fusion_of_memories
         if (mentalOperation.Split(" & ") is [var left, var right])
-            return (from a in ParseIntegerOrReference(left, previousResults)
+            return (from a in ParseIntegerOrReference(left, memory)
                     from b in ParseInteger(right)
                     select a * a + b * b)
                 .Bind(ToInt);
 
         // Memorial_link
         if (mentalOperation.StartsWith("# ", StringComparison.Ordinal))
-            return ParseReference(mentalOperation, previousResults);
+            return ParseReference(mentalOperation, memory);
 
         return Option<int>.None;
     }
@@ -115,13 +115,24 @@ public class Rename_me_Should
 
     private static Option<long> ParseValue(string mentalOperation) => ParseInteger(mentalOperation[2..]);
 
-    private static Option<long> ParseIntegerOrReference(string value, Seq<Option<int>> previousResults)
+    private static Option<long> ParseIntegerOrReference(string value, Memory memory)
         => value.StartsWith("# ", StringComparison.Ordinal)
-            ? ParseReference(value, previousResults).Map(v => (long)v)
+            ? ParseReference(value, memory).Map(v => (long)v)
             : ParseInteger(value);
 
-    private static Option<int> ParseReference(string value, Seq<Option<int>> previousResults)
-        => Prelude.parseInt(value[2..]).Bind(line => previousResults.ElementAtOrDefault(line - 1));
+    private static Option<int> ParseReference(string value, Memory memory)
+        => Prelude.parseInt(value[2..]).Bind(memory.Recall);
 
     private static Option<long> ParseInteger(string value) => Prelude.parseInt(value).Map(v => (long)v);
+}
+
+public sealed record Memory(Seq<Option<int>> Results)
+{
+    public static readonly Memory Empty = new(Seq<Option<int>>.Empty);
+
+    public Memory Remember(Option<int> result) => new(Results.Add(result));
+
+    public Option<int> Recall(int line) => Results.ElementAtOrDefault(line - 1);
+
+    public long Sum() => Results.Somes().Sum(v => (long)v);
 }
