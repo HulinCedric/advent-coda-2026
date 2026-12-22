@@ -57,6 +57,10 @@ public class Rename_me_Should
     public void Ignore_a_fusion_linked_to_an_invalid_line()
         => Sum("~ -20", "# 1 & 2").Should().Be(0);
 
+    [Fact]
+    public void Sum_the_valid_lines_of_the_statement_fragment()
+        => Sum("@ 4", "! 3", "? 8", "# 1 & # 3", "~ 50", "# 99").Should().Be(199);
+
     [Theory]
     [InlineData(" ! 4", "malformed operation")]
     [InlineData("! ! 4", "malformed operation")]
