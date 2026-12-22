@@ -30,3 +30,4 @@ Les énoncés et le code de départ proviennent de [codadvent.fr](https://codadv
 | 19       | [Une ligne du temps corrompue...](day-19/README.md) | Reconstruire la chronologie d’un système à partir de son historique Git, sous la forme d’un CHANGELOG. | Git |
 | 20       | [La Panthère des Neiges](day-20/README.md) | Recréer le décodeur d’un message caché par stéganographie LSB dans une image. | C# |
 | 21       | [Le portail inversé](day-21/README.md) | Retrouver le mot de passe d’un portail en analysant son code de validation minifié dans le navigateur. | JavaScript |
+| 22       | [La mémoire de l’Upside Down](day-22/README.md) | Interpréter une mémoire brute, ligne par ligne, malgré ses corruptions, et additionner ses valeurs valides. | C# |
