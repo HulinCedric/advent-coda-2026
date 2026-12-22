@@ -78,17 +78,17 @@ public class Rename_me_Should
     {
         // Traumatic_inversion
         if (mentalOperation.StartsWith("! ", StringComparison.Ordinal))
-            return ParseValue(mentalOperation).Map(v => -v - 7L).Bind(ToInt);
+            return ParseValue(mentalOperation).Map(v => -v - 7L).Bind(MentalOperation.ToInt);
 
         // Neural_amplification
         if (mentalOperation.StartsWith("@ ", StringComparison.Ordinal))
-            return ParseValue(mentalOperation).Map(v => 3L * v + 1L).Bind(ToInt);
+            return MentalOperation.Parse(mentalOperation).Bind(operation => operation.Execute());
 
         // Unstable_decision
         if (mentalOperation.StartsWith("? ", StringComparison.Ordinal))
             return ParseValue(mentalOperation)
                 .Map(v => long.IsEvenInteger(v) ? v / 2L : 5L * v)
-                .Bind(ToInt);
+                .Bind(MentalOperation.ToInt);
 
         // Mental_compression
         if (mentalOperation.StartsWith("~ ", StringComparison.Ordinal))
@@ -99,7 +99,7 @@ public class Rename_me_Should
             return (from a in ParseIntegerOrReference(left, memory)
                     from b in ParseInteger(right)
                     select a * a + b * b)
-                .Bind(ToInt);
+                .Bind(MentalOperation.ToInt);
 
         // Memorial_link
         if (mentalOperation.StartsWith("# ", StringComparison.Ordinal))
@@ -107,11 +107,6 @@ public class Rename_me_Should
 
         return Option<int>.None;
     }
-
-    private static Option<int> ToInt(long value)
-        => value is >= int.MinValue and <= int.MaxValue
-            ? (int)value
-            : Option<int>.None;
 
     private static Option<long> ParseValue(string mentalOperation) => ParseInteger(mentalOperation[2..]);
 
@@ -135,4 +130,30 @@ public sealed record Memory(Seq<Option<int>> Results)
     public Option<int> Recall(int line) => Results.ElementAtOrDefault(line - 1);
 
     public long Sum() => Results.Somes().Sum(v => (long)v);
+}
+
+public abstract record MentalOperation
+{
+    private MentalOperation()
+    {
+    }
+
+    public abstract Option<int> Execute();
+
+    public static Option<MentalOperation> Parse(string line)
+        => line.Split(' ', 2) switch
+        {
+            ["@", var value] => Prelude.parseInt(value).Map(MentalOperation (number) => new NeuralAmplification(number)),
+            _ => Option<MentalOperation>.None
+        };
+
+    internal static Option<int> ToInt(long value)
+        => value is >= int.MinValue and <= int.MaxValue
+            ? (int)value
+            : Option<int>.None;
+
+    public sealed record NeuralAmplification(int Value) : MentalOperation
+    {
+        public override Option<int> Execute() => ToInt(3L * Value + 1L);
+    }
 }
