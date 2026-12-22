@@ -7,6 +7,7 @@ public class Rename_me_Should
     [Theory]
     [InlineData("@ 4", 13)]
     [InlineData("@ 6", 19)]
+    [InlineData("@ 715827882", 2147483647)]
     public void Neural_amplification(string mentalOperation, int result)
         => Calculate(mentalOperation).Should().Be(result);
 
@@ -14,6 +15,7 @@ public class Rename_me_Should
     [InlineData("! 3", -10)]
     [InlineData("! 5", -12)]
     [InlineData("! 10", -17)]
+    [InlineData("! 2147483641", -2147483648)]
     public void Traumatic_inversion(string mentalOperation, int result)
         => Calculate(mentalOperation).Should().Be(result);
 
@@ -36,39 +38,43 @@ public class Rename_me_Should
 
     // TODO une référence pointe vers une ligne inexistante
     // TODO une référence pointe vers une ligne invalide
-    // TODO une compression (`~`) reçoit une valeur négative
-    // TODO un calcul dépasse les limites d’un entier
     [Theory]
     [InlineData(" ! 4", "malformed operation")]
     [InlineData("! ! 4", "malformed operation")]
     [InlineData("! a", "malformed operation")]
     [InlineData("* 4", "unknown symbol")]
     [InlineData("~ -20", "negative value for compression")]
+    [InlineData("@ 715827883", "integer overflow")]
+    [InlineData("! 2147483642", "integer overflow")]
+    [InlineData("? 999999999", "integer overflow")]
     public void Invalid_operation(string mentalOperation, string because)
         => Calculate(mentalOperation).Should().BeNone(because);
 
     private static Option<int> Calculate(string mentalOperation)
     {
         // Traumatic_inversion
-        if (mentalOperation.StartsWith('!')) return ParseValue(mentalOperation).Map(v => -v - 7);
+        if (mentalOperation.StartsWith('!')) return ParseValue(mentalOperation).Map(v => -v - 7L).Bind(ToInt);
 
         // Neural_amplification
-        if (mentalOperation.StartsWith('@')) return ParseValue(mentalOperation).Map(v => 3 * v + 1);
+        if (mentalOperation.StartsWith('@')) return ParseValue(mentalOperation).Map(v => 3L * v + 1L).Bind(ToInt);
 
         // Unstable_decision
         if (mentalOperation.StartsWith('?'))
-            return from v in ParseValue(mentalOperation)
-                let isEven = int.IsEvenInteger(v)
-                select isEven
-                    ? v / 2
-                    : v * 5;
+            return ParseValue(mentalOperation)
+                .Map(v => long.IsEvenInteger(v) ? v / 2L : 5L * v)
+                .Bind(ToInt);
 
         // Mental_compression
         if (mentalOperation.StartsWith('~'))
-            return ParseValue(mentalOperation).Filter(v => v >= 0).Map(v => (int)Math.Floor(Math.Sqrt(v)));
+            return ParseValue(mentalOperation).Filter(v => v >= 0L).Map(v => (int)Math.Floor(Math.Sqrt(v)));
 
         return Option<int>.None;
     }
 
-    private static Option<int> ParseValue(string mentalOperation) => Prelude.parseInt(mentalOperation[2..]);
+    private static Option<int> ToInt(long value)
+        => value is >= int.MinValue and <= int.MaxValue
+            ? (int)value
+            : Option<int>.None;
+
+    private static Option<long> ParseValue(string mentalOperation) => Prelude.parseLong(mentalOperation[2..]);
 }
