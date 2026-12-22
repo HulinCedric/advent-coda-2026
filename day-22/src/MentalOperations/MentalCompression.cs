@@ -7,7 +7,7 @@ public sealed record MentalCompression(int Value) : MentalOperation
             ? value.AsInteger()
                 .Filter(number => number >= 0)
                 .ToOperation(number => new MentalCompression(number))
-            : Option<MentalOperation>.None;
+            : None;
 
     protected override long Calculate() => (long)Math.Floor(Math.Sqrt(Value));
 }

@@ -15,7 +15,7 @@ public closed record MentalOperation
     public Option<int> Execute()
         => Calculate() is >= int.MinValue and <= int.MaxValue and var result
             ? (int)result
-            : Option<int>.None;
+            : None;
 
     public static Option<MentalOperation> Parse(string line, Memory memory)
         => Parsers

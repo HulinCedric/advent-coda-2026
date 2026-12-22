@@ -9,7 +9,7 @@ public sealed record MemoryFusion(int Left, int Right) : MentalOperation
             ["#", var left, "&", var right] => Fuse(left.AsReference(memory), right.AsInteger()),
             [var left, "&", "#", var right] => Fuse(left.AsInteger(), right.AsReference(memory)),
             ["#", var left, "&", "#", var right] => Fuse(left.AsReference(memory), right.AsReference(memory)),
-            _ => Option<MentalOperation>.None
+            _ => None
         };
 
     protected override long Calculate() => (long)Left * Left + (long)Right * Right;
