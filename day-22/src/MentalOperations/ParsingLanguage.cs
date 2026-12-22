@@ -14,10 +14,5 @@ internal static class ParsingLanguage
     extension(Option<int> value)
     {
         public Option<MentalOperation> ToOperation(Func<int, MentalOperation> operation) => value.Map(operation);
-
-        public Option<MentalOperation> FuseWith(Option<int> other)
-            => from left in value
-               from right in other
-               select (MentalOperation)new MemoryFusion(left, right);
     }
 }
