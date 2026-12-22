@@ -19,6 +19,7 @@ public class Rename_me_Should
 
     private static int Calculate(string mentalOperation)
     {
+        // Traumatic_inversion
         if (mentalOperation.StartsWith('!'))
         {
             var value = int.Parse(mentalOperation[2..], NumberStyles.Integer, CultureInfo.InvariantCulture);
@@ -26,6 +27,7 @@ public class Rename_me_Should
             return -value - 7;
         }
 
+        // Neural_amplification
         if (mentalOperation.StartsWith('@'))
         {
             var value = int.Parse(mentalOperation[2..], NumberStyles.Integer, CultureInfo.InvariantCulture);
