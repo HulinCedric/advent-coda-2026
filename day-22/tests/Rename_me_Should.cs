@@ -53,7 +53,6 @@ public class Rename_me_Should
     public void Fusion_of_two_linked_memories()
         => Sum("@ 4", "! 3", "# 1 & # 2").Should().Be(272);
 
-    // TODO une référence pointe vers une ligne inexistante
     // TODO une référence pointe vers une ligne invalide
     [Theory]
     [InlineData(" ! 4", "malformed operation")]
@@ -69,6 +68,7 @@ public class Rename_me_Should
     [InlineData("46341 & 0", "integer overflow")]
     [InlineData("? 4000000000", "value out of integer range")]
     [InlineData("@ 6148914691236517205", "value out of integer range")]
+    [InlineData("# 99", "link to a missing line")]
     public void Invalid_operation(string mentalOperation, string because)
         => Sum(mentalOperation).Should().Be(0, because);
 
