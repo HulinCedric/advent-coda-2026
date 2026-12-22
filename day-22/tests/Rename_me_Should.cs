@@ -33,8 +33,13 @@ public class Rename_me_Should
     public void Mental_compression(string mentalOperation, int result)
         => Calculate(mentalOperation).Should().Be(result);
 
+    [Theory]
+    [InlineData("4 & 3", 25)]
+    [InlineData("5 & 2", 29)]
+    public void Fusion_of_memories(string mentalOperation, int result)
+        => Calculate(mentalOperation).Should().Be(result);
+
     // TODO Memorial link
-    // TODO A Fusion of Memories
 
     // TODO une référence pointe vers une ligne inexistante
     // TODO une référence pointe vers une ligne invalide
@@ -49,6 +54,7 @@ public class Rename_me_Should
     [InlineData("@ 715827883", "integer overflow")]
     [InlineData("! 2147483642", "integer overflow")]
     [InlineData("? 999999999", "integer overflow")]
+    [InlineData("46341 & 0", "integer overflow")]
     [InlineData("? 4000000000", "value out of integer range")]
     [InlineData("@ 6148914691236517205", "value out of integer range")]
     public void Invalid_operation(string mentalOperation, string because)
@@ -74,6 +80,13 @@ public class Rename_me_Should
         if (mentalOperation.StartsWith("~ ", StringComparison.Ordinal))
             return ParseValue(mentalOperation).Filter(v => v >= 0L).Map(v => (int)Math.Floor(Math.Sqrt(v)));
 
+        // Fusion_of_memories
+        if (mentalOperation.Split(" & ") is [var left, var right])
+            return (from a in ParseInteger(left)
+                    from b in ParseInteger(right)
+                    select a * a + b * b)
+                .Bind(ToInt);
+
         return Option<int>.None;
     }
 
@@ -83,5 +96,8 @@ public class Rename_me_Should
             : Option<int>.None;
 
     private static Option<long> ParseValue(string mentalOperation)
-        => Prelude.parseInt(mentalOperation[2..]).Map(v => (long)v);
+        => ParseInteger(mentalOperation[2..]);
+
+    private static Option<long> ParseInteger(string value)
+        => Prelude.parseInt(value).Map(v => (long)v);
 }
