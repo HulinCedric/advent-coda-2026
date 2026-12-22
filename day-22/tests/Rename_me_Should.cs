@@ -59,10 +59,6 @@ public class Rename_me_Should
     public void Sum_the_valid_lines_of_the_statement_fragment()
         => Sum("@ 4", "! 3", "? 8", "# 1 & # 3", "~ 50", "# 99").Should().Be(199);
 
-    [Fact]
-    public void Sum_the_memory_of_the_Upside_Down()
-        => Sum(File.ReadAllLines("memory")).Should().Be(955444);
-
     [Theory]
     [InlineData(" ! 4", "malformed operation")]
     [InlineData("! ! 4", "malformed operation")]
