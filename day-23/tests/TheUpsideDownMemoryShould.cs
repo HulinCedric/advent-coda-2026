@@ -17,4 +17,8 @@ public class TheUpsideDownMemoryShould
     [Fact]
     public void Have_MEM_FAIL_as_its_flaw()
         => new GlobalMemory(File.ReadAllText("memory.json")).Flaw.Should().Be("MEM-FAIL");
+
+    [Fact]
+    public void Have_a_flaw_that_HELLO_WORLD_can_activate()
+        => new GlobalMemory(File.ReadAllText("memory.json")).FlawTrigger.Should().Be("HELLO_WORLD");
 }
