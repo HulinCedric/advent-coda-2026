@@ -14,5 +14,10 @@ public class GlobalMemory(string json)
                 .Select(entity => entity.GetProperty("id").GetString()!)
         ];
 
-    public string Heart { get; } = "";
+    public string Heart
+        => _entities.EnumerateArray()
+            .SelectMany(entity => entity.GetProperty("links").EnumerateArray())
+            .CountBy(link => link.GetString()!)
+            .MaxBy(linkCount => linkCount.Value)
+            .Key;
 }
