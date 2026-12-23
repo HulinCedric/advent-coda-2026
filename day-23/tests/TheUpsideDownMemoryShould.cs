@@ -5,4 +5,8 @@ public class TheUpsideDownMemoryShould
     [Fact]
     public void Contain_12567_critical_entities()
         => new GlobalMemory(File.ReadAllText("memory.json")).CriticalEntities.Should().HaveCount(12567);
+
+    [Fact]
+    public void Have_UD_CORE_as_its_heart()
+        => new GlobalMemory(File.ReadAllText("memory.json")).Heart.Should().Be("UD-CORE");
 }
