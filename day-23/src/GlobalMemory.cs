@@ -7,12 +7,7 @@ public class GlobalMemory(string json)
     private readonly JsonElement _entities = JsonElement.Parse(json).GetProperty("entities");
 
     public IReadOnlyList<string> CriticalEntities
-        =>
-        [
-            .. _entities.EnumerateArray()
-                .Where(entity => entity.GetProperty("type").ValueEquals("ENTITY"))
-                .Select(entity => entity.GetProperty("id").GetString()!)
-        ];
+        => IdsWhere(entity => entity.GetProperty("type").ValueEquals("ENTITY"));
 
     public string Heart
         => _entities.EnumerateArray()
@@ -22,11 +17,14 @@ public class GlobalMemory(string json)
             .Key;
 
     public IReadOnlyList<string> Weaknesses
+        => IdsWhere(entity => entity.GetProperty("attributes").TryGetProperty("weakness", out var weakness)
+                              && weakness.GetBoolean());
+
+    private IReadOnlyList<string> IdsWhere(Func<JsonElement, bool> condition)
         =>
         [
             .. _entities.EnumerateArray()
-                .Where(entity => entity.GetProperty("attributes").TryGetProperty("weakness", out var weakness)
-                                 && weakness.GetBoolean())
+                .Where(condition)
                 .Select(entity => entity.GetProperty("id").GetString()!)
         ];
 }
