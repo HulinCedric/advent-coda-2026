@@ -176,4 +176,10 @@
     <Project Path="day-22/src/Day22.csproj" />
     <Project Path="day-22/tests/Day22.Tests.csproj" />
   </Folder>
+  <Folder Name="/Chapitre 23 - Trouver la faille/">
+    <File Path="day-23/README.md" />
+    <File Path="day-23/memory.json" />
+    <Project Path="day-23/src/Day23.csproj" />
+    <Project Path="day-23/tests/Day23.Tests.csproj" />
+  </Folder>
 </Solution>
