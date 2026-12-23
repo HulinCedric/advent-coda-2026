@@ -2,7 +2,7 @@ using System.Text.Json;
 
 namespace Day23;
 
-public record GlobalMemory(IReadOnlyList<Entity> Entities)
+public sealed record GlobalMemory(IReadOnlyList<Entity> Entities)
 {
     public static GlobalMemory Parse(ReadOnlySpan<byte> json)
         => JsonSerializer.Deserialize<GlobalMemory>(json, JsonSerializerOptions.Web)!;
@@ -31,6 +31,6 @@ public record GlobalMemory(IReadOnlyList<Entity> Entities)
         => [.. Entities.Where(condition).Select(entity => entity.Id)];
 }
 
-public record Entity(string Id, string Type, string Name, IReadOnlyList<string> Links, Attributes Attributes);
+public sealed record Entity(string Id, string Type, string Name, IReadOnlyList<string> Links, Attributes Attributes);
 
-public record Attributes(bool Weakness, string? Trigger);
+public sealed record Attributes(bool Weakness, string? Trigger);
