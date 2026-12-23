@@ -1,9 +1,16 @@
+using System.Text.Json;
+
 namespace Day23;
 
-public record Entity(string Id, string Type);
-
-public record GlobalMemory(IReadOnlyList<Entity> Entities)
+public class GlobalMemory(string json)
 {
-    public IReadOnlyList<Entity> CriticalEntities
-        => [.. Entities.Where(entity => entity.Type == "ENTITY")];
+    private readonly JsonElement _entities = JsonElement.Parse(json).GetProperty("entities");
+
+    public IReadOnlyList<string> CriticalEntities
+        =>
+        [
+            .. _entities.EnumerateArray()
+                .Where(entity => entity.GetProperty("type").ValueEquals("ENTITY"))
+                .Select(entity => entity.GetProperty("id").GetString()!)
+        ];
 }
