@@ -9,4 +9,8 @@ public class TheUpsideDownMemoryShould
     [Fact]
     public void Have_UD_CORE_as_its_heart()
         => new GlobalMemory(File.ReadAllText("memory.json")).Heart.Should().Be("UD-CORE");
+
+    [Fact]
+    public void Have_MEM_PSI_as_its_only_weakness()
+        => new GlobalMemory(File.ReadAllText("memory.json")).Weaknesses.Should().Equal("MEM-PSI");
 }
