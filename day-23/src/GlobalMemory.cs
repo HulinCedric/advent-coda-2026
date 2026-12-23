@@ -22,7 +22,7 @@ public class GlobalMemory(string json)
 
     public string Flaw => FlawEntity.GetProperty("id").GetString()!;
 
-    public string FlawTrigger { get; } = "";
+    public string FlawTrigger => FlawEntity.GetProperty("attributes").GetProperty("trigger").GetString()!;
 
     private JsonElement FlawEntity
         => _entities.EnumerateArray()
