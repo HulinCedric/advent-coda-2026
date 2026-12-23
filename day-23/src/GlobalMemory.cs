@@ -21,5 +21,12 @@ public class GlobalMemory(string json)
             .MaxBy(linkCount => linkCount.Value)
             .Key;
 
-    public IReadOnlyList<string> Weaknesses { get; } = [];
+    public IReadOnlyList<string> Weaknesses
+        =>
+        [
+            .. _entities.EnumerateArray()
+                .Where(entity => entity.GetProperty("attributes").TryGetProperty("weakness", out var weakness)
+                                 && weakness.GetBoolean())
+                .Select(entity => entity.GetProperty("id").GetString()!)
+        ];
 }
