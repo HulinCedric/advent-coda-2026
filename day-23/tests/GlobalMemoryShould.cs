@@ -5,7 +5,7 @@ public class GlobalMemoryShould
     [Fact]
     public void Map_the_critical_entities()
     {
-        var memory = new GlobalMemory(
+        var memory = GlobalMemory.Parse(
             """
             {
               "entities": [
@@ -14,7 +14,7 @@ public class GlobalMemoryShould
                 { "id": "MIND-FLAYER", "type": "ENTITY" }
               ]
             }
-            """);
+            """u8);
 
         memory.CriticalEntities.Should().Equal("VECNA", "MIND-FLAYER");
     }
@@ -22,7 +22,7 @@ public class GlobalMemoryShould
     [Fact]
     public void Have_the_entity_linked_to_the_most_others_as_its_heart()
     {
-        var memory = new GlobalMemory(
+        var memory = GlobalMemory.Parse(
             """
             {
               "entities": [
@@ -32,7 +32,7 @@ public class GlobalMemoryShould
                 { "id": "UD-CORE", "links": ["VECNA"] }
               ]
             }
-            """);
+            """u8);
 
         memory.Heart.Should().Be("UD-CORE");
     }
@@ -40,7 +40,7 @@ public class GlobalMemoryShould
     [Fact]
     public void Identify_its_weaknesses()
     {
-        var memory = new GlobalMemory(
+        var memory = GlobalMemory.Parse(
             """
             {
               "entities": [
@@ -49,7 +49,7 @@ public class GlobalMemoryShould
                 { "id": "MEM-PSI", "attributes": { "weakness": true } }
               ]
             }
-            """);
+            """u8);
 
         memory.Weaknesses.Should().Equal("MEM-PSI");
     }
@@ -57,7 +57,7 @@ public class GlobalMemoryShould
     [Fact]
     public void Reveal_its_flaw_by_name()
     {
-        var memory = new GlobalMemory(
+        var memory = GlobalMemory.Parse(
             """
             {
               "entities": [
@@ -66,7 +66,7 @@ public class GlobalMemoryShould
                 { "id": "MEM-FAIL", "name": "The Flaw" }
               ]
             }
-            """);
+            """u8);
 
         memory.Flaw.Should().Be("MEM-FAIL");
     }
@@ -74,7 +74,7 @@ public class GlobalMemoryShould
     [Fact]
     public void Reveal_what_can_activate_its_flaw()
     {
-        var memory = new GlobalMemory(
+        var memory = GlobalMemory.Parse(
             """
             {
               "entities": [
@@ -82,7 +82,7 @@ public class GlobalMemoryShould
                 { "id": "MEM-FAIL", "name": "The Flaw", "attributes": { "trigger": "HELLO_WORLD" } }
               ]
             }
-            """);
+            """u8);
 
         memory.FlawTrigger.Should().Be("HELLO_WORLD");
     }

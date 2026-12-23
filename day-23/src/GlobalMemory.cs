@@ -2,37 +2,35 @@ using System.Text.Json;
 
 namespace Day23;
 
-public class GlobalMemory(string json)
+public record GlobalMemory(IReadOnlyList<Entity> Entities)
 {
-    private readonly JsonElement _entities = JsonElement.Parse(json).GetProperty("entities");
+    public static GlobalMemory Parse(ReadOnlySpan<byte> json)
+        => JsonSerializer.Deserialize<GlobalMemory>(json, JsonSerializerOptions.Web)!;
 
     public IReadOnlyList<string> CriticalEntities
-        => IdsWhere(entity => entity.GetProperty("type").ValueEquals("ENTITY"));
+        => IdsWhere(entity => entity.Type == "ENTITY");
 
     public string Heart
-        => _entities.EnumerateArray()
-            .SelectMany(entity => entity.GetProperty("links").EnumerateArray())
-            .CountBy(link => link.GetString()!)
+        => Entities
+            .SelectMany(entity => entity.Links)
+            .CountBy(link => link)
             .MaxBy(linkCount => linkCount.Value)
             .Key;
 
     public IReadOnlyList<string> Weaknesses
-        => IdsWhere(entity => entity.GetProperty("attributes").TryGetProperty("weakness", out var weakness)
-                              && weakness.GetBoolean());
+        => IdsWhere(entity => entity.Attributes.Weakness);
 
-    public string Flaw => FlawEntity.GetProperty("id").GetString()!;
+    public string Flaw => FlawEntity.Id;
 
-    public string FlawTrigger => FlawEntity.GetProperty("attributes").GetProperty("trigger").GetString()!;
+    public string? FlawTrigger => FlawEntity.Attributes.Trigger;
 
-    private JsonElement FlawEntity
-        => _entities.EnumerateArray()
-            .Single(entity => entity.GetProperty("name").GetString()!.Contains("flaw", StringComparison.OrdinalIgnoreCase));
+    private Entity FlawEntity
+        => Entities.Single(entity => entity.Name.Contains("flaw", StringComparison.OrdinalIgnoreCase));
 
-    private IReadOnlyList<string> IdsWhere(Func<JsonElement, bool> condition)
-        =>
-        [
-            .. _entities.EnumerateArray()
-                .Where(condition)
-                .Select(entity => entity.GetProperty("id").GetString()!)
-        ];
+    private IReadOnlyList<string> IdsWhere(Func<Entity, bool> condition)
+        => [.. Entities.Where(condition).Select(entity => entity.Id)];
 }
+
+public record Entity(string Id, string Type, string Name, IReadOnlyList<string> Links, Attributes Attributes);
+
+public record Attributes(bool Weakness, string? Trigger);
