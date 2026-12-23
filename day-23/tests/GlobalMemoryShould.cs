@@ -53,4 +53,21 @@ public class GlobalMemoryShould
 
         memory.Weaknesses.Should().Equal("MEM-PSI");
     }
+
+    [Fact]
+    public void Reveal_its_flaw_by_name()
+    {
+        var memory = new GlobalMemory(
+            """
+            {
+              "entities": [
+                { "id": "UD-CORE", "name": "Upside Down Core" },
+                { "id": "VECNA", "name": "Vecna" },
+                { "id": "MEM-FAIL", "name": "The Flaw" }
+              ]
+            }
+            """);
+
+        memory.Flaw.Should().Be("MEM-FAIL");
+    }
 }
