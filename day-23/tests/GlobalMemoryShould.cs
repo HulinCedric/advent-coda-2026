@@ -36,4 +36,21 @@ public class GlobalMemoryShould
 
         memory.Heart.Should().Be("UD-CORE");
     }
+
+    [Fact]
+    public void Identify_its_weaknesses()
+    {
+        var memory = new GlobalMemory(
+            """
+            {
+              "entities": [
+                { "id": "UD-CORE", "attributes": { "instability": 0.99 } },
+                { "id": "VECNA", "attributes": { "weakness": false } },
+                { "id": "MEM-PSI", "attributes": { "weakness": true } }
+              ]
+            }
+            """);
+
+        memory.Weaknesses.Should().Equal("MEM-PSI");
+    }
 }

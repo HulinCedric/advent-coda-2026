@@ -20,4 +20,6 @@ public class GlobalMemory(string json)
             .CountBy(link => link.GetString()!)
             .MaxBy(linkCount => linkCount.Value)
             .Key;
+
+    public IReadOnlyList<string> Weaknesses { get; } = [];
 }
