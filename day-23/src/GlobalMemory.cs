@@ -24,6 +24,8 @@ public class GlobalMemory(string json)
         => IdsWhere(entity => entity.GetProperty("name").GetString()!.Contains("flaw", StringComparison.OrdinalIgnoreCase))
             .Single();
 
+    public string FlawTrigger { get; } = "";
+
     private IReadOnlyList<string> IdsWhere(Func<JsonElement, bool> condition)
         =>
         [

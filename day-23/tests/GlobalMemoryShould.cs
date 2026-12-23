@@ -70,4 +70,20 @@ public class GlobalMemoryShould
 
         memory.Flaw.Should().Be("MEM-FAIL");
     }
+
+    [Fact]
+    public void Reveal_what_can_activate_its_flaw()
+    {
+        var memory = new GlobalMemory(
+            """
+            {
+              "entities": [
+                { "id": "UD-CORE", "name": "Upside Down Core", "attributes": { "instability": 0.99 } },
+                { "id": "MEM-FAIL", "name": "The Flaw", "attributes": { "trigger": "HELLO_WORLD" } }
+              ]
+            }
+            """);
+
+        memory.FlawTrigger.Should().Be("HELLO_WORLD");
+    }
 }
