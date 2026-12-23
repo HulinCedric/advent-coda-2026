@@ -20,11 +20,13 @@ public class GlobalMemory(string json)
         => IdsWhere(entity => entity.GetProperty("attributes").TryGetProperty("weakness", out var weakness)
                               && weakness.GetBoolean());
 
-    public string Flaw
-        => IdsWhere(entity => entity.GetProperty("name").GetString()!.Contains("flaw", StringComparison.OrdinalIgnoreCase))
-            .Single();
+    public string Flaw => FlawEntity.GetProperty("id").GetString()!;
 
     public string FlawTrigger { get; } = "";
+
+    private JsonElement FlawEntity
+        => _entities.EnumerateArray()
+            .Single(entity => entity.GetProperty("name").GetString()!.Contains("flaw", StringComparison.OrdinalIgnoreCase));
 
     private IReadOnlyList<string> IdsWhere(Func<JsonElement, bool> condition)
         =>
