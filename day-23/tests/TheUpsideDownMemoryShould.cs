@@ -13,4 +13,8 @@ public class TheUpsideDownMemoryShould
     [Fact]
     public void Have_MEM_PSI_as_its_only_weakness()
         => new GlobalMemory(File.ReadAllText("memory.json")).Weaknesses.Should().Equal("MEM-PSI");
+
+    [Fact]
+    public void Have_MEM_FAIL_as_its_flaw()
+        => new GlobalMemory(File.ReadAllText("memory.json")).Flaw.Should().Be("MEM-FAIL");
 }
