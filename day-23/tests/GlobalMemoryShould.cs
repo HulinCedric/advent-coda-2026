@@ -16,7 +16,7 @@ public class GlobalMemoryShould
             }
             """u8);
 
-        memory.CriticalEntities.Should().Equal("VECNA", "MIND-FLAYER");
+        memory.CriticalEntities().Should().Equal("VECNA", "MIND-FLAYER");
     }
 
     [Fact]
@@ -34,7 +34,7 @@ public class GlobalMemoryShould
             }
             """u8);
 
-        memory.Heart.Should().Be("UD-CORE");
+        memory.Heart().Should().Be("UD-CORE");
     }
 
     [Fact]
@@ -51,7 +51,7 @@ public class GlobalMemoryShould
             }
             """u8);
 
-        memory.Weaknesses.Should().Equal("MEM-PSI");
+        memory.Weaknesses().Should().Equal("MEM-PSI");
     }
 
     [Fact]
@@ -68,7 +68,7 @@ public class GlobalMemoryShould
             }
             """u8);
 
-        memory.Flaw.Should().Be("MEM-FAIL");
+        memory.Flaw().Should().Be("MEM-FAIL");
     }
 
     [Fact]
@@ -84,6 +84,6 @@ public class GlobalMemoryShould
             }
             """u8);
 
-        memory.FlawTrigger.Should().Be("HELLO_WORLD");
+        memory.FlawTrigger().Should().Be("HELLO_WORLD");
     }
 }
