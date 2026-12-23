@@ -13,4 +13,6 @@ public class GlobalMemory(string json)
                 .Where(entity => entity.GetProperty("type").ValueEquals("ENTITY"))
                 .Select(entity => entity.GetProperty("id").GetString()!)
         ];
+
+    public string Heart { get; } = "";
 }

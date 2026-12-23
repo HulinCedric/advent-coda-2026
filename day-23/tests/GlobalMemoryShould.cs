@@ -18,4 +18,22 @@ public class GlobalMemoryShould
 
         memory.CriticalEntities.Should().Equal("VECNA", "MIND-FLAYER");
     }
+
+    [Fact]
+    public void Have_the_entity_linked_to_the_most_others_as_its_heart()
+    {
+        var memory = new GlobalMemory(
+            """
+            {
+              "entities": [
+                { "id": "VECNA", "links": ["UD-CORE", "MIND-FLAYER"] },
+                { "id": "MIND-FLAYER", "links": ["UD-CORE"] },
+                { "id": "MEM-FAIL", "links": ["UD-CORE"] },
+                { "id": "UD-CORE", "links": ["VECNA"] }
+              ]
+            }
+            """);
+
+        memory.Heart.Should().Be("UD-CORE");
+    }
 }
