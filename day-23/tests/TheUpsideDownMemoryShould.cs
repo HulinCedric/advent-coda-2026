@@ -7,8 +7,8 @@ public class TheUpsideDownMemoryShould
         => GlobalMemory.Parse(File.ReadAllBytes("memory.json")).CriticalEntities().Should().HaveCount(12567);
 
     [Fact]
-    public void Have_UD_CORE_as_its_heart()
-        => GlobalMemory.Parse(File.ReadAllBytes("memory.json")).Heart().Id.Should().Be("UD-CORE");
+    public void Have_VECNA_as_its_heart()
+        => GlobalMemory.Parse(File.ReadAllBytes("memory.json")).Heart().Id.Should().Be("VECNA");
 
     [Fact]
     public void Have_MEM_PSI_as_its_only_weakness()

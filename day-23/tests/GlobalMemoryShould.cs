@@ -20,21 +20,20 @@ public class GlobalMemoryShould
     }
 
     [Fact]
-    public void Have_the_entity_linked_to_the_most_others_as_its_heart()
+    public void Have_the_critical_entity_linked_to_the_most_others_as_its_heart()
     {
         var memory = GlobalMemory.Parse(
             """
             {
               "entities": [
-                { "id": "VECNA", "links": ["UD-CORE", "MIND-FLAYER"] },
-                { "id": "MIND-FLAYER", "links": ["UD-CORE"] },
-                { "id": "MEM-FAIL", "links": ["UD-CORE"] },
-                { "id": "UD-CORE", "links": ["VECNA"] }
+                { "id": "UD-CORE", "type": "CORE", "links": ["VECNA", "MIND-FLAYER", "MEM-FAIL"] },
+                { "id": "MIND-FLAYER", "type": "ENTITY", "links": ["UD-CORE", "MEM-PSI"] },
+                { "id": "VECNA", "type": "ENTITY", "links": ["UD-CORE", "MEM-PSI", "MIND-FLAYER"] }
               ]
             }
             """u8);
 
-        memory.Heart().Id.Should().Be("UD-CORE");
+        memory.Heart().Id.Should().Be("VECNA");
     }
 
     [Fact]
