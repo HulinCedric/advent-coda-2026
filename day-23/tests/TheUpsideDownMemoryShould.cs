@@ -19,6 +19,10 @@ public class TheUpsideDownMemoryShould
         => GlobalMemory.Parse(File.ReadAllBytes("memory.json")).Flaw().Id.Should().Be("MEM-FAIL");
 
     [Fact]
+    public void Have_a_flaw_that_makes_entities_cease_to_exist()
+        => GlobalMemory.Parse(File.ReadAllBytes("memory.json")).Flaw().Description().Should().Be("If memory graph collapses, entities cease to exist");
+
+    [Fact]
     public void Have_a_flaw_that_HELLO_WORLD_can_activate()
         => GlobalMemory.Parse(File.ReadAllBytes("memory.json")).Flaw().Trigger().Should().Be("HELLO_WORLD");
 }
