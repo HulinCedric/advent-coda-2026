@@ -71,6 +71,22 @@ public class GlobalMemoryShould
     }
 
     [Fact]
+    public void Explain_its_flaw()
+    {
+        var memory = GlobalMemory.Parse(
+            """
+            {
+              "entities": [
+                { "id": "UD-CORE", "name": "Upside Down Core", "attributes": { "description": "Central consciousness of the Upside Down" } },
+                { "id": "MEM-FAIL", "name": "The Flaw", "attributes": { "description": "If memory graph collapses, entities cease to exist" } }
+              ]
+            }
+            """u8);
+
+        memory.Flaw().Description().Should().Be("If memory graph collapses, entities cease to exist");
+    }
+
+    [Fact]
     public void Reveal_what_can_activate_its_flaw()
     {
         var memory = GlobalMemory.Parse(
