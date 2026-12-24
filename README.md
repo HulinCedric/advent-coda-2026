@@ -4,6 +4,8 @@ Ce repository contient mes résolutions du [calendrier de l'Avent Coda](https://
 
 Les énoncés et le code de départ proviennent de [codadvent.fr](https://codadvent.fr/), © 2026 Yoan Thirion & Coda, sous [licence MIT](LICENSE).
 
+Les thèmes abordés et ce que je retiens de chaque jour sont résumés dans [Ce que je retiens de l'Avent Coda 2026](a-retenir.md).
+
 ## Sommaire des chapitres
 
 | Chapitre | Challenge | Objectif | Langage |
