@@ -9,16 +9,7 @@ public sealed record GlobalMemory(IReadOnlyList<Entity> Entities)
 
     public IEnumerable<Entity> CriticalEntities() => Entities.Where(entity => entity.IsCritical());
 
-    public Entity Heart()
-    {
-        var mostLinkedId = Entities
-            .SelectMany(entity => entity.Links)
-            .CountBy(link => link)
-            .MaxBy(linkCount => linkCount.Value)
-            .Key;
-
-        return Entities.Single(entity => entity.Id == mostLinkedId);
-    }
+    public Entity Heart() => CriticalEntities().MaxBy(entity => entity.Links.Count)!;
 
     public IEnumerable<Entity> Weaknesses() => Entities.Where(entity => entity.HasWeakness());
 
