@@ -2,7 +2,7 @@ namespace Day23.Tests;
 
 public class TheUpsideDownMemoryShould
 {
-    private static readonly GlobalMemory Memory = GlobalMemory.Parse(File.ReadAllBytes("memory.json"));
+    private static readonly GlobalMemory Memory = File.ReadAllBytes("memory.json").ToMemory();
 
     [Fact(DisplayName = "Cartographier les entités critiques : toutes les entités de type ENTITY")]
     public void Contain_12567_critical_entities()

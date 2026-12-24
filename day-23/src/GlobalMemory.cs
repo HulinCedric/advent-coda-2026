@@ -2,11 +2,16 @@ using System.Text.Json;
 
 namespace Day23;
 
+public static class GlobalMemoryExtensions
+{
+    extension(ReadOnlySpan<byte> json)
+    {
+        public GlobalMemory ToMemory() => JsonSerializer.Deserialize<GlobalMemory>(json, JsonSerializerOptions.Web)!;
+    }
+}
+
 public sealed record GlobalMemory(IReadOnlyList<Entity> Entities)
 {
-    public static GlobalMemory Parse(ReadOnlySpan<byte> json)
-        => JsonSerializer.Deserialize<GlobalMemory>(json, JsonSerializerOptions.Web)!;
-
     public IEnumerable<Entity> CriticalEntities() => Entities.Where(entity => entity.IsCritical());
 
     public Entity Heart() => CriticalEntities().MaxBy(entity => entity.Links.Count)!;
