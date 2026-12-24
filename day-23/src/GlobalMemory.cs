@@ -24,6 +24,8 @@ public sealed record Entity(string Id, string Type, string Name, IReadOnlyList<s
 
     public bool EvokesFlaw() => Name.Contains("flaw", StringComparison.OrdinalIgnoreCase);
 
+    public string? Description() => Name;
+
     public string? Trigger() => Attributes.Trigger;
 
     public sealed record AttributeValues(bool Weakness, string? Trigger);
