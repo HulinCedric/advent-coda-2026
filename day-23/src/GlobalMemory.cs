@@ -2,23 +2,19 @@ using System.Text.Json;
 
 namespace Day23;
 
+public static class GlobalMemoryExtensions
+{
+    extension(ReadOnlySpan<byte> json)
+    {
+        public GlobalMemory ToMemory() => JsonSerializer.Deserialize<GlobalMemory>(json, JsonSerializerOptions.Web)!;
+    }
+}
+
 public sealed record GlobalMemory(IReadOnlyList<Entity> Entities)
 {
-    public static GlobalMemory Parse(ReadOnlySpan<byte> json)
-        => JsonSerializer.Deserialize<GlobalMemory>(json, JsonSerializerOptions.Web)!;
-
     public IEnumerable<Entity> CriticalEntities() => Entities.Where(entity => entity.IsCritical());
 
-    public Entity Heart()
-    {
-        var mostLinkedId = Entities
-            .SelectMany(entity => entity.Links)
-            .CountBy(link => link)
-            .MaxBy(linkCount => linkCount.Value)
-            .Key;
-
-        return Entities.Single(entity => entity.Id == mostLinkedId);
-    }
+    public Entity Heart() => CriticalEntities().MaxBy(entity => entity.Links.Count)!;
 
     public IEnumerable<Entity> Weaknesses() => Entities.Where(entity => entity.HasWeakness());
 
@@ -33,7 +29,9 @@ public sealed record Entity(string Id, string Type, string Name, IReadOnlyList<s
 
     public bool EvokesFlaw() => Name.Contains("flaw", StringComparison.OrdinalIgnoreCase);
 
+    public string? Description() => Attributes.Description;
+
     public string? Trigger() => Attributes.Trigger;
 
-    public sealed record AttributeValues(bool Weakness, string? Trigger);
+    public sealed record AttributeValues(string? Description, bool Weakness, string? Trigger);
 }

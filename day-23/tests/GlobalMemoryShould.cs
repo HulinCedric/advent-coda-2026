@@ -5,7 +5,7 @@ public class GlobalMemoryShould
     [Fact]
     public void Map_the_critical_entities()
     {
-        var memory = GlobalMemory.Parse(
+        var memory =
             """
             {
               "entities": [
@@ -14,33 +14,32 @@ public class GlobalMemoryShould
                 { "id": "MIND-FLAYER", "type": "ENTITY" }
               ]
             }
-            """u8);
+            """u8.ToMemory();
 
         memory.CriticalEntities().Select(entity => entity.Id).Should().Equal("VECNA", "MIND-FLAYER");
     }
 
     [Fact]
-    public void Have_the_entity_linked_to_the_most_others_as_its_heart()
+    public void Have_the_critical_entity_linked_to_the_most_others_as_its_heart()
     {
-        var memory = GlobalMemory.Parse(
+        var memory =
             """
             {
               "entities": [
-                { "id": "VECNA", "links": ["UD-CORE", "MIND-FLAYER"] },
-                { "id": "MIND-FLAYER", "links": ["UD-CORE"] },
-                { "id": "MEM-FAIL", "links": ["UD-CORE"] },
-                { "id": "UD-CORE", "links": ["VECNA"] }
+                { "id": "UD-CORE", "type": "CORE", "links": ["VECNA", "MIND-FLAYER", "MEM-FAIL"] },
+                { "id": "MIND-FLAYER", "type": "ENTITY", "links": ["UD-CORE", "MEM-PSI"] },
+                { "id": "VECNA", "type": "ENTITY", "links": ["UD-CORE", "MEM-PSI", "MIND-FLAYER"] }
               ]
             }
-            """u8);
+            """u8.ToMemory();
 
-        memory.Heart().Id.Should().Be("UD-CORE");
+        memory.Heart().Id.Should().Be("VECNA");
     }
 
     [Fact]
     public void Identify_its_weaknesses()
     {
-        var memory = GlobalMemory.Parse(
+        var memory =
             """
             {
               "entities": [
@@ -49,7 +48,7 @@ public class GlobalMemoryShould
                 { "id": "MEM-PSI", "attributes": { "weakness": true } }
               ]
             }
-            """u8);
+            """u8.ToMemory();
 
         memory.Weaknesses().Select(entity => entity.Id).Should().Equal("MEM-PSI");
     }
@@ -57,7 +56,7 @@ public class GlobalMemoryShould
     [Fact]
     public void Reveal_its_flaw_by_name()
     {
-        var memory = GlobalMemory.Parse(
+        var memory =
             """
             {
               "entities": [
@@ -66,15 +65,31 @@ public class GlobalMemoryShould
                 { "id": "MEM-FAIL", "name": "The Flaw" }
               ]
             }
-            """u8);
+            """u8.ToMemory();
 
         memory.Flaw().Id.Should().Be("MEM-FAIL");
     }
 
     [Fact]
+    public void Explain_its_flaw()
+    {
+        var memory =
+            """
+            {
+              "entities": [
+                { "id": "UD-CORE", "name": "Upside Down Core", "attributes": { "description": "Central consciousness of the Upside Down" } },
+                { "id": "MEM-FAIL", "name": "The Flaw", "attributes": { "description": "If memory graph collapses, entities cease to exist" } }
+              ]
+            }
+            """u8.ToMemory();
+
+        memory.Flaw().Description().Should().Be("If memory graph collapses, entities cease to exist");
+    }
+
+    [Fact]
     public void Reveal_what_can_activate_its_flaw()
     {
-        var memory = GlobalMemory.Parse(
+        var memory =
             """
             {
               "entities": [
@@ -82,7 +97,7 @@ public class GlobalMemoryShould
                 { "id": "MEM-FAIL", "name": "The Flaw", "attributes": { "trigger": "HELLO_WORLD" } }
               ]
             }
-            """u8);
+            """u8.ToMemory();
 
         memory.Flaw().Trigger().Should().Be("HELLO_WORLD");
     }

@@ -2,23 +2,29 @@ namespace Day23.Tests;
 
 public class TheUpsideDownMemoryShould
 {
-    [Fact]
+    private static readonly GlobalMemory Memory = File.ReadAllBytes("memory.json").ToMemory();
+
+    [Fact(DisplayName = "Cartographier les entités critiques : toutes les entités de type ENTITY")]
     public void Contain_12567_critical_entities()
-        => GlobalMemory.Parse(File.ReadAllBytes("memory.json")).CriticalEntities().Should().HaveCount(12567);
+        => Memory.CriticalEntities().Should().HaveCount(12567);
 
-    [Fact]
-    public void Have_UD_CORE_as_its_heart()
-        => GlobalMemory.Parse(File.ReadAllBytes("memory.json")).Heart().Id.Should().Be("UD-CORE");
+    [Fact(DisplayName = "Trouver le cœur du système : l'entité liée aux plus d'autres entités")]
+    public void Have_VECNA_as_its_heart()
+        => Memory.Heart().Id.Should().Be("VECNA");
 
-    [Fact]
+    [Fact(DisplayName = "Identifier les faiblesses : les entités contenant weakness: true")]
     public void Have_MEM_PSI_as_its_only_weakness()
-        => GlobalMemory.Parse(File.ReadAllBytes("memory.json")).Weaknesses().Select(entity => entity.Id).Should().Equal("MEM-PSI");
+        => Memory.Weaknesses().Select(entity => entity.Id).Should().Equal("MEM-PSI");
 
-    [Fact]
+    [Fact(DisplayName = "Trouver une potentielle faille : une entité dont le nom évoque une faille (flaw)")]
     public void Have_MEM_FAIL_as_its_flaw()
-        => GlobalMemory.Parse(File.ReadAllBytes("memory.json")).Flaw().Id.Should().Be("MEM-FAIL");
+        => Memory.Flaw().Id.Should().Be("MEM-FAIL");
 
-    [Fact]
+    [Fact(DisplayName = "Comprendre la faille")]
+    public void Have_a_flaw_that_makes_entities_cease_to_exist()
+        => Memory.Flaw().Description().Should().Be("If memory graph collapses, entities cease to exist");
+
+    [Fact(DisplayName = "Identifier ce qui peut activer cette faille")]
     public void Have_a_flaw_that_HELLO_WORLD_can_activate()
-        => GlobalMemory.Parse(File.ReadAllBytes("memory.json")).Flaw().Trigger().Should().Be("HELLO_WORLD");
+        => Memory.Flaw().Trigger().Should().Be("HELLO_WORLD");
 }
