@@ -184,6 +184,7 @@
   </Folder>
   <Folder Name="/Chapitre 24 - Hello World/">
     <File Path="day-24/README.md" />
+    <File Path="day-24/hello-world.cob" />
     <File Path="day-24/Dockerfile" />
   </Folder>
 </Solution>
