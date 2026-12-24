@@ -4,6 +4,8 @@ Une fiche par jour : les thèmes abordés, la démarche suivie et ce que j'en ga
 
 Sur `main`, chaque jour tient en un ou deux commits. Le lien « Étapes » mène à tout le cheminement.
 
+Les questions qui aident à choisir une approche sont rassemblées dans [Heuristiques tirées de l'Avent Coda 2026](heuristiques.md).
+
 ## Retrouver un jour par thème
 
 | Thème | Jours |

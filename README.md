@@ -6,6 +6,8 @@ Les énoncés et le code de départ proviennent de [codadvent.fr](https://codadv
 
 Les thèmes abordés et ce que je retiens de chaque jour sont résumés dans [Ce que je retiens de l'Avent Coda 2026](a-retenir.md).
 
+Les questions qui m'aident à choisir une approche sont dans [Heuristiques tirées de l'Avent Coda 2026](heuristiques.md).
+
 ## Sommaire des chapitres
 
 | Chapitre | Challenge | Objectif | Langage |
